@@ -30,6 +30,11 @@ version =
         .get()
         .version
 
+// GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
+// `dependencyManagement` (not a valid platform) so the platform coordinate is
+// channel-projected (same pattern as bakery-gradle).
+val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+
 repositories {
     mavenLocal()
     mavenCentral()
@@ -639,7 +644,12 @@ dependencies {
     // the BOM versions the versionless dependencies below (langchain4j,
     // arrow-core-jvm, …). `compileOnly` would omit it from the POM and Central
     // rejects versionless dependencies (MEMPHIS-BOM-FIX pattern).
-    implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
+    if (centralChannel) {
+        implementation(platform("education.cccp:workspace-bom:0.0.137"))
+    } else {
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    }
     implementation(kotlin("stdlib-jdk8"))
 
     compileOnly(libs.slider)
@@ -649,7 +659,7 @@ dependencies {
     implementation(libs.jackson.dataformat.yaml)
 
     // N1 codebase — LLM socle (CAP-ARCH-1): LlmBuildService + LlmProvider
-    implementation(libs.codebase.plugin) {
+    implementation(ws.codebase.plugin) {
         exclude(group = "org.jetbrains", module = "annotations")
     }
 
@@ -681,12 +691,12 @@ dependencies {
     }
 
     // N0 contracts — i18n (LanguageCatalog 10 languages, cross-borough translation alliance)
-    implementation(libs.i18n.contracts)
+    implementation(ws.i18n.contracts)
     // N1 engine-neutral video kernel (model + ports), extracted (US-5).
-    implementation(libs.video.kernel)
+    implementation(ws.video.kernel)
 
     // N0 contracts — codebase context (CompositeContext/ContextChannel/ChannelBudget, CAP-ARCH-2)
-    implementation(libs.codebase.contracts)
+    implementation(ws.codebase.contracts)
 
     testImplementation(kotlin("test-junit5"))
     testImplementation("org.assertj:assertj-core:3.27.7")
