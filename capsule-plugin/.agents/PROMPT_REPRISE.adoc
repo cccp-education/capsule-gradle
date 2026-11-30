@@ -41,3 +41,6 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 * YouTube (`US-3c` chapitres, `US-4b` upload réel) reste **gelé** (S-037).
 * `capsule` produit, `GBL-002` distribue, `bakery` écrit — un propriétaire par verbe.
 * Zéro Python, English only (code/tests/features), aucun secret.
+
+== Canal dual (2026-11-30, S-230)
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/230-canal-dual-*.adoc`.
