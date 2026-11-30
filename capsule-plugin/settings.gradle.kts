@@ -8,7 +8,7 @@ pluginManagement {
     }
 }
 // GBL-014 — the publication channel is a build property, never a branch.
-val publicationChannel = providers.gradleProperty("channel").getOrElse("jitpack")
+val publicationChannel = providers.gradleProperty("channel").getOrElse("central")
 
 dependencyResolutionManagement {
     repositories {
