@@ -116,3 +116,5 @@
   `44221128811` + `Full Tests` `44221128705` vertes.
 * Adoption non servie (artefact `0.0.21`) → release `0.0.22` au DAG.
 * Rapport `.agents/sessions/229-video-kernel-adoption.adoc`.
+
+[2026-11-30] Session 230 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.
