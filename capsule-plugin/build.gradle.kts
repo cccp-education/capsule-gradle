@@ -3,7 +3,6 @@
 // codebase-plugin exclut koog-agents mais les sous-modules koog transitifs
 // contournent l'exclusion. Solution : forcer annotations:26.0.2-1 (pattern slider).
 import build.CucumberTaskSpec
-import org.gradle.plugin.compatibility.compatibility
 buildscript {
     repositories {
         mavenLocal()
@@ -731,12 +730,6 @@ gradlePlugin {
         displayName = "Capsule Gradle Plugin"
         description = "Generation automatisee de capsules video depuis des decks reveal.js (TTS, capture, sous-titres, audio post, audiodescription)."
         tags.set(listOf("asciidoc", "video", "revealjs", "tts", "mp4", "accessibility", "kotlin"))
-        compatibility {
-            features {
-                configurationCache.set(false)
-                isolatedProjects.set(false)
-            }
-        }
     }
     website = "https://github.com/cccp-education/capsule-gradle"
     vcsUrl = "https://github.com/cccp-education/capsule-gradle.git"
