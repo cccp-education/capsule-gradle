@@ -606,3 +606,5 @@ calendrier + musique + analytics (GBL-002).
 . [x] CAP-28-1 — PiperTtsEngine coverage (4 unit : language() 2 branches direct/fallback + resolvedModel 2 branches `?: model`/`?.let`, `PiperTtsEngineTest.kt` nouveau) ✅ S-124
 . [x] CAP-28-2 — ManimEngineImpl coverage (2 unit : probeDuration delegation fichier inexistant → 0.0) ✅ S-124
 . [x] CAP-28-3 — ScreenshotCaptureImpl coverage (3 unit : capture empty durations throws, isAvailable ffmpeg absent → false, close resets probe → 2e isAvailable re-probe) ✅ S-124
+
+. [x] S-231 — Retry `apt-get` ffmpeg+espeak (flake miroir infra) dans `full-tests.yml` (3) + `cucumber-full.yml` (1) ; sweep Gradle 9.9.3 + conventions 0.0.22 ✅ 2026-12-01

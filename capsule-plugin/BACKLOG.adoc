@@ -1,6 +1,16 @@
 = BACKLOG — capsule-gradle (Détroit)
 :toc:
-:last_update: 2026-11-18 (S-229 — adoption `video-kernel 0.9.2` : notes d'orateur + music, copies N2 supprimées.)
+:last_update: 2026-12-01 (S-231 — retry `apt-get` ffmpeg+espeak (flake miroir infra) + sweep Gradle 9.9.3 / conventions 0.0.22.)
+
+== ✅ CI hardening — retry `apt-get` ffmpeg+espeak (S-231)
+
+Les jobs `Full Tests` (BDD) échouaient par intermittence sur `Install ffmpeg +
+espeak` (`E: Failed to fetch … libespeak1 … Connection failed` —
+`security.ubuntu.com`, panne réseau/miroir **infra**). Retry borné (4 tentatives,
+backoff `sleep attempt*10`) autour de `apt-get update` + `install`, dans 3 blocs
+`full-tests.yml` + 1 `cucumber-full.yml`, sémantique `errexit` conservée (échec
+explicite après retries). YAML validé. Aucun code Kotlin modifié. Rapport
+`.agents/sessions/231-apt-retry-and-gradle-9.9.3.adoc`.
 
 == ✅ Adoption `video-kernel 0.9.2` — notes d'orateur + musique (S-229)
 
