@@ -13,12 +13,12 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.21"
-    id("education.cccp.build.publishing") version "0.0.21"
-    id("education.cccp.build.functional-test") version "0.0.21"
-    id("education.cccp.build.cucumber") version "0.0.21"
-    id("education.cccp.build.lint") version "0.0.21"
-    id("education.cccp.build.kover") version "0.0.21"
+    id("education.cccp.build.gradle-plugin") version "0.0.22"
+    id("education.cccp.build.publishing") version "0.0.22"
+    id("education.cccp.build.functional-test") version "0.0.22"
+    id("education.cccp.build.cucumber") version "0.0.22"
+    id("education.cccp.build.lint") version "0.0.22"
+    id("education.cccp.build.kover") version "0.0.22"
     alias(libs.plugins.codebase)
     alias(libs.plugins.youtube.auth)
     alias(libs.plugins.plugin.publish)
