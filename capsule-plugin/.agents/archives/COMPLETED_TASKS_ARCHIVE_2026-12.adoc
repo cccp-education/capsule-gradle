@@ -1,0 +1,16 @@
+= Archive des tâches complétées — Décembre 2026
+
+== Session 231 — 2026-12-01 — retry apt-get + sweep Gradle 9.9.3
+
+=== Fait
+* `Full Tests` échouaient par intermittence sur `Install ffmpeg + espeak`
+  (`security.ubuntu.com Connection failed [IP 34.210.25.51 80]`) — infra/miroir.
+* Retry borné (4 tentatives, backoff `sleep attempt*10`) autour de
+  `apt-get update` + `install`, dans 3 blocs `full-tests.yml` + 1
+  `cucumber-full.yml` ; sémantique `errexit` conservée (échec explicite après
+  retries). YAML validé.
+* Sweep : wrapper **Gradle 9.9.3** + conventions **0.0.22**.
+* Aucun code Kotlin modifié.
+
+=== Prochaine session (232)
+Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).

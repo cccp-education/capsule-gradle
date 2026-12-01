@@ -1,0 +1,31 @@
+= Session 231 — retry apt-get ffmpeg+espeak (full tests) + sweep Gradle 9.9.3
+:session: 231
+:date: 2026-12-01
+:type: CI hardening + maintenance sweep
+:statut: TERMINEE
+
+== Contexte
+
+Les jobs `Full Tests` (BDD) échouaient par intermittence sur l'étape
+`Install ffmpeg + espeak` : `E: Failed to fetch … libespeak1 … Connection
+failed [IP: 34.210.25.51 80]` (`security.ubuntu.com`), une panne **réseau/miroir
+apt** (infra), déjà présente avant la montée Gradle 9.9.3. Correctif de
+robustesse : retry borné autour de `apt-get update` + `install`.
+
+== Livré
+
+* `install ffmpeg + espeak` (4 blocs : 3 `full-tests.yml` + 1
+  `cucumber-full.yml`) : boucle **4 tentatives** avec backoff
+  (`sleep attempt*10`), sémantique `errexit` conservée (échec explicite après
+  retries — pas de faux vert MEM-CI-GATE-2.4).
+* YAML validé (`ruby -ryaml`).
+* Sweep : wrapper **Gradle 9.9.3** + conventions **0.0.22**.
+
+== Gates
+
+* Local = Build (éditeur de workflow, YAML validé) ; preuve = prochain run
+  `Full Tests` (le flake réseau ne se reproduit pas de façon déterministe).
+
+== Traçage
+
+Flake infra **atténué** (pas un défaut produit). Aucun code Kotlin modifié.

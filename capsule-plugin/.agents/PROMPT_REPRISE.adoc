@@ -1,8 +1,8 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 229 TERMINÉE → 230)
-:session: 230
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 231 TERMINÉE → 232)
+:session: 232
 :borough: Détroit
-:date: 2026-11-18
-:etat: ✅ S-229 — adoption N1 `video-kernel 0.9.2` (notes d'orateur + music), copies N2 supprimées
+:date: 2026-12-01
+:etat: ✅ S-231 — retry `apt-get` ffmpeg+espeak (flake miroir infra) + sweep wrapper **Gradle 9.9.3** / conventions **0.0.22**
 :session_precedente: 228 — transversal du 2026-11-15 ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 

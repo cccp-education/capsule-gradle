@@ -296,3 +296,5 @@ aucune publication. Rapport `.agents/sessions/228-gbl-014-4-and-node-lts.adoc`.
 [2026-11-30] Session 230 — canal dual + capsule 0.0.21. Migration central (catalogue `ws`, BOM channel-projeté, `ws.*` deps) ; publication `capsule-plugin 0.0.21` (Central + Portal) ; défaut `central` ; conventions 0.0.20.
 
 [2026-11-30] Session 230 — canal dual + capsule 0.0.21. Migration central (catalogue ws, BOM channel-projete, ws.* deps) ; publication capsule-plugin 0.0.21 (Central + Portal) ; defaut central ; conventions 0.0.20.
+
+[2026-12-01] Session 231 — retry apt-get ffmpeg+espeak + sweep Gradle 9.9.3. Les jobs `Full Tests` échouaient par intermittence sur `Install ffmpeg + espeak` (`security.ubuntu.com Connection failed`, infra/miroir). Retry borné (4 tentatives, backoff) autour de `apt-get update`+`install` dans 3 blocs `full-tests.yml` + 1 `cucumber-full.yml`, sémantique `errexit` conservée (échec explicite après retries). YAML validé (`ruby -ryaml`). Sweep wrapper Gradle 9.9.3 + conventions 0.0.22. Aucun code Kotlin modifié. Rapport `.agents/sessions/231-apt-retry-and-gradle-9.9.3.adoc`.
