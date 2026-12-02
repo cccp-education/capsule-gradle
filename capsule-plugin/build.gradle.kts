@@ -739,6 +739,13 @@ koverConventions {
     enabled = true
 }
 
+publishingConventions {
+    // Name/description centralized (CNV-19.4). `url` stays an explicit override
+    // below (personal mirror) — deliberate.
+    pomName = "Capsule Gradle Plugin"
+    pomDescription = "Generation automatisee de capsules video depuis des decks reveal.js"
+}
+
 publishing {
     publications {
         // The Central validation requires name + description on EVERY publication,
@@ -746,8 +753,6 @@ publishing {
         // `pluginMaven`.
         withType<MavenPublication> {
             pom {
-                name.set("Capsule Gradle Plugin")
-                description.set("Generation automatisee de capsules video depuis des decks reveal.js")
                 url.set("https://github.com/cheroliv/capsule-gradle/")
             }
         }
