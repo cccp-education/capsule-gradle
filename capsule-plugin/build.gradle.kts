@@ -34,11 +34,6 @@ version =
 // channel-projected (same pattern as bakery-gradle).
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
-repositories {
-    mavenLocal()
-    mavenCentral()
-}
-
 cucumberConventions {
     featuresDir = "src/test/features"
     additionalTasks =
