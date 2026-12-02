@@ -296,3 +296,5 @@ Central/Portal retirés. Zéro code. Rapport
 == Session 230 (2026-11-30) — canal dual (Central + Portal)
 
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
+
+_session terminee_ : 232 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.

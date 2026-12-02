@@ -44,3 +44,7 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
 == Canal dual (2026-11-30, S-230)
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/230-canal-dual-*.adoc`.
+
+== Session 232 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.
