@@ -33,12 +33,14 @@ class OssVocabularyGuardTest {
     @Test
     fun `plugin POM description keeps the generic capsule wording`() {
         val build = File("build.gradle.kts").readText()
+        // CNV-19.4 centralised the published identity in `publishingConventions`
+        // (`pomDescription`), and `gradlePlugin` uses the Kotlin DSL assignment
+        // (`description = "..."`) instead of the legacy `.set()` form.
         val description =
-            Regex("""description\.set\("(.+?)"\)""")
-                .find(build)
-                ?.groupValues
-                ?.get(1)
-                ?: error("description.set(\"...\") not found in build.gradle.kts")
+            Regex("pomDescription\\s*=\\s*\"(.+?)\"").find(build)?.groupValues?.get(1)
+                ?: Regex("description\\.set\\(\"(.+?)\"\\)").find(build)?.groupValues?.get(1)
+                ?: Regex("description\\s*=\\s*\"(.+?)\"").find(build)?.groupValues?.get(1)
+                ?: error("no POM description (pomDescription/description) found in build.gradle.kts")
         assertThat(description).containsIgnoringCase("capsule")
         assertThat(metierPattern.find(description)?.value)
             .describedAs("the POM description is the OSS self-description shipped in the jar")
