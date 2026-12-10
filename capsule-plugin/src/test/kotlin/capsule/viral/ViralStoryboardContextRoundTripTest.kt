@@ -41,7 +41,7 @@ class ViralStoryboardContextRoundTripTest {
                 ),
             visualIdentity =
                 VisualIdentity(
-                    brand = "cheroliv.com",
+                    brand = "cccp.education",
                     format = "9:16 (1080x1920)",
                     tokens = linkedMapOf("--accent-color" to "#0d6efd", "--footer-bg" to "#7952b3"),
                     typography = "Inter",
@@ -94,7 +94,7 @@ class ViralStoryboardContextRoundTripTest {
     fun `builder renders the visual identity section`() {
         val doc = ViralStoryboardBuilder.build(fullStoryboard())
         assertTrue(doc.contains("== Identité visuelle (design system)"))
-        assertTrue(doc.contains("Brand: cheroliv.com"))
+        assertTrue(doc.contains("Brand: cccp.education"))
         assertTrue(doc.contains("Format: 9:16 (1080x1920)"))
         assertTrue(doc.contains("Token: --accent-color = #0d6efd"))
         assertTrue(doc.contains("Token: --footer-bg = #7952b3"))

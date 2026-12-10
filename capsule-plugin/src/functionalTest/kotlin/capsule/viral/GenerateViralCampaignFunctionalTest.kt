@@ -105,7 +105,7 @@ class GenerateViralCampaignFunctionalTest {
 
             == Identité visuelle (design system)
 
-            Brand: cheroliv.com
+            Brand: cccp.education
             Format: 9:16 (1080x1920)
             Typography: Inter
             Token: --accent-color = #0d6efd

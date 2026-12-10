@@ -28,7 +28,7 @@ class ViralStoryboardContextTest {
 
     private fun visualIdentity() =
         VisualIdentity(
-            brand = "cheroliv.com",
+            brand = "cccp.education",
             format = "9:16 (1080x1920)",
             tokens = mapOf("--accent-color" to "#0d6efd", "--footer-bg" to "#7952b3"),
             typography = "Inter",
@@ -91,7 +91,7 @@ class ViralStoryboardContextTest {
     @Test
     fun `visual identity keeps brand format and tokens`() {
         val vi = visualIdentity()
-        assertEquals("cheroliv.com", vi.brand)
+        assertEquals("cccp.education", vi.brand)
         assertEquals("9:16 (1080x1920)", vi.format)
         assertEquals("#0d6efd", vi.tokens["--accent-color"])
         assertEquals("Inter", vi.typography)

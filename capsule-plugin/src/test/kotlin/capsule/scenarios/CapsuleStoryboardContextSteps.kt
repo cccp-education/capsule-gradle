@@ -39,7 +39,7 @@ class CapsuleStoryboardContextSteps {
 
     private fun visualIdentity() =
         VisualIdentity(
-            brand = "cheroliv.com",
+            brand = "cccp.education",
             format = "9:16 (1080x1920)",
             tokens = linkedMapOf("--accent-color" to "#0d6efd", "--footer-bg" to "#7952b3"),
             typography = "Inter",

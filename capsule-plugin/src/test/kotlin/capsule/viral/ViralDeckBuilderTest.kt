@@ -108,7 +108,7 @@ class ViralDeckBuilderTest {
                 storyboard(
                     visualIdentity =
                         VisualIdentity(
-                            brand = "cheroliv.com",
+                            brand = "cccp.education",
                             format = "9:16 (1080x1920)",
                             tokens = linkedMapOf("--accent-color" to "#0d6efd", "--footer-bg" to "#7952b3"),
                             typography = "Inter",
@@ -117,7 +117,7 @@ class ViralDeckBuilderTest {
             )
         assertTrue(deck.contains("--accent-color: #0d6efd"))
         assertTrue(deck.contains("--footer-bg: #7952b3"))
-        assertTrue(deck.contains("cheroliv.com"))
+        assertTrue(deck.contains("cccp.education"))
         assertTrue(deck.contains("--capsule-typography: Inter"))
     }
 
