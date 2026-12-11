@@ -300,3 +300,13 @@ aucune publication. Rapport `.agents/sessions/228-gbl-014-4-and-node-lts.adoc`.
 [2026-12-01] Session 231 — retry apt-get ffmpeg+espeak + sweep Gradle 9.9.3. Les jobs `Full Tests` échouaient par intermittence sur `Install ffmpeg + espeak` (`security.ubuntu.com Connection failed`, infra/miroir). Retry borné (4 tentatives, backoff) autour de `apt-get update`+`install` dans 3 blocs `full-tests.yml` + 1 `cucumber-full.yml`, sémantique `errexit` conservée (échec explicite après retries). YAML validé (`ruby -ryaml`). Sweep wrapper Gradle 9.9.3 + conventions 0.0.22. Aucun code Kotlin modifié. Rapport `.agents/sessions/231-apt-retry-and-gradle-9.9.3.adoc`.
 
 [2026-12-01] Session 232 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
