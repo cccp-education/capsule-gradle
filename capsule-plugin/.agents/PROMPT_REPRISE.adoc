@@ -1,8 +1,8 @@
 = PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 231 TERMINÉE → 232)
 :session: 232
 :borough: Détroit
-:date: 2026-12-01
-:etat: ✅ S-231 — retry `apt-get` ffmpeg+espeak (flake miroir infra) + sweep wrapper **Gradle 9.9.3** / conventions **0.0.22**
+:date: 2026-12-11
+:etat: Kotlin 2.5.0 aligné. ✅ S-231 — retry `apt-get` ffmpeg+espeak (flake miroir infra) + sweep wrapper **Gradle 9.9.3** / conventions **0.0.22**
 :session_precedente: 228 — transversal du 2026-11-15 ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
@@ -48,3 +48,8 @@ Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementa
 == Session 232 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
