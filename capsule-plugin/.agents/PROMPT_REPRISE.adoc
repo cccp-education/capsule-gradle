@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 231 TERMINÉE → 232)
-:session: 232
+:session: 233
 :borough: Détroit
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-231 — retry `apt-get` ffmpeg+espeak (flake miroir infra) + sweep wrapper **Gradle 9.9.3** / conventions **0.0.22**
