@@ -723,7 +723,7 @@ gradlePlugin {
         id = "education.cccp.capsule"
         implementationClass = "capsule.CapsulePlugin"
         displayName = "Capsule Gradle Plugin"
-        description = "Generation automatisee de capsules video depuis des decks reveal.js (TTS, capture, sous-titres, audio post, audiodescription)."
+        description = "Automated video capsule generation from reveal.js decks (TTS, capture, subtitles, audio post-production, audio description)."
         tags.set(listOf("asciidoc", "video", "revealjs", "tts", "mp4", "accessibility", "kotlin"))
     }
     website = "https://github.com/cccp-education/capsule-gradle"
@@ -735,10 +735,9 @@ koverConventions {
 }
 
 publishingConventions {
-    // Name/description centralized (CNV-19.4). `url` stays an explicit override
-    // below (personal mirror) — deliberate.
+    // Name/description centralized (CNV-19.4).
     pomName = "Capsule Gradle Plugin"
-    pomDescription = "Generation automatisee de capsules video depuis des decks reveal.js"
+    pomDescription = "Automated video capsule generation from reveal.js decks."
 }
 
 publishing {
@@ -748,7 +747,7 @@ publishing {
         // `pluginMaven`.
         withType<MavenPublication> {
             pom {
-                url.set("https://github.com/cheroliv/capsule-gradle/")
+                url.set("https://github.com/cccp-education/capsule-gradle/")
             }
         }
     }
