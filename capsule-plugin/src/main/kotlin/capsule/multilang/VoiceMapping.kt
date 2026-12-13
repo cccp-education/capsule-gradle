@@ -1,5 +1,10 @@
 package capsule.multilang
 
+import contracts.i18n.LanguageCatalog
+import video.kernel.voice.VoiceCatalog
+import video.kernel.voice.VoiceSpec
+import video.kernel.voice.VoiceTier
+
 /**
  * Piper TTS models + espeak voices per language code (ISO 639-1).
  *
@@ -78,4 +83,38 @@ object VoiceMapping {
     fun codeByEspeakVoice(voice: String): String? = codeByEspeakVoice[voice]
 
     fun supportedCodes(): Set<String> = piperModelByCode.keys
+
+    /**
+     * Exposes the mapping as the neutral N1 [VoiceCatalog] (HF-VOICE-PROVIDER A-3):
+     * one Piper (`NEURAL`) + one espeak (`FORMANT`) voice per [LanguageCatalog]
+     * language. The Fish cloud voice is language-agnostic (a single cloned voice
+     * from config, not per language) and is therefore not part of this catalog.
+     */
+    fun voiceCatalog(): VoiceCatalog =
+        VoiceCatalog(
+            voices =
+                LanguageCatalog.ALL.flatMap { language ->
+                    val code = language.code
+                    listOfNotNull(
+                        piperModel(code)?.let {
+                            VoiceSpec(
+                                id = "piper-$code",
+                                name = "Piper (${language.nativeName})",
+                                language = language,
+                                provider = "piper",
+                                tier = VoiceTier.NEURAL,
+                            )
+                        },
+                        espeakVoice(code)?.let {
+                            VoiceSpec(
+                                id = "espeak-$code",
+                                name = "espeak (${language.nativeName})",
+                                language = language,
+                                provider = "espeak",
+                                tier = VoiceTier.FORMANT,
+                            )
+                        },
+                    )
+                },
+        )
 }
