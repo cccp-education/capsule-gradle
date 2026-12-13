@@ -39,8 +39,13 @@ vertes, publication nmcp acceptée, propagation vérifiée. Rapports croisés :
 `.agents/sessions/237-verify-and-memphis-catalog.adoc` (capsule) +
 `workspace-bom/.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
 
-== Suite
+== Suite (correction de périmètre)
 
-`GBL-002` (distribution du produit capsule) : `GBL-002-1` TikTok (adaptateur N2
-réutilisant le seam `HttpTransport`), `GBL-002-2` calendrier éditorial,
-`GBL-002-3` analytics — cadrage racine puis implémentation par US.
+`GBL-002` (distribution) **n'est pas un travail capsule** : l'arbitrage racine
+(2026-11-18, D1/D2) place la distribution côté **N3 (runner)**, et l'adaptateur
+TikTok + `CampaignCalendar` + analytics **sont déjà implémentés** dans
+`runner-gradle/buildSrc/runner/distribution/` (S-058, seam N1
+`video.kernel.publish`/`HttpTransport`, `MockHttpTransport` pour le dogfooding).
+Reste **pilote** : upload TikTok réel (credentials `tiktok.yaml` gitignoré) +
+cadence. Côté capsule, le rôle (produire le `CampaignBundle`) est clos
+(CAP-VIRAL). Prochaine session capsule = maintenance / veille, pas GBL-002.

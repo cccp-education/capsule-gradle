@@ -21,11 +21,16 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
 == Mission Session 238
 
-* **`GBL-002` (distribution)** — cadrage racine puis `GBL-002-1` TikTok
-  (adaptateur N2 réutilisant le seam `HttpTransport`), `GBL-002-2` calendrier
-  éditorial, `GBL-002-3` analytics.
-* Maintenance consommateur : re-pin `ws` catalogue `0.0.198 → 0.0.201` (optionnel
-  avec le cadrage).
+* **Aucun travail bloquant côté capsule.** `GBL-002` (distribution) est **N3
+  runner** (arbitrage racine 2026-11-18, D1/D2) et **déjà implémenté** dans
+  `runner-gradle/buildSrc/runner/distribution/` (S-058 : TikTok via seam N1
+  `video.kernel.publish`/`HttpTransport`, `CampaignCalendar`, analytics) ;
+  reste **pilote** (upload TikTok réel + cadence). Le rôle capsule (produire le
+  `CampaignBundle`) est clos (CAP-VIRAL).
+* Optionnel (maintenance consommateur) : re-pin `ws` catalogue `0.0.198 → 0.0.201`
+  **avec** une release build-only `capsule 0.0.25` (pour respecter « version
+  build == version publiée ») — à ne faire que sur demande pilote.
+* Ne pas ouvrir de travail de distribution dans capsule (frontière D1).
 
 == Session 236 (TERMINÉE) — adoption N1 QC + release 0.0.24
 
