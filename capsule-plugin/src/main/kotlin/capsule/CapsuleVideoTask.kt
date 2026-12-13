@@ -28,6 +28,7 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import video.kernel.FileVisualSource
+import video.kernel.TextToSpeech
 import video.kernel.VideoRenderRequest
 import video.kernel.segment.VideoKind
 import java.io.File
@@ -65,7 +66,7 @@ open class CapsuleVideoTask : DefaultTask() {
     internal var playwrightCapture: PlaywrightCapture? = null
 
     @get:Internal
-    internal var ttsEngine: TtsEngine? = null
+    internal var ttsEngine: TextToSpeech? = null
 
     @get:Internal
     internal var manimEngine: ManimEngine? = null
@@ -134,7 +135,7 @@ open class CapsuleVideoTask : DefaultTask() {
             captureProvider = captureProvider,
         )
 
-    internal fun resolveTtsEngine(): TtsEngine {
+    internal fun resolveTtsEngine(): TextToSpeech {
         if (ttsEngine != null) return ttsEngine!!
         return CapsuleVideoResolvers.resolveTtsEngine(project, capsuleExtension)
     }
@@ -200,24 +201,22 @@ open class CapsuleVideoTask : DefaultTask() {
     internal fun synthesizeTtsForScript(
         parsed: CapsuleScript,
         audioDir: File,
-        engine: TtsEngine,
+        engine: TextToSpeech,
     ): List<Int> {
         val failedSlides = mutableListOf<Int>()
         for (seg in parsed.segments) {
             val idx = String.format("%02d", seg.index)
             val ttsFile = audioDir.resolve("slide-$idx.mp3")
             if (!ttsFile.exists()) {
-                try {
-                    engine.synthesize(seg.narration, ttsFile)
+                if (engine.synthesize(seg.narration, ttsFile)) {
                     logger.lifecycle("  TTS → {} ({} chars)", ttsFile.name, seg.narration.length)
-                } catch (e: TtsException) {
-                    logger.warn("  TTS retry slide {}: {}", seg.index, e.message)
-                    try {
-                        engine.synthesize(seg.narration, ttsFile)
-                        logger.lifecycle("  TTS → {} (retry, {} chars)", ttsFile.name, seg.narration.length)
-                    } catch (e2: TtsException) {
+                } else {
+                    logger.warn("  TTS retry slide {}", seg.index)
+                    if (!engine.synthesize(seg.narration, ttsFile)) {
                         failedSlides.add(seg.index)
-                        logger.error("  TTS SKIP slide {} after retry: {}", seg.index, e2.message)
+                        logger.error("  TTS SKIP slide {} after retry", seg.index)
+                    } else {
+                        logger.lifecycle("  TTS → {} (retry, {} chars)", ttsFile.name, seg.narration.length)
                     }
                 }
             }
@@ -826,8 +825,8 @@ open class CapsuleVideoTask : DefaultTask() {
                     logger.warn("Audio description: TTS engine unavailable ({}) — skipping", error.message)
                     return
                 }
-        if (!engine.isAvailable()) {
-            logger.warn("Audio description: TTS '{}' unavailable — skipping", engine.name())
+        if (engine is NoOpTtsEngine) {
+            logger.warn("Audio description: TTS is a noop placeholder — skipping")
             return
         }
 
@@ -835,9 +834,8 @@ open class CapsuleVideoTask : DefaultTask() {
         val inputs =
             plan.segments.mapIndexedNotNull { index, segment ->
                 val output = descriptionDir.resolve("description-${String.format("%02d", index + 1)}.mp3")
-                if (!output.exists()) {
-                    runCatching { engine.synthesize(segment.text, output) }
-                        .onFailure { logger.warn("Audio description: TTS failed for cue {} — skipped", index + 1) }
+                if (!output.exists() && !engine.synthesize(segment.text, output)) {
+                    logger.warn("Audio description: TTS failed for cue {} — skipped", index + 1)
                 }
                 output.takeIf { it.isFile && it.length() > 0 }?.let { AudioDescriptionInput(it, segment.startSeconds) }
             }

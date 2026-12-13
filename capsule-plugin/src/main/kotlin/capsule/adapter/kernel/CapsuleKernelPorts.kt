@@ -1,40 +1,29 @@
 package capsule.adapter.kernel
 
 import capsule.SubtitleBurnInService
-import capsule.TtsEngine
 import capsule.audio.AudioPostConfig
 import capsule.audio.AudioPostProcessor
 import video.kernel.AudioPostProduction
 import video.kernel.AudioPostSettings
 import video.kernel.SubtitleBurnIn
-import video.kernel.TextToSpeech
 import java.io.File
 
 /**
  * Capsule-side implementations of the shared N1 video **ports** (EPIC VK-4
- * US-4b→d), so capsule exposes its TTS / audio-post / subtitle-burn-in
- * capabilities through the engine-neutral contract consumed by a generic
- * orchestrator (parity with hyperframes, the second engine).
+ * US-4b→d), so capsule exposes its audio-post / subtitle-burn-in capabilities
+ * through the engine-neutral contract consumed by a generic orchestrator
+ * (parity with hyperframes, the second engine).
  *
- * Adapters, not rewrites: capsule's historical interfaces ([TtsEngine],
- * [AudioPostProcessor], [SubtitleBurnInService]) keep their signatures and
- * behaviour; each adapter only **translates** to the kernel contract —
- * degrading to `false` on failure (the kernel port never throws), mapping the
- * neutral [AudioPostSettings] to the capsule config.
+ * Adapters, not rewrites: capsule's historical interfaces ([AudioPostProcessor],
+ * [SubtitleBurnInService]) keep their signatures and behaviour; each adapter
+ * only **translates** to the kernel contract — degrading to `false` on failure
+ * (the kernel port never throws), mapping the neutral [AudioPostSettings] to
+ * the capsule config.
+ *
+ * Note: the TTS capability is now expressed directly by the engines, which
+ * implement the N1 [video.kernel.TextToSpeech] port (HF-VOICE-PROVIDER A-2) —
+ * no adapter is needed.
  */
-class CapsuleTextToSpeech(
-    private val engine: TtsEngine,
-) : TextToSpeech {
-    override fun synthesize(
-        text: String,
-        output: File,
-    ): Boolean =
-        runCatching {
-            engine.synthesize(text, output)
-            output.exists() && output.length() > 0L
-        }.getOrDefault(false)
-}
-
 class CapsuleAudioPostProduction(
     private val processor: AudioPostProcessor,
 ) : AudioPostProduction {

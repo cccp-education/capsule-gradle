@@ -1,10 +1,8 @@
 package capsule.adapter.kernel
 
 import capsule.SubtitleBurnInService
-import capsule.TtsEngine
 import capsule.audio.AudioPostConfig
 import capsule.audio.AudioPostProcessor
-import contracts.i18n.SupportedLanguage
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
@@ -16,68 +14,13 @@ import java.nio.file.Path
  *
  * The adapters translate capsule's historical interfaces to the engine-neutral
  * contract: `false` on degradation (never throw), and a faithful mapping of the
- * neutral audio-post settings onto capsule's config.
+ * neutral audio-post settings onto capsule's config. The TTS capability is now
+ * expressed directly by the engines (HF-VOICE-PROVIDER A-2), so no TTS adapter
+ * exists anymore.
  */
 class CapsuleKernelPortsTest {
     @TempDir
     lateinit var tmp: Path
-
-    @Test
-    fun `text-to-speech returns true when the engine produces a non-empty file`() {
-        val output = tmp.resolve("narration.mp3").toFile()
-        val engine =
-            object : TtsEngine {
-                override fun synthesize(
-                    text: String,
-                    outputFile: File,
-                ) {
-                    outputFile.writeText("audio:$text")
-                }
-
-                override fun isAvailable(): Boolean = true
-
-                override fun name(): String = "fake"
-
-                override fun language(): SupportedLanguage? = null
-            }
-
-        assertThat(CapsuleTextToSpeech(engine).synthesize("hello", output)).isTrue()
-        assertThat(output.readText()).isEqualTo("audio:hello")
-    }
-
-    @Test
-    fun `text-to-speech degrades to false when the engine throws`() {
-        val engine =
-            object : TtsEngine {
-                override fun synthesize(
-                    text: String,
-                    outputFile: File,
-                ) = error("no piper")
-
-                override fun isAvailable(): Boolean = false
-
-                override fun name(): String = "fake"
-            }
-
-        assertThat(CapsuleTextToSpeech(engine).synthesize("hello", tmp.resolve("x.mp3").toFile())).isFalse()
-    }
-
-    @Test
-    fun `text-to-speech degrades to false when the engine produces nothing`() {
-        val engine =
-            object : TtsEngine {
-                override fun synthesize(
-                    text: String,
-                    outputFile: File,
-                ) { /* no-op */ }
-
-                override fun isAvailable(): Boolean = true
-
-                override fun name(): String = "fake"
-            }
-
-        assertThat(CapsuleTextToSpeech(engine).synthesize("hello", tmp.resolve("x.mp3").toFile())).isFalse()
-    }
 
     @Test
     fun `audio-post maps the neutral settings onto the capsule config`() {

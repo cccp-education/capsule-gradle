@@ -4,9 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import kotlin.test.Test
-import kotlin.test.assertContains
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -103,19 +101,14 @@ class FishAudioTtsEngineTest {
         val transport = RecordingTransport(listOf(FishAudioResponse(500, ByteArray(0))))
         val engine = FishAudioTtsEngine(params(), listOf(FishAudioKey("k")), transport = transport, maxAttempts = 2)
 
-        val error =
-            assertFailsWith<TtsException> {
-                engine.synthesize("Bonjour", File(dir, "slide-03.mp3"))
-            }
-        assertContains(error.message!!, "failed after 2 attempt")
+        assertFalse(engine.synthesize("Bonjour", File(dir, "slide-03.mp3")))
         assertEquals(2, transport.bodies.size)
     }
 
     @Test
     fun `synthesize without a key is a clear failure`() {
         val engine = FishAudioTtsEngine(params(), emptyList(), transport = RecordingTransport(listOf()))
-        val error = assertFailsWith<TtsException> { engine.synthesize("Bonjour", File(dir, "slide-04.mp3")) }
-        assertContains(error.message!!, "no API key")
+        assertFalse(engine.synthesize("Bonjour", File(dir, "slide-04.mp3")))
     }
 
     @Test
@@ -126,8 +119,7 @@ class FishAudioTtsEngineTest {
                 listOf(FishAudioKey("k")),
                 transport = RecordingTransport(listOf(FishAudioResponse(200, wav()))),
             )
-        val error = assertFailsWith<TtsException> { engine.synthesize("Bonjour", File(dir, "slide-05.mp3")) }
-        assertContains(error.message!!, "fishVoice")
+        assertFalse(engine.synthesize("Bonjour", File(dir, "slide-05.mp3")))
     }
 
     @Test

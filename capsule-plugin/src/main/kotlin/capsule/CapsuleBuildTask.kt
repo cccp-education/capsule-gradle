@@ -9,6 +9,7 @@ import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
+import video.kernel.TextToSpeech
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -33,9 +34,9 @@ open class CapsuleBuildTask : DefaultTask() {
     }
 
     @get:Internal
-    internal var ttsEngine: TtsEngine? = null
+    internal var ttsEngine: TextToSpeech? = null
 
-    private fun resolveTtsEngine(): TtsEngine {
+    private fun resolveTtsEngine(): TextToSpeech {
         if (ttsEngine != null) return ttsEngine!!
 
         val configuredEngine = capsuleExtension.ttsEngine.get()
@@ -148,7 +149,7 @@ open class CapsuleBuildTask : DefaultTask() {
         outDir.mkdirs()
 
         val engine = resolveTtsEngine()
-        logger.lifecycle("TTS engine: {}", engine.name())
+        logger.lifecycle("TTS engine: {}", ttsEngineName(engine))
 
         // PRT-01 — "dit / lu": when enabled, the voice speaks the pronunciation form
         // (acronyms spelled, symbols expanded) and the cache is indexed on the
@@ -179,28 +180,27 @@ open class CapsuleBuildTask : DefaultTask() {
 
                 futures.add(
                     executor.submit {
-                        try {
-                            // Une narration déjà présente est respectée, comme le fait
-                            // CapsuleVideoTask : elle vient d'un moteur externe (voix
-                            // clonée, prise retenue à la main) que ce moteur local ne
-                            // sait pas reproduire. Sans ce garde-fou, la relance du
-                            // rendu remplace en silence la voix par le repli piper, et
-                            // rien dans le journal ne dit qu'une piste a été perdue.
-                            // PRT-01 : le cache n'est « frais » que si la clé du texte
-                            // dit correspond (mode prononciation), sinon on conserve
-                            // l'existant comme avant.
-                            if (ttsFile.exists() && ttsFile.length() > 0 && cacheFresh(ttsFile, cacheKey)) {
-                                skipped.incrementAndGet()
-                                logger.lifecycle("  TTS ↷ {} (déjà présent, conservé)", ttsFile.name)
-                                return@submit
-                            }
-                            engine.synthesize(spoken, ttsFile)
+                        // Une narration déjà présente est respectée, comme le fait
+                        // CapsuleVideoTask : elle vient d'un moteur externe (voix
+                        // clonée, prise retenue à la main) que ce moteur local ne
+                        // sait pas reproduire. Sans ce garde-fou, la relance du
+                        // rendu remplace en silence la voix par le repli piper, et
+                        // rien dans le journal ne dit qu'une piste a été perdue.
+                        // PRT-01 : le cache n'est « frais » que si la clé du texte
+                        // dit correspond (mode prononciation), sinon on conserve
+                        // l'existant comme avant.
+                        if (ttsFile.exists() && ttsFile.length() > 0 && cacheFresh(ttsFile, cacheKey)) {
+                            skipped.incrementAndGet()
+                            logger.lifecycle("  TTS ↷ {} (déjà présent, conservé)", ttsFile.name)
+                            return@submit
+                        }
+                        if (engine.synthesize(spoken, ttsFile)) {
                             if (cacheKey != null) writeCacheKey(ttsFile, cacheKey)
                             synthesized.incrementAndGet()
                             logger.lifecycle("  TTS → {} ({} chars)", ttsFile.name, spoken.length)
-                        } catch (e: TtsException) {
+                        } else {
                             failed.incrementAndGet()
-                            logger.error("  TTS FAILED slide {}: {}", seg.index, e.message)
+                            logger.error("  TTS FAILED slide {}", seg.index)
                         }
                     },
                 )
@@ -225,10 +225,23 @@ open class CapsuleBuildTask : DefaultTask() {
             synthesized.get(),
             skipped.get(),
             failed.get(),
-            engine.name(),
+            ttsEngineName(engine),
             cores,
         )
     }
+
+    /**
+     * A-2 — the engines implement the N1 [TextToSpeech] port; `name()` is an
+     * additive auto-description kept off the port, recovered here for logging.
+     */
+    private fun ttsEngineName(engine: TextToSpeech): String =
+        when (engine) {
+            is PiperTtsEngine -> "piper"
+            is EspeakTtsEngine -> "espeak"
+            is FishAudioTtsEngine -> "fish"
+            is NoOpTtsEngine -> "noop"
+            else -> "custom"
+        }
 
     /**
      * PRT-01 — whether an existing take may be reused: always (no key, backward

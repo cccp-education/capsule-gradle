@@ -3,6 +3,7 @@ package capsule
 import capsule.feed.CapsuleScript
 import capsule.feed.SlideSegment
 import org.gradle.testfixtures.ProjectBuilder
+import video.kernel.TextToSpeech
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
@@ -30,24 +31,21 @@ class TtsErrorHandlingTest {
         )
 
     @Test
-    fun `synthesizeTtsForScript returns failed slide indices when TtsException thrown`() {
+    fun `synthesizeTtsForScript returns failed slide indices when synthesis fails`() {
         val task = newTask()
         val audioDir = File(tempDir, "audio").also { it.mkdirs() }
         val parsed = script("OK", "Fail", "AlsoOK")
         val failingEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
-                    if (text.contains("Fail")) throw TtsException("Simulated failure")
-                    outputFile.parentFile.mkdirs()
-                    outputFile.writeText("# $text")
+                    output: File,
+                ): Boolean {
+                    if (text.contains("Fail")) return false
+                    output.parentFile.mkdirs()
+                    output.writeText("# $text")
+                    return true
                 }
-
-                override fun isAvailable() = true
-
-                override fun name() = "failing"
             }
 
         val failed = task.synthesizeTtsForScript(parsed, audioDir, failingEngine)
@@ -62,18 +60,14 @@ class TtsErrorHandlingTest {
         val parsed = script("Fail")
         val attempts = AtomicInteger(0)
         val failingEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
+                    output: File,
+                ): Boolean {
                     attempts.incrementAndGet()
-                    throw TtsException("Always fails")
+                    return false
                 }
-
-                override fun isAvailable() = true
-
-                override fun name() = "failing"
             }
 
         val failed = task.synthesizeTtsForScript(parsed, audioDir, failingEngine)
@@ -89,21 +83,16 @@ class TtsErrorHandlingTest {
         val parsed = script("Flaky")
         val attempts = AtomicInteger(0)
         val flakyEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
-                    if (attempts.incrementAndGet() == 1) {
-                        throw TtsException("Transient failure")
-                    }
-                    outputFile.parentFile.mkdirs()
-                    outputFile.writeText("# $text")
+                    output: File,
+                ): Boolean {
+                    if (attempts.incrementAndGet() == 1) return false
+                    output.parentFile.mkdirs()
+                    output.writeText("# $text")
+                    return true
                 }
-
-                override fun isAvailable() = true
-
-                override fun name() = "flaky"
             }
 
         val failed = task.synthesizeTtsForScript(parsed, audioDir, flakyEngine)
@@ -118,18 +107,15 @@ class TtsErrorHandlingTest {
         val audioDir = File(tempDir, "audio").also { it.mkdirs() }
         val parsed = script("A", "B")
         val okEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
-                    outputFile.parentFile.mkdirs()
-                    outputFile.writeText("# $text")
+                    output: File,
+                ): Boolean {
+                    output.parentFile.mkdirs()
+                    output.writeText("# $text")
+                    return true
                 }
-
-                override fun isAvailable() = true
-
-                override fun name() = "ok"
             }
 
         val failed = task.synthesizeTtsForScript(parsed, audioDir, okEngine)

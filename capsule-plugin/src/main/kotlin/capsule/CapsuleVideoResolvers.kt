@@ -4,6 +4,7 @@ import capsule.multilang.MultiLanguageResolver
 import capsule.viral.ViralViewport
 import org.gradle.api.Project
 import org.gradle.api.logging.Logger
+import video.kernel.TextToSpeech
 import java.io.File
 
 /**
@@ -27,7 +28,7 @@ internal object CapsuleVideoResolvers {
     fun resolveTtsEngine(
         project: Project,
         ext: CapsuleExtension,
-    ): TtsEngine {
+    ): TextToSpeech {
         val langCode = ext.ttsLanguage.get()
         val resolvedLanguage = MultiLanguageResolver.resolve(langCode)?.language
 

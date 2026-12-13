@@ -79,12 +79,7 @@ class CapsuleFishAudioSteps {
 
     @When("the engine synthesises {string}")
     fun theEngineSynthesises(text: String) {
-        failure = null
-        try {
-            engine.synthesize(text, outputFile)
-        } catch (e: Exception) {
-            failure = e.message
-        }
+        failure = if (engine.synthesize(text, outputFile)) null else "synthesis failed"
     }
 
     @Then("the request endpoint is {string}")
@@ -118,10 +113,9 @@ class CapsuleFishAudioSteps {
         assertThat(outputFile.length()).isGreaterThan(0)
     }
 
-    @Then("synthesising fails with {string}")
-    fun synthesisingFailsWith(fragment: String) {
+    @Then("synthesising fails")
+    fun synthesisingFails() {
         assertThat(failure).isNotNull()
-        assertThat(failure).contains(fragment)
     }
 
     @Then("the transport received {int} requests")

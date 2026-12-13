@@ -11,11 +11,13 @@ import contracts.i18n.LanguageCatalog
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.io.TempDir
+import video.kernel.TextToSpeech
 import video.kernel.segment.VideoKind
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -169,17 +171,12 @@ class TtsEngineTest {
     }
 
     @Test
-    fun `piper engine throws TtsException when not available`() {
+    fun `piper engine synthesizes false when not available`() {
         val engine = PiperTtsEngine(executablePath = "/nonexistent/path/piper")
         val tmpFile = File.createTempFile("capsule-test", ".mp3")
         tmpFile.deleteOnExit()
 
-        try {
-            engine.synthesize("Test", tmpFile)
-            error("Expected TtsException")
-        } catch (e: TtsException) {
-            assertTrue(e.message!!.contains("not found"))
-        }
+        assertFalse(engine.synthesize("Test", tmpFile))
     }
 
     @Test
@@ -331,7 +328,7 @@ class CapsuleBuildTaskTest {
 
     private fun createBuildTask(
         scriptDir: File,
-        engine: TtsEngine? = null,
+        engine: TextToSpeech? = null,
     ): CapsuleBuildTask {
         val project = ProjectBuilder.builder().withProjectDir(tempDir).build()
         val ext = CapsuleExtension(project.objects)
@@ -374,11 +371,11 @@ Troisième diapositive.
         val totalCalls = AtomicInteger(0)
 
         val countingEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
+                    output: File,
+                ): Boolean {
                     val current = concurrentCalls.incrementAndGet()
                     totalCalls.incrementAndGet()
                     // Track max concurrency
@@ -387,15 +384,12 @@ Troisième diapositive.
                         old = maxConcurrent.get()
                         if (current <= old) break
                     } while (!maxConcurrent.compareAndSet(old, current))
-                    outputFile.parentFile.mkdirs()
-                    outputFile.writeText("# TTS PLACEHOLDER (counting engine)\n# Text: ${text.take(50)}...")
+                    output.parentFile.mkdirs()
+                    output.writeText("# TTS PLACEHOLDER (counting engine)\n# Text: ${text.take(50)}...")
                     Thread.sleep(50) // simulate work
                     concurrentCalls.decrementAndGet()
+                    return true
                 }
-
-                override fun isAvailable(): Boolean = true
-
-                override fun name(): String = "counting"
             }
 
         val task = createBuildTask(scriptDir, engine = countingEngine)
@@ -424,22 +418,19 @@ Celui-ci aussi.
 
         var callCount = 0
         val failingEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
+                    output: File,
+                ): Boolean {
                     callCount++
                     if (text.contains("échoue")) {
-                        throw TtsException("Simulated failure for slide 2")
+                        return false
                     }
-                    outputFile.parentFile.mkdirs()
-                    outputFile.writeText("# TTS PLACEHOLDER\n# Text: ${text.take(50)}...")
+                    output.parentFile.mkdirs()
+                    output.writeText("# TTS PLACEHOLDER\n# Text: ${text.take(50)}...")
+                    return true
                 }
-
-                override fun isAvailable(): Boolean = true
-
-                override fun name(): String = "failing"
             }
 
         val task = createBuildTask(scriptDir, engine = failingEngine)
@@ -467,7 +458,7 @@ class CapsuleVideoTaskTest {
         deckDir: File,
         scriptDir: File,
         capture: PlaywrightCapture? = null,
-        engine: TtsEngine? = null,
+        engine: TextToSpeech? = null,
     ): CapsuleVideoTask {
         val project = ProjectBuilder.builder().withProjectDir(tempDir).build()
         val ext = CapsuleExtension(project.objects)
@@ -635,20 +626,17 @@ Voici le contenu principal.
 
         var callCount = 0
         val failingEngine =
-            object : TtsEngine {
+            object : TextToSpeech {
                 override fun synthesize(
                     text: String,
-                    outputFile: File,
-                ) {
+                    output: File,
+                ): Boolean {
                     callCount++
-                    if (text.contains("Échoue")) throw TtsException("Simulated failure")
-                    outputFile.parentFile.mkdirs()
-                    outputFile.writeText("# TTS PLACEHOLDER\n# Text: $text")
+                    if (text.contains("Échoue")) return false
+                    output.parentFile.mkdirs()
+                    output.writeText("# TTS PLACEHOLDER\n# Text: $text")
+                    return true
                 }
-
-                override fun isAvailable() = true
-
-                override fun name() = "failing"
             }
 
         task.synthesizeTtsForScript(parsed, audioDir, failingEngine)
@@ -1441,13 +1429,8 @@ class AudioQualityConstraintTest {
         val engine = EspeakTtsEngine(executablePath = "/nonexistent/path/mon-espeak")
         assertEquals(false, engine.isAvailable())
 
-        val failure =
-            assertFailsWith<TtsException> {
-                engine.synthesize("bonjour", File.createTempFile("espeak-borne", ".mp3").apply { deleteOnExit() })
-            }
-        assertTrue(
-            failure.message!!.contains("/nonexistent/path/mon-espeak"),
-            "le diagnostic doit nommer le chemin demandé : ${failure.message}",
+        assertFalse(
+            engine.synthesize("bonjour", File.createTempFile("espeak-borne", ".mp3").apply { deleteOnExit() }),
         )
     }
 

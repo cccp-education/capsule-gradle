@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
+import video.kernel.TextToSpeech
 import java.io.File
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -76,7 +77,7 @@ internal sealed interface FishFailure {
 /**
  * CAP-FISH-AUDIO US-2 — the Fish Audio cloud TTS engine (cloned voice).
  *
- * A 4th [TtsEngine], additive: Piper/Espeak/NoOp are untouched. It POSTs a JSON
+ * A 4th [TextToSpeech] engine, additive: Piper/Espeak/NoOp are untouched. It POSTs a JSON
  * body to [FishAudioParams.endpoint] with the `Bearer` key, requests a WAV
  * (`prepa` lesson: the default MP3 adds a compression generation) and converts
  * it to the pipeline MP3 via [AudioConversionUtil.wavToMp3].
@@ -110,24 +111,25 @@ class FishAudioTtsEngine(
     private val transport: FishAudioTransport = HttpClientFishAudioTransport(),
     private val maxAttempts: Int = 3,
     internal val retryDelay: (Duration) -> Duration = { it },
-) : TtsEngine {
+) : TextToSpeech {
     private val mapper = ObjectMapper().registerKotlinModule()
 
-    override fun isAvailable(): Boolean = keys.any { it.key.isNotBlank() }
+    fun isAvailable(): Boolean = keys.any { it.key.isNotBlank() }
 
-    override fun name(): String = "fish"
+    fun name(): String = "fish"
 
     override fun synthesize(
         text: String,
-        outputFile: File,
-    ) {
+        output: File,
+    ): Boolean {
         val key =
             keys.firstOrNull { it.key.isNotBlank() }?.key
-                ?: throw TtsException("Fish Audio: no API key (the fish-audio pool is empty)")
+                ?: return false
 
-        if (params.voice.isBlank()) {
-            throw TtsException("Fish Audio: tts.fishVoice (the reference_id) must not be blank")
-        }
+        if (params.voice.isBlank()) return false
+
+        val wavFile = File(output.parentFile, output.nameWithoutExtension + ".wav")
+        wavFile.parentFile.mkdirs()
 
         val body =
             mapper.writeValueAsBytes(
@@ -146,25 +148,21 @@ class FishAudioTtsEngine(
                 "model" to params.model,
             )
 
-        val wavFile = File(outputFile.parentFile, outputFile.nameWithoutExtension + ".wav")
-        wavFile.parentFile.mkdirs()
-
         val bytes =
             runBlocking {
                 retryPolicy().retryEither {
                     attemptOnce(params.endpoint, headers, body)
                 }
-            }.getOrElse { failure ->
-                throw TtsException("Fish Audio synthesis failed after $maxAttempts attempt(s): ${failure.reason}")
-            }
+            }.getOrNull() ?: return false
 
-        val tmp = File(wavFile.parentFile, wavFile.name + ".part")
-        tmp.writeBytes(bytes)
-        if (!FileReplace.moveOver(tmp, wavFile)) {
-            throw TtsException("Fish Audio: could not materialise the WAV take")
-        }
-        AudioConversionUtil.wavToMp3(wavFile, outputFile, ffmpegPath)
-        wavFile.delete()
+        return runCatching {
+            val tmp = File(wavFile.parentFile, wavFile.name + ".part")
+            tmp.writeBytes(bytes)
+            check(FileReplace.moveOver(tmp, wavFile)) { "could not materialise the WAV take" }
+            AudioConversionUtil.wavToMp3(wavFile, output, ffmpegPath)
+            wavFile.delete()
+            output.exists() && output.length() > 0L
+        }.getOrDefault(false)
     }
 
     /**

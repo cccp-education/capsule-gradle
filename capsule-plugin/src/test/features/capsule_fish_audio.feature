@@ -1,7 +1,7 @@
 @fish
 Feature: Fish Audio cloud TTS engine
 
-  The Fish Audio engine is a 4th additive TtsEngine (cloned voice). Tests never
+  The Fish Audio engine is a 4th additive TextToSpeech engine (cloned voice). Tests never
   call the real service: the HTTP transport is injected, so a fake returns canned
   WAV bytes (or a failure status). No API key, no network.
 
@@ -19,7 +19,7 @@ Feature: Fish Audio cloud TTS engine
     Given a Fish Audio engine without a key
     When the engine synthesises "Bonjour"
     Then the Fish Audio engine is unavailable
-    And synthesising fails with "no API key"
+    And synthesising fails
 
   Scenario: A transient failure is retried then succeeds
     Given a Fish Audio engine with a key
@@ -32,7 +32,8 @@ Feature: Fish Audio cloud TTS engine
     Given a Fish Audio engine with a key
     And the transport always returns 500
     When the engine synthesises "Bonjour"
-    Then synthesising fails with "failed after 3 attempt"
+    Then synthesising fails
+    And the transport received 3 requests
 
   Scenario: The key never leaks through the engine rendering
     Given a Fish Audio engine with a key
