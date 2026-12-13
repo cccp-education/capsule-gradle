@@ -2,6 +2,15 @@
 :toc:
 :last_update: 2026-12-13 (S-237 — propagation `capsule 0.0.24` vérifiée + catalogue MEMPHIS `0.0.201` déclarant `capsule-plugin 0.0.24`.)
 
+== 🔎 État courant du code (vérifié S-237)
+
+_Ancre de synchronisation backlog ↔ code ; **supersède les comptages d'audit antérieurs** (ex. S-178 « 19 domaines / 38 `CucumberTaskSpec` / 44 `.feature` / Gradle 9.8.1 »)._
+
+* Version plugin : `capsule = "0.0.24"` (publiée Central, tag `v0.0.24` ; `capsule-plugin 0.0.24` déclaré au catalogue MEMPHIS `0.0.201`).
+* Dépendances : `ws` catalogue `0.0.198`, plateforme BOM `0.0.198` ; N1 `video-kernel 0.11.1`.
+* QC voix : les **primitives pures** (`TextNormalizer`, `NumberSpeller`, `WordAligner`, `FidelityScorer`, `SnrEstimator`, `VoiceScore`) viennent de `video.kernel.voice.*` (N1, S-236) ; `capsule.voice` ne conserve que `VoiceQualityGate`/`VoiceVerdict`/`VoiceThresholds`/`VoiceVerifier`/`VoiceReportJson`/`TakeSelector`/`SpeechRecognizer`/tasks.
+* Code mesuré : **21** sous-paquets de domaine (`src/main/kotlin/capsule/*`), **64** `CucumberTaskSpec` (`build.gradle.kts`), **50** fichiers `.feature`, wrapper Gradle **9.9.4**, **0** item `[ ]` en attente.
+
 == ✅ HF-VOICE-PROVIDER A — adoption N1 voix (S-233→S-236, capsule)
 
 _EPIC transverse piloté hyperframes_ (`.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`
@@ -481,6 +490,8 @@ Rapports : `.agents/sessions/166-cap-qc-prt-04-03-09-06.adoc`,
 
 '''
 == 🎤 CAP-QC-VOICE — ✅ TERMINÉ 5/5 (S-174)
+
+_Note de synchronisation (S-236/237)_ : les primitives `TextNormalizer`/`NumberSpeller`/`WordAligner`/`FidelityScorer`/`SnrEstimator`/`VoiceScore` listées ci-dessous comme « domaine pur `capsule.voice` » ont été **déplacées au N1** `video.kernel.voice.*` (suppression des copies locales, S-236). `capsule.voice` conserve la couche QC (`VoiceQualityGate`/`VoiceVerdict`/`VoiceThresholds`/`VoiceVerifier`/`VoiceReportJson`), plus riche que le gate générique N1 (surplus + silence + SNR 66 dB + codes de raison stables).
 _📖 Littérature : `.agents/CADRAGE_EPIC_CAP_QC_VOICE.adoc`._
 
 _Contrôle qualité de voix par ASR (PRT-02 du portage `prepa` → capsule). **Prouver que la
