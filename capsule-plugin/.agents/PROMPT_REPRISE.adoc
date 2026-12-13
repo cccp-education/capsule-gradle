@@ -1,10 +1,31 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 236 TERMINÉE → 237)
-:session: 237
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 237 TERMINÉE → 238)
+:session: 238
 :borough: Détroit
 :date: 2026-12-13
-:etat: ✅ S-236 — adoption N1 QC `video.kernel.voice.*` (5 copies supprimées) + release **`capsule-plugin 0.0.24`** (Central `e44cda22`, tag `v0.0.24`).
-:session_precedente: 235 — adoption N1 `VoiceMapping` + release 0.0.23
+:etat: ✅ S-237 — propagation `capsule 0.0.24` vérifiée (repo1 200) + catalogue MEMPHIS **0.0.201** (`capsule-plugin 0.0.24`, bundle `6a6a4bd5`, tag `v0.0.201`).
+:session_precedente: 236 — adoption N1 QC + release 0.0.24
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+
+== Session 237 (TERMINÉE) — propagation 0.0.24 + catalogue MEMPHIS 0.0.201
+
+* Propagation `capsule-plugin` **0.0.23** et **0.0.24** confirmée sur repo1
+  (POM + JAR + marker HTTP 200).
+* Catalogue MEMPHIS **0.0.201** (session MEMPHIS S-398) : toml source unique
+  `workspace-bom 0.0.201`, `capsule-plugin 0.0.24` ; Central régénéré ;
+  `PlatformCatalogAlignmentTest` verte en local (exception quota GH Actions) ;
+  `verifyCatalogueChannels` + `verifyBomChannel` VERTES ; publication nmcp
+  bundle `6a6a4bd5` ; tag `v0.0.201`.
+* Preuve : `workspace-catalog:0.0.201` déclare `capsule-plugin 0.0.24`, le BOM
+  `0.0.201` le contraint (HTTP 200). Rapport
+  `.agents/sessions/237-verify-and-memphis-catalog.adoc`.
+
+== Mission Session 238
+
+* **`GBL-002` (distribution)** — cadrage racine puis `GBL-002-1` TikTok
+  (adaptateur N2 réutilisant le seam `HttpTransport`), `GBL-002-2` calendrier
+  éditorial, `GBL-002-3` analytics.
+* Maintenance consommateur : re-pin `ws` catalogue `0.0.198 → 0.0.201` (optionnel
+  avec le cadrage).
 
 == Session 236 (TERMINÉE) — adoption N1 QC + release 0.0.24
 
@@ -22,13 +43,6 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
   clôture (uploads acceptés, propagation différée) ; `0.0.22` servie (200).
   **Ne jamais re-tag** — `0.0.24` supersède `0.0.23`. Rapport
   `.agents/sessions/236-n1-voice-qc-adoption.adoc`.
-
-== Mission Session 237
-
-* Vérifier la propagation repo1 `capsule 0.0.24` (POM/JAR/marker HTTP 200).
-* Déclarer `capsule-plugin 0.0.24` au catalogue/BOM MEMPHIS (DAG consommateur).
-* Puis `GBL-002` (distribution) : `GBL-002-1` TikTok (adaptateur N2 réutilisant le
-  seam `HttpTransport`), `GBL-002-2` calendrier éditorial, `GBL-002-3` analytics.
 
 == Session 235 (TERMINÉE) — adoption N1 VoiceMapping + release 0.0.23
 

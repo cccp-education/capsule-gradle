@@ -1,6 +1,6 @@
 = BACKLOG — capsule-gradle (Détroit)
 :toc:
-:last_update: 2026-12-13 (S-236 — adoption N1 QC `video.kernel.voice.*` + release `capsule-plugin 0.0.24`.)
+:last_update: 2026-12-13 (S-237 — propagation `capsule 0.0.24` vérifiée + catalogue MEMPHIS `0.0.201` déclarant `capsule-plugin 0.0.24`.)
 
 == ✅ HF-VOICE-PROVIDER A — adoption N1 voix (S-233→S-236, capsule)
 

@@ -359,3 +359,16 @@ préexistante soldée (import mort `arrow.core.getOrElse`, ordre d'imports
 `capsule-plugin 0.0.24` (Central bundle `e44cda22`, tag `v0.0.24`). Propagation
 repo1 différée à la clôture (à surveiller). Rapport
 `.agents/sessions/236-n1-voice-qc-adoption.adoc`.
+
+== Session 237 — propagation 0.0.24 + catalogue MEMPHIS 0.0.201 (2026-12-13)
+
+Propagation `capsule-plugin` 0.0.23/0.0.24 confirmée sur repo1 (POM + JAR +
+marker HTTP 200). Catalogue MEMPHIS **0.0.201** (session MEMPHIS S-398, menée
+depuis cette session) : toml source unique `workspace-bom 0.0.201`,
+`capsule-plugin 0.0.24` ; Central régénéré ; `PlatformCatalogAlignmentTest`
+ré-alignée et verte en local (exception quota GitHub Actions) ;
+`verifyCatalogueChannels` + `verifyBomChannel` VERTES ; `workspace-bom` +
+`workspace-catalog` 0.0.201 publiés Central (bundle `6a6a4bd5`, AUTOMATIC),
+propagation 200, tag `v0.0.201`. Preuve : le catalogue servi déclare
+`capsule-plugin 0.0.24`, le BOM le contraint. Rapport
+`.agents/sessions/237-verify-and-memphis-catalog.adoc`.

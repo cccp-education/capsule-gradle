@@ -1,0 +1,46 @@
+= Session 237 — propagation 0.0.24 vérifiée + catalogue MEMPHIS 0.0.201
+:date: 2026-12-13
+:borough: Détroit (capsule, N2) — action cross-borough MEMPHIS (N0)
+:score: 9/10
+
+== Mission
+
+Première suite de S-236 : vérifier la propagation `capsule-plugin 0.0.24` sur
+Maven Central, puis déclarer `capsule-plugin 0.0.24` au catalogue/BOM workspace
+(MEMPHIS, étape DAG consommateur).
+
+== Livré
+
+. **Propagation confirmée** : `repo1.maven.org` sert désormais `capsule-plugin`
+   **0.0.23** et **0.0.24** (POM + JAR + marker de plugin, HTTP 200). La latence
+   Central observée en S-236 (~1 h) s'est résorbée ; `0.0.22` reste servie.
+. **Catalogue MEMPHIS 0.0.201** (session MEMPHIS S-398, menée depuis cette
+   session) : toml source unique `workspace-bom 0.0.200 → 0.0.201`,
+   `capsule-plugin 0.0.23 → 0.0.24` ; projection Central régénérée ;
+   `PlatformCatalogAlignmentTest` ré-alignée et verte **en local** (exception
+   quota GitHub Actions MEMPHIS) ; `verifyCatalogueChannels` + `verifyBomChannel`
+   VERTES ; `workspace-bom` + `workspace-catalog` **0.0.201** publiés Central
+   (bundle `6a6a4bd5`, AUTOMATIC) ; tag `v0.0.201`.
+. **Preuve de la déclaration** : le catalogue servi `workspace-catalog:0.0.201`
+   contient `capsule-plugin = "0.0.24"` et le BOM `workspace-bom:0.0.201` contraint
+   `education.cccp:capsule-plugin:0.0.24` (HTTP 200 POM/.module).
+
+== DAG
+
+`video-kernel 0.11.1` → `capsule-plugin 0.0.24` → **catalogue/BOM 0.0.201** →
+consommateurs. Reste (maintenance consommateur) : capsule re-pin `ws` catalogue
+`0.0.198 → 0.0.201` (peut être fait avec `GBL-002` ou une session dédiée).
+
+== Gates
+
+Propagation vérifiée (HTTP 200). Côté capsule : aucun code modifié cette
+session (S-236 a livré le refactor + release). Côté MEMPHIS : gardes catalogue
+vertes, publication nmcp acceptée, propagation vérifiée. Rapports croisés :
+`.agents/sessions/237-verify-and-memphis-catalog.adoc` (capsule) +
+`workspace-bom/.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
+
+== Suite
+
+`GBL-002` (distribution du produit capsule) : `GBL-002-1` TikTok (adaptateur N2
+réutilisant le seam `HttpTransport`), `GBL-002-2` calendrier éditorial,
+`GBL-002-3` analytics — cadrage racine puis implémentation par US.
