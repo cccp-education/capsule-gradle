@@ -1,10 +1,27 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 234 TERMINÉE → 235)
-:session: 235
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 235 TERMINÉE → 236)
+:session: 236
 :borough: Détroit
 :date: 2026-12-13
-:etat: ✅ S-234 — A-3/A-4 (VoiceCatalog + resolveTtsEngine(voice)) + release **`capsule-plugin 0.0.22`** (Central `71b83bc6`, tag `v0.0.22`).
-:session_precedente: 233 — A-2 port TTS unifié ✅
+:etat: ✅ S-235 — consolidation N1 `VoiceMapping` adoptée (video-kernel 0.11.1) + release **`capsule-plugin 0.0.23`** (Central `cea2c208`, tag `v0.0.23`).
+:session_precedente: 234 — A-3/A-4 + release 0.0.22 ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+
+== Session 235 (TERMINÉE) — adoption N1 VoiceMapping + release 0.0.23
+
+* `capsule/multilang/VoiceMapping.kt` **supprimé** ; `MultiLanguageResolver` +
+  `CapsuleVideoResolvers` utilisent `video.kernel.voice.VoiceMapping` (reverse
+  lookups `codeByPiperModel`/`codeByEspeakVoice` de 0.11.1).
+* ws `0.0.140 → 0.0.198` (video-kernel 0.11.1) ; platform BOM `0.0.137 → 0.0.198` ;
+  version `0.0.23`. Central bundle `cea2c208` (AUTOMATIC), tag `v0.0.23`.
+* **QC `capsule.voice.*` NON adopté** (reporté) : `VoiceVerifier`,
+  `VerifyCapsuleVoiceTask`, `FidelityScorer`, `WordAligner`, `SnrEstimator`,
+  `TextNormalizer`, `NumberSpeller` restent locaux — prochain refactor dédié
+  (le N1 `video.kernel.voice` les porte déjà).
+
+== Mission Session 236
+
+* Adopter le QC `video.kernel.voice.*` dans `capsule.voice` (supprimer les copies
+  locales) → release `capsule 0.0.24`.
 
 == Session 234 (TERMINÉE) — A-3/A-4 + release 0.0.22
 
