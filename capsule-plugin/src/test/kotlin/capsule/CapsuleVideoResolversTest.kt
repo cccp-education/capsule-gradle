@@ -1,9 +1,12 @@
 package capsule
 
+import capsule.multilang.VoiceMapping
+import contracts.i18n.LanguageCatalog
 import org.gradle.api.Project
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import video.kernel.voice.VoiceSpec
 import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -31,6 +34,28 @@ class CapsuleVideoResolversTest {
         ext.ttsLanguage.set("fr")
 
         assertIs<NoOpTtsEngine>(CapsuleVideoResolvers.resolveTtsEngine(project, ext))
+    }
+
+    @Test
+    fun `resolveTtsEngine from an unknown-provider voice is NoOp`() {
+        val voice =
+            VoiceSpec(
+                id = "x",
+                name = "X",
+                language = LanguageCatalog.findByCode("fr")!!,
+                provider = "unknown",
+            )
+
+        assertIs<NoOpTtsEngine>(CapsuleVideoResolvers.resolveTtsEngine(voice, project, ext))
+    }
+
+    @Test
+    fun `resolveTtsEngine from a catalog voice resolves a TextToSpeech (engine or NoOp fallback)`() {
+        val voice = VoiceMapping.voiceCatalog().find("piper-fr")!!
+
+        val engine = CapsuleVideoResolvers.resolveTtsEngine(voice, project, ext)
+
+        assertTrue(engine is PiperTtsEngine || engine is NoOpTtsEngine)
     }
 
     @Test

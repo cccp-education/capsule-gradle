@@ -1,10 +1,12 @@
 package capsule
 
 import capsule.multilang.MultiLanguageResolver
+import capsule.multilang.VoiceMapping
 import capsule.viral.ViralViewport
 import org.gradle.api.Project
 import org.gradle.api.logging.Logger
 import video.kernel.TextToSpeech
+import video.kernel.voice.VoiceSpec
 import java.io.File
 
 /**
@@ -103,6 +105,76 @@ internal object CapsuleVideoResolvers {
             else -> NoOpTtsEngine()
         }
     }
+
+    /**
+     * Resolves the TTS engine from a catalog [voice] (HF-VOICE-PROVIDER A-4).
+     *
+     * The voice was selected by the neutral [video.kernel.voice.VoiceSelector]
+     * over [VoiceMapping.voiceCatalog] — here its `provider` and `language` are
+     * mapped back onto the concrete engine, with the same availability check,
+     * `StrictModeGuard` and NoOp fallback as the config-string resolver above.
+     */
+    fun resolveTtsEngine(
+        voice: VoiceSpec,
+        project: Project,
+        ext: CapsuleExtension,
+    ): TextToSpeech =
+        when (voice.provider) {
+            "piper" -> {
+                val model = VoiceMapping.piperModel(voice.language.code) ?: "fr_FR-siwis-medium"
+                val engine = PiperTtsEngine(ext.piperExecutablePath.get(), model, language = voice.language)
+                if (engine.isAvailable()) {
+                    engine
+                } else {
+                    StrictModeGuard.requireAvailable(
+                        strict = ext.strictMode.get(),
+                        engineName = "piper",
+                        isAvailable = false,
+                        path = ext.piperExecutablePath.get(),
+                    )
+                    NoOpTtsEngine()
+                }
+            }
+            "espeak" -> {
+                val engine = EspeakTtsEngine(language = voice.language)
+                if (engine.isAvailable()) {
+                    engine
+                } else {
+                    StrictModeGuard.requireAvailable(
+                        strict = ext.strictMode.get(),
+                        engineName = "espeak",
+                        isAvailable = false,
+                        path = "espeak",
+                    )
+                    NoOpTtsEngine()
+                }
+            }
+            "fish", "fish-audio" -> {
+                val keys = CapsuleConfigLoader.loadFishAudio(project.file(ext.fishAudioConfigPath.get()))
+                val params =
+                    FishAudioParams(
+                        voice = ext.ttsFishVoice.get(),
+                        model = ext.ttsFishModel.get(),
+                        format = ext.ttsFishFormat.get(),
+                        temperature = ext.ttsFishTemperature.get(),
+                        topP = ext.ttsFishTopP.get(),
+                        endpoint = ext.ttsFishEndpoint.get(),
+                    )
+                val engine = FishAudioTtsEngine(params, keys, ffmpegPath = ext.ffmpegExecutablePath.get())
+                if (engine.isAvailable()) {
+                    engine
+                } else {
+                    StrictModeGuard.requireAvailable(
+                        strict = ext.strictMode.get(),
+                        engineName = "fish",
+                        isAvailable = false,
+                        path = ext.fishAudioConfigPath.get(),
+                    )
+                    NoOpTtsEngine()
+                }
+            }
+            else -> NoOpTtsEngine()
+        }
 
     /** Resolves the Manim engine with a NoOp fallback (observable via [logger]). */
     fun resolveManimEngine(
