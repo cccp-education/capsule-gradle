@@ -27,3 +27,12 @@ Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).
 * Couche QC capsule conservée (surplus + silence + SNR 66 dB + codes stables).
 * Dette ktlint préexistante soldée ; release `capsule-plugin 0.0.24` (tag `v0.0.24`).
 * Rapport `.agents/sessions/236-n1-voice-qc-adoption.adoc`.
+
+== Session 237 — 2026-12-13 — propagation 0.0.24 + catalogue MEMPHIS 0.0.201
+
+* Propagation `capsule-plugin` 0.0.23/0.0.24 vérifiée (repo1 POM/JAR/marker 200).
+* Catalogue MEMPHIS **0.0.201** (S-398) : `capsule-plugin 0.0.24`, bundle
+  `6a6a4bd5`, propagation 200, tag `v0.0.201`.
+* Correction de périmètre : `GBL-002` distribution = N3 runner (déjà S-058,
+  reste pilote), pas capsule.
+* Rapport `.agents/sessions/237-verify-and-memphis-catalog.adoc`.
