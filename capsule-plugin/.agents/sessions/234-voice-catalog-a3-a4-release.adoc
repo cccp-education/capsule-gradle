@@ -1,0 +1,34 @@
+= Session 234 — HF-VOICE-PROVIDER A-3/A-4 + release capsule 0.0.22
+:date: 2026-12-13
+:borough: Détroit (capsule, N2)
+:score: 9/10
+
+== Mission
+
+Finaliser la consommation capsule du catalogue de voix (A-3/A-4) et servir la
+vague HF-VOICE-PROVIDER en release.
+
+== A-3 — `VoiceMapping` → `VoiceCatalog`
+
+* `settings.gradle.kts` : catalogue `ws` `0.0.140 → 0.0.190` (video-kernel 0.10.0
+  → `video.kernel.voice.*`).
+* `VoiceMapping.voiceCatalog()` : 22 Piper (`NEURAL`) + 22 espeak (`FORMANT`), une
+  voix par langue `LanguageCatalog`. Fish (cloud, voix clonée non-langue) hors
+  catalogue. Test `VoiceMappingTest`.
+
+== A-4 — `resolveTtsEngine(voice)`
+
+* `CapsuleVideoResolvers.resolveTtsEngine(voice: VoiceSpec, project, ext)` : mappe
+  une voix du catalogue vers l'engine concret (même disponibilité + StrictModeGuard
+  + repli NoOp). Tests (provider inconnu → NoOp ; voix catalogue → Piper/NoOp).
+
+== Release `capsule-plugin 0.0.22`
+
+* Toml local `capsule = "0.0.22"` ; `publishAggregationToCentralPortal` bundle
+  `71b83bc6-dd24-44e0-ba9c-33d43e0eae11` (AUTOMATIC) ; tag annoté **`v0.0.22`**.
+* Déclaration catalogue MEMPHIS faite en S-396 (`capsule-plugin 0.0.22`).
+
+== Gates (Local = Build)
+
+`compileKotlin`/`compileTestKotlin` VERTS ; version résolue `0.0.22` vérifiée.
+Tests en CI (commit `70608c8`).
