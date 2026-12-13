@@ -9,6 +9,8 @@ _Derniere rotation_ : 2026-10-31 (S-211) — Release `capsule-plugin 0.0.14`. Ra
 |===
 |# |Date |Type |Sujet |Score
 
+| 233 | 2026-12-13 | refactor (N1) | **HF-VOICE-PROVIDER A-2 — port TTS unifié.** `capsule.TtsEngine` supprimé ; Piper/Espeak/NoOp/Fish implémentent `video.kernel.TextToSpeech` (`synthesize` booléen, jamais de throw) + `name()`/`isAvailable()`/`language()` additives ; `CapsuleTextToSpeech` supprimé ; retry booléen ; `TtsException` = échec tâche seulement. Net −120 lignes. `compileKotlin`/`compileTestKotlin` VERTS, tests CI (commit `2f6ed3b`). Rapport `.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`. | 9/10
+
 | 229 | 2026-11-18 | refactor (N1) | **Adoption `video-kernel 0.9.2`** — notes d'orateur (`RevealJsSpeakerNoteParser` délègue à `SpeakerNoteBlockParser`) + musique (copie `capsule.audio.music.MusicLibrary` supprimée, types `video.kernel.music.*` ; `MusicAssetResolver` reste N2). `compileKotlin`/`compileTestKotlin` + `ktlintCheck` VERTS ; CI `Test` verte `44221128811`. Adoption non servie (artefact `0.0.21`) → release `0.0.22` au DAG. Rapport `.agents/sessions/229-video-kernel-adoption.adoc`. | 9/10
 | 223 | 2026-11-13 | build (CNV-17) | **JitPack canal unique.** Coordonnées de consommation JitPack : `codebase-plugin` ← `com.github.cccp-education.codebase-gradle`, `i18n-contracts`/`codebase-contracts` `0.0.136` ← `workspace-bom` JitPack, `video-kernel` ← `com.github.cccp-education:video-kernel-gradle` ; plateforme `workspace-bom:0.0.136` JitPack (littéral) ; shim conventions `0.0.17` (sans `v`) + dépôt `jitpack.io` en résolution (racine + sous-build). Aucun test modifié. CI **verte** : `Test` `43469627369` + `Full Tests` `43469627355` (commit `0c74e1b`). Rapport `.agents/sessions/223-cnv-17-jitpack-channel.adoc`. | 9/10
 

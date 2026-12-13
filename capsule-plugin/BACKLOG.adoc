@@ -1,6 +1,19 @@
 = BACKLOG — capsule-gradle (Détroit)
 :toc:
-:last_update: 2026-12-01 (S-231 — retry `apt-get` ffmpeg+espeak (flake miroir infra) + sweep Gradle 9.9.3 / conventions 0.0.22.)
+:last_update: 2026-12-13 (S-233 — HF-VOICE-PROVIDER A-2 : port TTS unifié sur `TextToSpeech`, `TtsEngine` supprimé.)
+
+== ✅ HF-VOICE-PROVIDER A-2 — port TTS unifié (S-233)
+
+_EPIC transverse piloté hyperframes_ : `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`
+(côté hyperframes). **A-2** supprime le split-brain `capsule.TtsEngine` : les
+engines (`Piper`/`Espeak`/`NoOp`/`Fish`) implémentent directement le port N1
+`video.kernel.TextToSpeech` (`synthesize` booléen, jamais de throw), avec
+`name()`/`isAvailable()`/`language()` additives. `CapsuleTextToSpeech` (adapter)
+supprimé ; retry booléen ; `TtsException` = échec tâche. Net −120 lignes.
+
+_Reste EPIC A_ : A-3 (`VoiceMapping` → `VoiceCatalog`), A-4
+(`resolveTtsEngine(voice)`), A-5 (hyperframes adopte). Rapport
+`.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`.
 
 == ✅ CI hardening — retry `apt-get` ffmpeg+espeak (S-231)
 

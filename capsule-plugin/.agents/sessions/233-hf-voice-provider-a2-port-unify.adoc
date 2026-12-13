@@ -1,0 +1,47 @@
+= Session 233 — HF-VOICE-PROVIDER A-2 (unifier le port TTS, supprimer `TtsEngine`)
+:date: 2026-12-13
+:borough: Détroit (capsule, N2)
+:pilot: hyperframes (EPIC transverse HF-VOICE-PROVIDER)
+:score: 9/10
+
+== Mission
+
+US **A-2** de l'EPIC transverse `HF-VOICE-PROVIDER` (cadré hyperframes S-077) :
+supprimer le split-brain `capsule.TtsEngine` et faire implémenter le port N1
+`video.kernel.TextToSpeech` directement aux engines.
+
+== Livré
+
+. `interface TtsEngine` supprimé. Les 4 engines (`PiperTtsEngine`,
+  `EspeakTtsEngine`, `NoOpTtsEngine`, `FishAudioTtsEngine`) implémentent
+  `video.kernel.TextToSpeech` : `synthesize(text, output): Boolean` (jamais de
+  throw, `false` en dégradation), avec `name()`/`isAvailable()`/`language()`
+  conservés en méthodes additives (D1).
+. `CapsuleTextToSpeech` (adapter) supprimé — les engines **sont** le port.
+. `CapsuleVideoResolvers.resolveTtsEngine` + `CapsuleBuildTask` +
+  `CapsuleVideoTask` retournent/consomment `TextToSpeech` ; la logique de retry
+  de `synthesizeTtsForScript` bascule sur le retour booléen (retry une fois,
+  idem). Audio-description : `is NoOpTtsEngine` remplace le contrôle mort
+  `isAvailable()`.
+. `TtsException` conservé uniquement pour l'échec tâche (`fallback disabled`,
+  agrégation des échecs dans `CapsuleBuildTask`), plus pour l'engine.
+
+== Tests
+
+. `object : TtsEngine` → `object : TextToSpeech` (retour booléen) dans
+  `TtsErrorHandlingTest`, `CapsulePluginTest`.
+. `assertFailsWith<TtsException>` → `assertFalse` (Fish, Piper, Espeak).
+. `CapsuleKernelPortsTest` : 3 tests `CapsuleTextToSpeech` retirés.
+. `capsule_fish_audio.feature` + `CapsuleFishAudioSteps` : « synthesising fails »
+  (booléen) au lieu du message d'exception.
+
+== Gates (Local = Build)
+
+`compileKotlin` + `compileTestKotlin` **VERTS**. Tests en CI (commit `2f6ed3b`
+poussé). Net −120 lignes (split-brain + adapter retirés).
+
+== Suite EPIC A
+
+* A-3 — `VoiceMapping` → `VoiceCatalog` exposé (Piper 22, espeak, Fish).
+* A-4 — `resolveTtsEngine(voice)` + sélection.
+* A-5 — hyperframes adopte le catalogue (fin espeak-only).
