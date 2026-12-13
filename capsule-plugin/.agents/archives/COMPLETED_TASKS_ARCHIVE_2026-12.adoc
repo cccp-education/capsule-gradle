@@ -19,3 +19,11 @@ Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.
+
+== Session 236 — 2026-12-13 — adoption N1 QC + release 0.0.24
+
+* 5 copies QC voix supprimées (`TextNormalizer`/`NumberSpeller`/`WordAligner`/
+  `FidelityScorer`/`SnrEstimator`, −351 l.) → `video.kernel.voice.*` (0.11.1).
+* Couche QC capsule conservée (surplus + silence + SNR 66 dB + codes stables).
+* Dette ktlint préexistante soldée ; release `capsule-plugin 0.0.24` (tag `v0.0.24`).
+* Rapport `.agents/sessions/236-n1-voice-qc-adoption.adoc`.

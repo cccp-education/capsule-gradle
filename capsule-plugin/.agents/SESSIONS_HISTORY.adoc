@@ -320,3 +320,42 @@ aucune publication. Rapport `.agents/sessions/228-gbl-014-4-and-node-lts.adoc`.
 == Session 388 — maintenance transverse (2026-12-12)
 
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
+
+'''
+
+== Session 233 — HF-VOICE-PROVIDER A-2 : port TTS unifié (2026-12-13)
+
+`TtsEngine` capsule supprimé ; `Piper`/`Espeak`/`NoOp`/`Fish` implémentent le port
+N1 `video.kernel.TextToSpeech` (`synthesize` booléen, jamais de throw).
+`CapsuleTextToSpeech` adapter supprimé ; retry booléen ; `TtsException` = échec
+tâche. Net −120 lignes. Rapport `.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`.
+
+== Session 234 — HF-VOICE-PROVIDER A-3/A-4 + release 0.0.22 (2026-12-13)
+
+`VoiceMapping.voiceCatalog()` (22 Piper NEURAL + 22 espeak FORMANT) ;
+`CapsuleVideoResolvers.resolveTtsEngine(voice)` (VoiceSpec → engine). Release
+`capsule-plugin 0.0.22` (Central bundle `71b83bc6`, tag `v0.0.22`). Rapport
+`.agents/sessions/234-voice-catalog-a3-a4-release.adoc`.
+
+== Session 235 — adoption N1 `VoiceMapping` + release 0.0.23 (2026-12-13)
+
+`capsule.multilang.VoiceMapping` supprimé ; consommation de
+`video.kernel.voice.VoiceMapping` (reverse lookups `codeByPiperModel`/
+`codeByEspeakVoice`, `video-kernel 0.11.1`) ; ws catalogue `0.0.198`, BOM
+`0.0.198` ; version `0.0.23` ; Central bundle `cea2c208` (AUTOMATIC) ; tag
+`v0.0.23`. QC reporté. Rapport
+`.agents/sessions/235-n1-voicemapping-adoption-release-0.0.23.adoc`.
+
+== Session 236 — adoption N1 QC `video.kernel.voice.*` + release 0.0.24 (2026-12-13)
+
+Suppression des 5 copies locales (`TextNormalizer`, `NumberSpeller`,
+`WordAligner`, `FidelityScorer`, `SnrEstimator`, −351 l.) désormais servies par
+`video-kernel 0.11.1` ; conservation de la couche QC capsule
+(`VoiceQualityGate`/`VoiceVerdict`/`VoiceThresholds`/`VoiceVerifier`, politique
+surplus + silence + SNR 66 dB + codes de raison stables, plus riche que le gate
+générique N1). Imports retargetés (2 prod, 9 tests, 2 steps BDD). Dette ktlint
+préexistante soldée (import mort `arrow.core.getOrElse`, ordre d'imports
+`CapsulePluginTest`/`CapsuleVideoResolversTest`). Gates locaux VERTS ; release
+`capsule-plugin 0.0.24` (Central bundle `e44cda22`, tag `v0.0.24`). Propagation
+repo1 différée à la clôture (à surveiller). Rapport
+`.agents/sessions/236-n1-voice-qc-adoption.adoc`.

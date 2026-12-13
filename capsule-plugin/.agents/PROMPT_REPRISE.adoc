@@ -1,70 +1,47 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 235 TERMINÉE → 236)
-:session: 236
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 236 TERMINÉE → 237)
+:session: 237
 :borough: Détroit
 :date: 2026-12-13
-:etat: ✅ S-235 — consolidation N1 `VoiceMapping` adoptée (video-kernel 0.11.1) + release **`capsule-plugin 0.0.23`** (Central `cea2c208`, tag `v0.0.23`).
-:session_precedente: 234 — A-3/A-4 + release 0.0.22 ✅
+:etat: ✅ S-236 — adoption N1 QC `video.kernel.voice.*` (5 copies supprimées) + release **`capsule-plugin 0.0.24`** (Central `e44cda22`, tag `v0.0.24`).
+:session_precedente: 235 — adoption N1 `VoiceMapping` + release 0.0.23
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+
+== Session 236 (TERMINÉE) — adoption N1 QC + release 0.0.24
+
+* Supprimés (−351 l.) : `capsule/voice/{TextNormalizer,NumberSpeller,WordAligner,
+  FidelityScorer,SnrEstimator}.kt` → consommés depuis `video.kernel.voice.*`
+  (`video-kernel 0.11.1`). Imports retargetés (2 prod, 9 tests, 2 steps BDD).
+* **Conservés** (N2, plus riches que le gate générique N1) : `VoiceQualityGate`,
+  `VoiceVerdict`, `VoiceThresholds`, `VoiceVerifier`, `VoiceReportJson`
+  (surplus + silence + SNR 66 dB + codes de raison stables).
+* Dette ktlint préexistante soldée (import mort `arrow.core.getOrElse`,
+  ordre d'imports `CapsulePluginTest` / `CapsuleVideoResolversTest`).
+* ws catalogue `0.0.198` (déjà), BOM plateforme `0.0.198`, version `0.0.24`.
+  Central bundle `e44cda22-b092-49a9-8a1a-f2ac2c07b1af` (AUTOMATIC), tag `v0.0.24`.
+* Observation : `0.0.23` (S-235) et `0.0.24` non encore servis par repo1 à la
+  clôture (uploads acceptés, propagation différée) ; `0.0.22` servie (200).
+  **Ne jamais re-tag** — `0.0.24` supersède `0.0.23`. Rapport
+  `.agents/sessions/236-n1-voice-qc-adoption.adoc`.
+
+== Mission Session 237
+
+* Vérifier la propagation repo1 `capsule 0.0.24` (POM/JAR/marker HTTP 200).
+* Déclarer `capsule-plugin 0.0.24` au catalogue/BOM MEMPHIS (DAG consommateur).
+* Puis `GBL-002` (distribution) : `GBL-002-1` TikTok (adaptateur N2 réutilisant le
+  seam `HttpTransport`), `GBL-002-2` calendrier éditorial, `GBL-002-3` analytics.
 
 == Session 235 (TERMINÉE) — adoption N1 VoiceMapping + release 0.0.23
 
-* `capsule/multilang/VoiceMapping.kt` **supprimé** ; `MultiLanguageResolver` +
-  `CapsuleVideoResolvers` utilisent `video.kernel.voice.VoiceMapping` (reverse
-  lookups `codeByPiperModel`/`codeByEspeakVoice` de 0.11.1).
-* ws `0.0.140 → 0.0.198` (video-kernel 0.11.1) ; platform BOM `0.0.137 → 0.0.198` ;
-  version `0.0.23`. Central bundle `cea2c208` (AUTOMATIC), tag `v0.0.23`.
-* **QC `capsule.voice.*` NON adopté** (reporté) : `VoiceVerifier`,
-  `VerifyCapsuleVoiceTask`, `FidelityScorer`, `WordAligner`, `SnrEstimator`,
-  `TextNormalizer`, `NumberSpeller` restent locaux — prochain refactor dédié
-  (le N1 `video.kernel.voice` les porte déjà).
+* `capsule/multilang/VoiceMapping.kt` supprimé ; consomme
+  `video.kernel.voice.VoiceMapping` (reverse lookups de 0.11.1).
+* ws `0.0.140 → 0.0.198` ; BOM `0.0.137 → 0.0.198` ; version `0.0.23` ; tag `v0.0.23`.
+* QC `capsule.voice.*` reporté → livré S-236.
 
-== Mission Session 236
+== Session 234 (TERMINÉE) — HF-VOICE-PROVIDER A-3/A-4 + release 0.0.22
 
-* Adopter le QC `video.kernel.voice.*` dans `capsule.voice` (supprimer les copies
-  locales) → release `capsule 0.0.24`.
-
-== Session 234 (TERMINÉE) — A-3/A-4 + release 0.0.22
-
-* A-3 : `VoiceMapping.voiceCatalog()` (22 Piper NEURAL + 22 espeak FORMANT) ;
-  ws catalogue `0.0.140 → 0.0.190` (video-kernel 0.10.0).
-* A-4 : `CapsuleVideoResolvers.resolveTtsEngine(voice)` (VoiceSpec → engine).
-* Release `capsule-plugin 0.0.22` : toml local `capsule = "0.0.22"`, Central
-  bundle `71b83bc6` (AUTOMATIC), tag **`v0.0.22`**.
-* Rapports `.agents/sessions/233-…` + `.agents/sessions/234-…`.
-
-== Mission Session 235
-
-* Consolidation N1 `video-kernel 0.11.0` (VoiceMapping/QC/argv/seam) → supprimer
-  les copies capsule ; release consolidée.
-
-== Session 229 (TERMINÉE) — adoption `video-kernel 0.9.2`
-
-* `video-kernel 0.7.0 → 0.9.2` (`libs.versions.toml`).
-* `RevealJsSpeakerNoteParser` délègue à `video.kernel.notes.SpeakerNoteBlockParser`
-  (parité legacy conservée : niveau 2, première note gagne, index `1..n`).
-* `capsule/audio/music/MusicLibrary.kt` supprimé → types `video.kernel.music.*`
-  (loader Jackson + `MusicAssetResolver` restent N2, zéro changement de
-  comportement).
-* Gates locaux : `compileKotlin`/`compileTestKotlin` + `ktlintCheck` VERTS.
-  CI `Test` `44221128811` ✅. Rapport `.agents/sessions/229-video-kernel-adoption.adoc`.
-
-== État
-
-* Source capsule `0.0.21` — **non bumpée** : l'artefact publié (JitPack
-  `v0.0.21`) ne porte pas l'adoption `0.9.2`.
-* Central `0.0.15` (quota org épuisé, reset **2026-12-01**) ; Portal bloqué
-  (propriété du groupe `education.cccp`).
-* N0 amont : `workspace-bom 0.0.136` ; shim conventions `0.0.19`.
-
-== Mission Session 230 — servir l'adoption (DAG) puis `GBL-002`
-
-. **Release `capsule-plugin 0.0.22`** : MEMPHIS déclare `capsule-plugin 0.0.22`
-   au catalogue, puis bump `0.0.22` + tag JitPack ; vérifier POM/JAR 200 et
-   que le POM importe `video-kernel` `0.9.2`.
-. Puis **`GBL-002`** (distribution) : `GBL-002-1` TikTok (adaptateur N2
-   réutilisant le seam `HttpTransport`), `GBL-002-2` calendrier éditorial,
-   `GBL-002-3` analytics — cadrage racine `.agents/`.
-. Ne jamais republier une version/tag existant.
+* `VoiceMapping.voiceCatalog()` (22 Piper NEURAL + 22 espeak FORMANT), ws `0.0.190`.
+* `CapsuleVideoResolvers.resolveTtsEngine(voice)` (VoiceSpec → engine).
+* Release `capsule-plugin 0.0.22` (bundle `71b83bc6`, tag `v0.0.22`).
 
 == Points d'attention
 
@@ -72,15 +49,10 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 * YouTube (`US-3c` chapitres, `US-4b` upload réel) reste **gelé** (S-037).
 * `capsule` produit, `GBL-002` distribue, `bakery` écrit — un propriétaire par verbe.
 * Zéro Python, English only (code/tests/features), aucun secret.
+* video-kernel : porter les tests de comportement QC au N1 (dette notée S-236).
 
 == Canal dual (2026-11-30, S-230)
-Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/230-canal-dual-*.adoc`.
 
-== Session 232 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+Publication Maven Central + Gradle Plugin Portal ; JitPack désactivé
+(implémentation conservée), défaut `central`. Détail :
+`.agents/sessions/230-canal-dual-*.adoc`.

@@ -795,3 +795,15 @@ préexistant `CapsulePluginTest`).
 == Session 230 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 236 (2026-12-13) — adoption N1 QC `video.kernel.voice.*`
+
+.Aucun test supprimé — primitives déplacées au noyau, tests capsule retargetés
+|===
+| Élément | Changement | Tests
+
+| `capsule/voice/{TextNormalizer,NumberSpeller,WordAligner,FidelityScorer,SnrEstimator}.kt` (supprimés, −351 l.) | implémentations désormais dans `video-kernel 0.11.1` (`video.kernel.voice.*`) | `TextNormalizerTest`, `NumberSpellerTest`, `WordAlignerTest`, `FidelityScorerTest`, `SnrEstimatorTest` conservés (imports retargetés) — deviennent des tests d'**intégration** N2→N1, le N1 n'ayant que `KernelApiSurface`
+| `capsule/voice/VoiceQuality.kt` / `VoiceVerifier.kt` | imports `video.kernel.voice.VoiceScore`/`FidelityScorer`/`SnrEstimator` | suites existantes inchangées (`VoiceQualityGateTest`, `VoiceVerifierTest`, `VoiceReportJsonTest`, `@voice`/`@voice-verify`)
+|===
+
+_Dette N1_ : porter les tests de comportement QC au noyau `video-kernel` (le noyau ne teste que la surface API).

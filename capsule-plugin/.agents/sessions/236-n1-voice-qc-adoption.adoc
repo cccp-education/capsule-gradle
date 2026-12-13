@@ -1,0 +1,79 @@
+= Session 236 — adoption N1 `video.kernel.voice` (QC primitives) + release capsule 0.0.24
+:date: 2026-12-13
+:borough: Détroit (capsule, N2)
+:score: 9/10
+
+== Mission
+
+Clore la consolidation `video-kernel` démarrée en S-233→S-235 : supprimer les
+**copies locales** des primitives QC voix (`TextNormalizer`, `NumberSpeller`,
+`WordAligner`/`Alignment`/`OpKind`, `FidelityScorer`/`VoiceScore`, `SnrEstimator`)
+et consommer `video.kernel.voice.*` (N1, `video-kernel 0.11.1`). Servir l'adoption
+par une release `capsule-plugin 0.0.24`.
+
+== Constat d'ouverture — ce que le N1 porte réellement
+
+Le rapport S-235 annonçait que `video.kernel.voice` portait déjà
+`VoiceVerifier`/`VerifyCapsuleVoiceTask`. **Vérification au jar 0.11.1** (lecture
+du contenu publié) : le noyau porte les **primitives pures** (`TextNormalizer`,
+`NumberSpeller`, `WordAligner`, `AlignmentOp`, `Alignment`, `OpKind`, `VoiceScore`,
+`FidelityScorer`, `SnrEstimator`, plus un `VoiceQualityGate`/`VoiceQualityVerdict`/
+`VoiceQualityThresholds` **génériques**), mais **pas** `VoiceVerifier`,
+`VoiceReport`, `VoiceThresholds` ni `VerifyCapsuleVoiceTask` — ces types restent
+l'orchestration et la politique **N2**.
+
+Décision : adopter les primitives pures (duplication réelle, seuil « à 2 » S-195)
+et **conserver** la couche QC capsule (`VoiceQualityGate`/`VoiceVerdict`/
+`VoiceThresholds`/`VoiceVerifier`/`VoiceReportJson`) car la politique capsule est
+**plus riche** que le gate générique N1 : signal `surplus` (hallucination), signal
+`silence` (`AudioSilenceDetector`), seuil SNR calibré **66 dB**, **codes de raison
+stables**. Adopter le gate N1 aurait régressé `VoiceQualityGateTest` /
+`VoiceVerifierTest` / la BDD `@voice-verify`.
+
+== Livré
+
+. **5 fichiers production supprimés** (−351 lignes) : `capsule/voice/TextNormalizer.kt`,
+  `NumberSpeller.kt`, `WordAligner.kt`, `FidelityScorer.kt`, `SnrEstimator.kt`.
+. **Imports rebasculés vers N1** : `VoiceQuality` (`VoiceScore`) et `VoiceVerifier`
+  (`FidelityScorer`, `SnrEstimator`) en production ; 9 fichiers de test + 2 steps
+  BDD (`CapsuleVoiceQualitySteps`, `CapsuleVoiceVerificationSteps`) retargetés
+  `video.kernel.voice.*`.
+. **Tests conservés** (retargetés) : `TextNormalizerTest`, `NumberSpellerTest`,
+  `WordAlignerTest`, `FidelityScorerTest`, `SnrEstimatorTest` + les tests
+  consommateurs (`TakeSelectorTest`, `VoiceQualityGateTest`, `VoiceReportJsonTest`,
+  `VoiceAsrIntegrationTest`). Le N1 n'a **que** des tests de surface d'API
+  (`KernelApiSurface`) pour ces primitives — les tests de comportement capsule
+  restent donc la preuve d'usage (dette N1 : porter les tests au noyau).
+. **Dette ktlint préexistante soldée** (bloquait `check` / la CI, révélée par
+  `ktlintCheck`) : import mort `arrow.core.getOrElse` (`FishAudioTtsEngine`),
+  ordre des imports dans `CapsulePluginTest` (`assertFailsWith` < `assertFalse`)
+  et `CapsuleVideoResolversTest` (`org.*` avant `video.*`).
+. **Release `capsule-plugin 0.0.24`** : toml local `capsule = "0.0.24"` ;
+  `publishToMavenLocal` (POM importe `workspace-bom:0.0.198`) ;
+  `publishAggregationToCentralPortal` bundle **`e44cda22-b092-49a9-8a1a-f2ac2c07b1af`**
+  (AUTOMATIC) ; tag annoté **`v0.0.24`** poussé (`main` + tag).
+
+== Gates (Local = Build, Tests = CI)
+
+`compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` **VERTS** ;
+`ktlintCheck` **VERT** (les 3 dettes préexistantes ci-dessus) ;
+`assemble` / `validatePlugins` / `publishToMavenLocal` **VERTS** ; JAR 0.0.24
+**sans** les classes locales supprimées ; POM 0.0.24 importe `workspace-bom:0.0.198`.
+Tests délégués à la CI du commit `e612467`.
+
+== Observation publication (à surveiller)
+
+Au moment de la clôture, `repo1.maven.org` ne servait **pas encore** les POM/markers
+`capsule-plugin 0.0.23` (bundle S-235 `cea2c208…`) ni `0.0.24` (bundle S-236
+`e44cda22…`) — uploads acceptés (statut `publishing`), propagation repo1 différée ;
+`0.0.22` (S-234) est servie (HTTP 200) avec la même recette. Aucune re-tag : le tag
+`v0.0.23` existe déjà (règle « jamais republier une version »), `0.0.24` le
+**supersède** pour les consommateurs (il contient l'adoption `VoiceMapping` de
+S-235 **et** l'adoption QC de S-236).
+
+== Suite
+
+. Déclarer `capsule-plugin 0.0.24` au catalogue/BOM MEMPHIS (DAG consommateur).
+. video-kernel : porter les tests de **comportement** des primitives QC au N1
+  (le noyau n'a que le test de surface), puis capsule pourra supprimer ses tests
+  (les garder pour l'instant = preuve d'usage).

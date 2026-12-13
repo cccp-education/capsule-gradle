@@ -1,6 +1,30 @@
 = BACKLOG — capsule-gradle (Détroit)
 :toc:
-:last_update: 2026-12-13 (S-233 — HF-VOICE-PROVIDER A-2 : port TTS unifié sur `TextToSpeech`, `TtsEngine` supprimé.)
+:last_update: 2026-12-13 (S-236 — adoption N1 QC `video.kernel.voice.*` + release `capsule-plugin 0.0.24`.)
+
+== ✅ HF-VOICE-PROVIDER A — adoption N1 voix (S-233→S-236, capsule)
+
+_EPIC transverse piloté hyperframes_ (`.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`
+côté hyperframes). Côté capsule, la consolidation `video.kernel.voice` est
+**terminée** :
+
+. [x] **A-2** ✅ S-233 — port TTS unifié : `capsule.TtsEngine` supprimé, les
+  engines implémentent `video.kernel.TextToSpeech` (`synthesize` booléen).
+. [x] **A-3/A-4** ✅ S-234 — `VoiceMapping.voiceCatalog()` (22 Piper NEURAL +
+  22 espeak FORMANT) + `CapsuleVideoResolvers.resolveTtsEngine(voice)` ;
+  release `0.0.22`.
+. [x] **A-3-bis** ✅ S-235 — `capsule.multilang.VoiceMapping` supprimé →
+  `video.kernel.voice.VoiceMapping` (reverse lookups, `video-kernel 0.11.1`) ;
+  release `0.0.23`.
+. [x] **A-QC** ✅ S-236 — primitives QC (`TextNormalizer`, `NumberSpeller`,
+  `WordAligner`/`Alignment`/`OpKind`, `FidelityScorer`/`VoiceScore`, `SnrEstimator`)
+  supprimées de capsule (−351 l.) → consommées depuis `video.kernel.voice.*` ;
+  la couche capsule `VoiceQualityGate`/`VoiceVerifier`/`VoiceThresholds` est
+  **conservée** (surplus + silence + SNR 66 dB + codes de raison stables, plus
+  riche que le gate générique N1). Release `0.0.24` (tag `v0.0.24`).
+  Dette N1 notée : porter les tests de comportement QC au noyau (le N1 n'a que
+  le test de surface `KernelApiSurface`). Rapport
+  `.agents/sessions/236-n1-voice-qc-adoption.adoc`.
 
 == ✅ HF-VOICE-PROVIDER A-2 — port TTS unifié (S-233)
 
@@ -11,9 +35,9 @@ engines (`Piper`/`Espeak`/`NoOp`/`Fish`) implémentent directement le port N1
 `name()`/`isAvailable()`/`language()` additives. `CapsuleTextToSpeech` (adapter)
 supprimé ; retry booléen ; `TtsException` = échec tâche. Net −120 lignes.
 
-_Reste EPIC A_ : A-3 (`VoiceMapping` → `VoiceCatalog`), A-4
-(`resolveTtsEngine(voice)`), A-5 (hyperframes adopte). Rapport
-`.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`.
+_EPIC A — côté capsule TERMINÉ_ : A-2 ✅ S-233, A-3/A-4 ✅ S-234, A-3-bis
+(VoiceMapping N1) ✅ S-235, A-QC ✅ S-236 ; A-5 (adoption hyperframes) pilotée
+côté hyperframes. Rapport `.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`.
 
 == ✅ CI hardening — retry `apt-get` ffmpeg+espeak (S-231)
 
