@@ -640,9 +640,9 @@ dependencies {
     // rejects versionless dependencies (MEMPHIS-BOM-FIX pattern).
     // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.137"))
+        implementation(platform("education.cccp:workspace-bom:0.0.198"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
     }
     implementation(kotlin("stdlib-jdk8"))
 

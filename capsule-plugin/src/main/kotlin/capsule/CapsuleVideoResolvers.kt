@@ -1,11 +1,11 @@
 package capsule
 
 import capsule.multilang.MultiLanguageResolver
-import capsule.multilang.VoiceMapping
 import capsule.viral.ViralViewport
 import org.gradle.api.Project
 import org.gradle.api.logging.Logger
 import video.kernel.TextToSpeech
+import video.kernel.voice.VoiceMapping
 import video.kernel.voice.VoiceSpec
 import java.io.File
 

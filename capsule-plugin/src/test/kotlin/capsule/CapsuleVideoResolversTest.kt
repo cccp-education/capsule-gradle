@@ -1,7 +1,7 @@
 package capsule
 
-import capsule.multilang.VoiceMapping
 import contracts.i18n.LanguageCatalog
+import video.kernel.voice.VoiceMapping
 import org.gradle.api.Project
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test

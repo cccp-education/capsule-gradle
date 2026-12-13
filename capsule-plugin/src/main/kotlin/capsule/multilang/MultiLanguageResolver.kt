@@ -2,6 +2,7 @@ package capsule.multilang
 
 import contracts.i18n.LanguageCatalog
 import contracts.i18n.SupportedLanguage
+import video.kernel.voice.VoiceMapping
 
 /**
  * Resolved language bundle for the capsule multi-language pipeline.
