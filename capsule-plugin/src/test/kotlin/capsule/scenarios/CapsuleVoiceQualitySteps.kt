@@ -1,15 +1,15 @@
 package capsule.scenarios
 
 import capsule.SubtitleTextNormalizer
-import capsule.voice.FidelityScorer
 import capsule.voice.PronunciationLexicon
-import capsule.voice.TextNormalizer
-import capsule.voice.VoiceScore
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
+import video.kernel.voice.FidelityScorer
+import video.kernel.voice.TextNormalizer
+import video.kernel.voice.VoiceScore
 
 /**
  * Pure-domain BDD steps for `capsule_voice_quality.feature` (CAP-QC-VOICE US-1).

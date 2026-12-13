@@ -1,7 +1,6 @@
 package capsule
 
 import arrow.core.Either
-import arrow.core.getOrElse
 import arrow.core.left
 import arrow.core.right
 import arrow.resilience.Schedule

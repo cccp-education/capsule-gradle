@@ -1,5 +1,7 @@
 package capsule.voice
 
+import video.kernel.voice.FidelityScorer
+import video.kernel.voice.NumberSpeller
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -1,5 +1,7 @@
 package capsule.voice
 
+import video.kernel.voice.OpKind
+import video.kernel.voice.WordAligner
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

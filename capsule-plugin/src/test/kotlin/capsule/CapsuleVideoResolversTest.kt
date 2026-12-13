@@ -1,11 +1,11 @@
 package capsule
 
 import contracts.i18n.LanguageCatalog
-import video.kernel.voice.VoiceMapping
 import org.gradle.api.Project
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import video.kernel.voice.VoiceMapping
 import video.kernel.voice.VoiceSpec
 import java.io.File
 import kotlin.test.assertEquals

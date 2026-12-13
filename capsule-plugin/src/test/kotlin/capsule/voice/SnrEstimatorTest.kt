@@ -1,5 +1,6 @@
 package capsule.voice
 
+import video.kernel.voice.SnrEstimator
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

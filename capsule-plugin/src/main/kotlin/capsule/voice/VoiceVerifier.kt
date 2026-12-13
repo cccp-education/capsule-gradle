@@ -1,6 +1,8 @@
 package capsule.voice
 
 import video.kernel.audio.AudioSilenceDetector
+import video.kernel.voice.FidelityScorer
+import video.kernel.voice.SnrEstimator
 import java.io.File
 
 /**

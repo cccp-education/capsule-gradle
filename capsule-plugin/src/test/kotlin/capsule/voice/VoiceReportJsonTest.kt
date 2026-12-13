@@ -1,6 +1,7 @@
 package capsule.voice
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import video.kernel.voice.FidelityScorer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

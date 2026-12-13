@@ -3,6 +3,7 @@ package capsule.voice
 import capsule.ProcessRunner
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.io.TempDir
+import video.kernel.voice.FidelityScorer
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertTrue

@@ -1,6 +1,5 @@
 package capsule.scenarios
 
-import capsule.voice.FidelityScorer
 import capsule.voice.SpeechRecognizer
 import capsule.voice.SpeechRecognizerException
 import capsule.voice.TakeSelector
@@ -17,6 +16,7 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
+import video.kernel.voice.FidelityScorer
 import java.io.File
 
 /**

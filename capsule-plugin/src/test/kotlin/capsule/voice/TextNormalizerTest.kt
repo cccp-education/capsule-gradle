@@ -1,5 +1,6 @@
 package capsule.voice
 
+import video.kernel.voice.TextNormalizer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

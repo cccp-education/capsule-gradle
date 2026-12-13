@@ -1,6 +1,7 @@
 package capsule.voice
 
 import video.kernel.audio.SilenceAnalysis
+import video.kernel.voice.VoiceScore
 
 /**
  * Acceptance thresholds for voice-quality verification (CAP-QC-VOICE US-2).
