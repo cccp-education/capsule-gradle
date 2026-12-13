@@ -9,6 +9,8 @@ _Derniere rotation_ : 2026-10-31 (S-211) — Release `capsule-plugin 0.0.14`. Ra
 |===
 |# |Date |Type |Sujet |Score
 
+| 235 | 2026-12-13 | refactor + release | **Adoption N1 `VoiceMapping` + release 0.0.23.** `capsule/multilang/VoiceMapping.kt` supprimé ; `MultiLanguageResolver` + `CapsuleVideoResolvers` consomment `video.kernel.voice.VoiceMapping` (reverse lookups 0.11.1). ws `0.0.190 → 0.0.198` (video-kernel 0.11.1) ; platform BOM `0.0.137 → 0.0.198` ; version `0.0.23` (Central `cea2c208`, AUTOMATIC, tag `v0.0.23`). **QC `capsule.voice.*` non adopté** (reporté → 0.0.24). Rapport `.agents/sessions/235-n1-voicemapping-adoption-release-0.0.23.adoc`. | 9/10
+
 | 234 | 2026-12-13 | feat + release | **HF-VOICE-PROVIDER A-3/A-4 + release 0.0.22.** A-3 : `VoiceMapping.voiceCatalog()` (22 Piper NEURAL + 22 espeak FORMANT, ws `0.0.140 → 0.0.190`). A-4 : `resolveTtsEngine(voice)` (VoiceSpec → engine). Release `capsule-plugin 0.0.22` (toml local, Central bundle `71b83bc6`, AUTOMATIC, tag `v0.0.22`). `compileKotlin`/`compileTestKotlin` VERTS, version `0.0.22` vérifiée. Rapport `.agents/sessions/234-voice-catalog-a3-a4-release.adoc`. | 9/10
 
 | 233 | 2026-12-13 | refactor (N1) | **HF-VOICE-PROVIDER A-2 — port TTS unifié.** `capsule.TtsEngine` supprimé ; Piper/Espeak/NoOp/Fish implémentent `video.kernel.TextToSpeech` (`synthesize` booléen, jamais de throw) + `name()`/`isAvailable()`/`language()` additives ; `CapsuleTextToSpeech` supprimé ; retry booléen ; `TtsException` = échec tâche seulement. Net −120 lignes. `compileKotlin`/`compileTestKotlin` VERTS, tests CI (commit `2f6ed3b`). Rapport `.agents/sessions/233-hf-voice-provider-a2-port-unify.adoc`. | 9/10

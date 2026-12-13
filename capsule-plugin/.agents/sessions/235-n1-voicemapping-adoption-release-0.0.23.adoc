@@ -1,0 +1,33 @@
+= Session 235 — adoption N1 `VoiceMapping` + release capsule 0.0.23
+:date: 2026-12-13
+:borough: Détroit (capsule, N2)
+:score: 9/10
+
+== Mission
+
+Première moitié de la consolidation `video-kernel` : supprimer la copie locale
+`capsule.multilang.VoiceMapping` et consommer `video.kernel.voice.VoiceMapping`
+(préparé par `video-kernel 0.11.1` — reverse lookups).
+
+== Livré
+
+. `capsule/multilang/VoiceMapping.kt` **supprimé** ; `VoiceMappingTest` local
+  supprimé (couvert par le `VoiceMappingTest` N1 du noyau).
+. `MultiLanguageResolver` (import `video.kernel.voice.VoiceMapping` — forward +
+  reverse `codeByPiperModel`/`codeByEspeakVoice`) et `CapsuleVideoResolvers`
+  (import N1) consomment le noyau.
+. `settings.gradle.kts` : `ws` `0.0.190 → 0.0.198` (video-kernel 0.11.1) ;
+  platform BOM `0.0.137 → 0.0.198`.
+. Version `capsule = 0.0.23` ; Central bundle `cea2c208-fac7-4ca4-abba-7d4ad5f8de64`
+  (AUTOMATIC) ; tag annoté **`v0.0.23`**.
+
+== Non fait (reporté, isolé)
+
+Le **QC `capsule.voice.*`** (`VoiceVerifier`, `VerifyCapsuleVoiceTask`,
+`FidelityScorer`, `WordAligner`, `SnrEstimator`, `TextNormalizer`, `NumberSpeller`)
+reste local — le noyau `video.kernel.voice` le porte déjà. Adoption dédiée →
+`capsule 0.0.24` (clôture de la consolidation).
+
+== Gates (Local = Build)
+
+`compileKotlin`/`compileTestKotlin` VERTS ; version résolue `0.0.23`.
