@@ -36,3 +36,8 @@ Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).
 * Correction de périmètre : `GBL-002` distribution = N3 runner (déjà S-058,
   reste pilote), pas capsule.
 * Rapport `.agents/sessions/237-verify-and-memphis-catalog.adoc`.
+
+== Session 238 — 2026-12-15 — GBL-002-DIST-EXTRACT US-2 : capsule.distribution (N2)
+
+* `capsule.distribution` : `TikTokPublisher` (adapter), `CampaignCalendar`, `CampaignAnalytics`, `PublishCampaignToTikTokTask`, `PlanCampaignCalendarTask`, `AggregateCampaignAnalyticsTask`, `CapsuleDistributionRegistrar`, `MockHttpTransport` (test) + tests.
+* Release `capsule-plugin 0.0.26` (Central `bdea3966` + Portal, tag `v0.0.26`) ; catalogue `0.0.226` ; CI verte `49522849608`. Rapport `.agents/sessions/238-gbl-002-dist-extract-us2.adoc`.

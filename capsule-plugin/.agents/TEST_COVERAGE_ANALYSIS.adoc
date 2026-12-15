@@ -807,3 +807,5 @@ Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`
 |===
 
 _Dette N1_ : porter les tests de comportement QC au noyau `video-kernel` (le noyau ne teste que la surface API).
+
+_Session 238_ : **GBL-002-DIST-EXTRACT US-2** — tests migrés du runner vers `capsule.distribution` (publisher/calendar/analytics/tâches, transport mocké) ; CI `49522849608` verte.
