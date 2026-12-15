@@ -75,9 +75,15 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
     @get:OutputFile
     abstract val outputFile: RegularFileProperty
 
-    /** Seam over HTTP — test-injectable. */
+    /**
+     * Seam over HTTP — test-injectable.
+     *
+     * Kept `null` by default and built lazily inside the action: a live
+     * `HttpClient` field would make the task state unserialisable for the
+     * Gradle configuration cache (the runner enables it).
+     */
     @get:Internal
-    var transport: HttpTransport = HttpClientTransport()
+    var transport: HttpTransport? = null
 
     init {
         mock.convention(false)
@@ -130,7 +136,7 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
                 caption = bundle.caption,
                 hashtags = bundle.hashtags,
             )
-        val effectiveTransport = if (mockMode) MockHttpTransport() else transport
+        val effectiveTransport = if (mockMode) MockHttpTransport() else (transport ?: HttpClientTransport())
         val result = TikTokPublisher(effectiveTransport).publish(publication, credentials)
         writeReport(bundle, result, mockMode)
         when (result) {
