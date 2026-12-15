@@ -19,5 +19,6 @@ class CapsuleManager(
         CapsuleQcRegistrar.register(project)
         CapsuleVoiceRegistrar.register(project)
         CapsuleViralRegistrar.register(project)
+        CapsuleDistributionRegistrar.register(project)
     }
 }
