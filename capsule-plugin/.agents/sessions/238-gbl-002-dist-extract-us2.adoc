@@ -1,0 +1,61 @@
+= Session 238 — GBL-002-DIST-EXTRACT US-2 : capsule.distribution (N2)
+:session: 238
+:date: 2026-12-15
+:borough: Détroit
+:epic: GBL-002-DIST-EXTRACT (US-2)
+:statut: TERMINÉE
+
+== Mission
+
+Le cadrage S-065 (runner) renverse l'arbitrage antérieur : la **distribution**
+n'est pas une logique N3. Les pièces pures vont au noyau N1 (fait, video-kernel
+`0.11.2`) ; l'adapter réseau, le calendrier, l'analytics et les 3 tâches Gradle
+reviennent à **capsule** (N2), parce qu'ils dépendent du `CampaignBundle`
+(`capsule.viral`) et du réseau.
+
+== Livré — domaine `capsule.distribution`
+
+[cols="2,3"]
+|===
+| Fichier | Nature
+
+| `TikTokPublisher.kt` | adapter N2 : `TikTokPublisher` + `HttpClientTransport` (JDK `HttpClient`) sur le seam N1 `video.kernel.publish.HttpTransport`
+| `CampaignCalendar.kt` | calendrier éditorial pur (2-3/semaine, ordre déterministe, skip publiés)
+| `CampaignAnalytics.kt` | `PublicationMetric` + `CampaignAnalyticsSummary` + agrégat pur
+| `PublishCampaignToTikTokTask.kt` | tâche `publishCampaignToTikTok` (`-PpublishTikTok`, `tiktokMock`, …)
+| `PlanCampaignCalendarTask.kt` | tâche `planCampaignCalendar`
+| `AggregateCampaignAnalyticsTask.kt` | tâche `aggregateCampaignAnalytics`
+| `MockHttpTransport.kt` | transport mock in-memory (`-PtiktokMock`)
+|===
+
+`CapsuleDistributionRegistrar` enregistre les 3 tâches avec leurs **noms
+stables** et leurs propriétés `-P` d'origine ; `CapsuleManager` délègue. Tests
+unitaires migrés (`capsule.distribution`, 6 classes) + `MockHttpTransport`.
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin`/`ktlint*`/`validatePlugins` VERTS.
+* **CI `Test` verte `49514480850`** + **`Full Tests` verte `49514480975`**
+  (commit `f5162c6`, US-2).
+* Release **`capsule-plugin 0.0.25`** (Central AUTOMATIC bundle
+  `47a88e10-6b5c-4272-9720-1c1bcfd57977` + Portal) ; repo1 POM/JAR/marker 200 ;
+  tag `v0.0.25`.
+* **Correctif 0.0.26** : le champ `transport` construit un `HttpClient` vivant
+  au configuration time → cache de configuration cassé chez le runner (CC activée).
+  Seam rendu `null` par défaut + construction paresseuse dans l'action.
+  **CI `Test` `49522849608`** + **`Full Tests` `49522849775`** vertes (commit
+  `bf9b81a`) ; **`capsule-plugin 0.0.26`** Central bundle
+  `bdea3966-cb85-47e8-9a00-56e8da7600a4` + Portal, tag `v0.0.26`.
+
+== Décisions
+
+* Domaine `capsule.distribution` (pas `capsule.publish` qui reste YouTube).
+* `MockHttpTransport` conservé côté `main` (la tâche le construit en mode mock).
+* Version `0.0.24 → 0.0.25` puis corrective `0.0.26` (CC) ; `ws` re-pin `0.0.226`.
+
+== Commits
+
+* `f5162c6` — domaine + tâches + tests + bump 0.0.25.
+* `bf9b81a` — fix configuration-cache + bump 0.0.26.
+* `2858be6` — re-pin catalogue `0.0.226`.
+* Tags `v0.0.25`, `v0.0.26`.

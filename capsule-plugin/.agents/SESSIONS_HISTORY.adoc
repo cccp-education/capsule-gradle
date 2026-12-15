@@ -372,3 +372,16 @@ ré-alignée et verte en local (exception quota GitHub Actions) ;
 propagation 200, tag `v0.0.201`. Preuve : le catalogue servi déclare
 `capsule-plugin 0.0.24`, le BOM le contraint. Rapport
 `.agents/sessions/237-verify-and-memphis-catalog.adoc`.
+
+== Session 238 — GBL-002-DIST-EXTRACT US-2 : `capsule.distribution` (2026-12-15)
+
+La distribution devient un domaine N2 `capsule.distribution` : `TikTokPublisher`
+(adapter `HttpTransport` + JDK `HttpClient`), `CampaignCalendar`,
+`CampaignAnalytics` (+ `PublicationMetric`/`CampaignAnalyticsSummary`),
+`MockHttpTransport` et les 3 tâches `publishCampaignToTikTok`,
+`planCampaignCalendar`, `aggregateCampaignAnalytics` (noms et `-P` conservés).
+Tests migrés. Release `0.0.25` (Central bundle `47a88e10`, Portal, tag `v0.0.25`)
+puis corrective **`0.0.26`** (bundle `bdea3966`, tag `v0.0.26`) : seam transport
+rendu paresseux (cache de configuration compatible chez le runner). CI `Test`
+`49514480850`/`49522849608` + `Full Tests` `49514480975`/`49522849775` vertes.
+Rapport `.agents/sessions/238-gbl-002-dist-extract-us2.adoc`.

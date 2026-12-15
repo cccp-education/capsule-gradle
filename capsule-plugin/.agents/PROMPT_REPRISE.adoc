@@ -1,10 +1,17 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 237 TERMINÉE → 238)
-:session: 238
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 238 TERMINÉE → 239)
+:session: 239
 :borough: Détroit
-:date: 2026-12-13
-:etat: ✅ S-237 — propagation `capsule 0.0.24` vérifiée (repo1 200) + catalogue MEMPHIS **0.0.201** (`capsule-plugin 0.0.24`, bundle `6a6a4bd5`, tag `v0.0.201`).
-:session_precedente: 236 — adoption N1 QC + release 0.0.24
+:date: 2026-12-15
+:etat: ✅ S-238 — GBL-002-DIST-EXTRACT US-2 : domaine `capsule.distribution` (TikTok publisher, calendrier, analytics, 3 tâches) ; releases `0.0.25` puis corrective `0.0.26` (Central + Portal, tags `v0.0.25`/`v0.0.26`) ; catalogue MEMPHIS `0.0.226`. CI vertes `49514480975`/`49522849775`.
+:session_precedente: 238 — GBL-002-DIST-EXTRACT US-2 (distribution N2) ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+
+== Session 238 (TERMINÉE) — GBL-002-DIST-EXTRACT US-2 : `capsule.distribution`
+
+* Le cadrage runner **S-065** renverse l’arbitrage antérieur : la distribution est N2, pas N3.
+* Domaine `capsule.distribution` : `TikTokPublisher` (adapter `HttpTransport`+JDK), `CampaignCalendar`, `CampaignAnalytics` (+ `PublicationMetric`/`CampaignAnalyticsSummary`), `MockHttpTransport`, tâches `publishCampaignToTikTok`/`planCampaignCalendar`/`aggregateCampaignAnalytics` (noms et `-P` conservés).
+* `0.0.25` (bundle `47a88e10`) puis corrective **`0.0.26`** (bundle `bdea3966`) : transport construit paresseusement (configuration cache compatible chez le runner).
+* Rapport `.agents/sessions/238-gbl-002-dist-extract-us2.adoc`.
 
 == Session 237 (TERMINÉE) — propagation 0.0.24 + catalogue MEMPHIS 0.0.201
 
