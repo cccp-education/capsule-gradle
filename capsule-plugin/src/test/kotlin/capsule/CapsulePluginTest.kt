@@ -439,6 +439,81 @@ Celui-ci aussi.
         assertEquals(3, callCount, "All 3 slides should be attempted")
     }
 
+    private fun recordingEngine(calls: MutableList<String>) =
+        object : TextToSpeech {
+            override fun synthesize(
+                text: String,
+                output: File,
+            ): Boolean {
+                synchronized(calls) { calls.add(text) }
+                output.parentFile.mkdirs()
+                output.writeText("# TTS PLACEHOLDER\n# Text: $text")
+                return true
+            }
+        }
+
+    private fun writeScript(
+        scriptDir: File,
+        narration: String,
+    ) {
+        File(scriptDir, "cache-test-script.txt").writeText(
+            "=== CAPSULE SCRIPT : cache-test ===\n--- SLIDE 1 : Seule ---\n$narration\n",
+        )
+    }
+
+    @Test
+    fun `execute re-synthesises a take whose narration was edited`() {
+        val scriptDir = File(File(tempDir, "build"), "capsule").also { it.mkdirs() }
+        val calls = mutableListOf<String>()
+
+        writeScript(scriptDir, "Première version.")
+        createBuildTask(scriptDir, engine = recordingEngine(calls)).execute()
+        writeScript(scriptDir, "Version corrigée.")
+        createBuildTask(scriptDir, engine = recordingEngine(calls)).execute()
+
+        assertEquals(2, calls.size, "the edited narration must be synthesised again")
+        assertTrue(calls.last().contains("Version corrigée"))
+    }
+
+    @Test
+    fun `execute keeps an unchanged take`() {
+        val scriptDir = File(File(tempDir, "build"), "capsule").also { it.mkdirs() }
+        val calls = mutableListOf<String>()
+
+        writeScript(scriptDir, "Texte stable.")
+        createBuildTask(scriptDir, engine = recordingEngine(calls)).execute()
+        createBuildTask(scriptDir, engine = recordingEngine(calls)).execute()
+
+        assertEquals(1, calls.size, "an unchanged narration must not be synthesised twice")
+    }
+
+    @Test
+    fun `execute keeps an external take that has no cache key`() {
+        val scriptDir = File(File(tempDir, "build"), "capsule").also { it.mkdirs() }
+        val external = File(scriptDir, "cache-test/slide-01.mp3").also { it.parentFile.mkdirs() }
+        external.writeText("voix clonée posée à la main")
+        val calls = mutableListOf<String>()
+
+        writeScript(scriptDir, "Texte quelconque.")
+        createBuildTask(scriptDir, engine = recordingEngine(calls)).execute()
+
+        assertEquals(0, calls.size, "a take without a .key sidecar comes from outside and is kept")
+        assertEquals("voix clonée posée à la main", external.readText())
+    }
+
+    @Test
+    fun `generateCapsule and generateCapsuleVideo are never considered up-to-date`() {
+        val project = ProjectBuilder.builder().withProjectDir(tempDir).build()
+        project.plugins.apply("education.cccp.capsule")
+        for (name in listOf("generateCapsule", "generateCapsuleVideo")) {
+            val task = project.tasks.getByName(name)
+            assertFalse(
+                (task.outputs as org.gradle.api.internal.TaskOutputsInternal).upToDateSpec.isSatisfiedBy(task as org.gradle.api.internal.TaskInternal),
+                "$name must re-run: its own per-take cache decides what to redo",
+            )
+        }
+    }
+
     @Test
     fun `execute warns when no script files found`() {
         val buildDir = File(tempDir, "build")
