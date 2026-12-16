@@ -176,7 +176,10 @@ open class CapsuleBuildTask : DefaultTask() {
                 val idx = String.format("%02d", seg.index)
                 val ttsFile = deckOutputDir.resolve("slide-$idx.mp3")
                 val spoken = if (pronunciation) PronunciationLexicon.spoken(seg.narration) else seg.narration
-                val cacheKey = if (pronunciation) PronunciationLexicon.cacheKey(spoken) else null
+                // La clé est désormais toujours calculée : sans prononciation, une
+                // narration modifiée gardait sa prise périmée tant que le mp3
+                // n'était pas supprimé à la main.
+                val cacheKey = PronunciationLexicon.cacheKey(spoken)
 
                 futures.add(
                     executor.submit {
@@ -189,13 +192,13 @@ open class CapsuleBuildTask : DefaultTask() {
                         // PRT-01 : le cache n'est « frais » que si la clé du texte
                         // dit correspond (mode prononciation), sinon on conserve
                         // l'existant comme avant.
-                        if (ttsFile.exists() && ttsFile.length() > 0 && cacheFresh(ttsFile, cacheKey)) {
+                        if (ttsFile.exists() && ttsFile.length() > 0 && cacheFresh(ttsFile, cacheKey, pronunciation)) {
                             skipped.incrementAndGet()
                             logger.lifecycle("  TTS ↷ {} (déjà présent, conservé)", ttsFile.name)
                             return@submit
                         }
                         if (engine.synthesize(spoken, ttsFile)) {
-                            if (cacheKey != null) writeCacheKey(ttsFile, cacheKey)
+                            writeCacheKey(ttsFile, cacheKey)
                             synthesized.incrementAndGet()
                             logger.lifecycle("  TTS → {} ({} chars)", ttsFile.name, spoken.length)
                         } else {
@@ -244,16 +247,22 @@ open class CapsuleBuildTask : DefaultTask() {
         }
 
     /**
-     * PRT-01 — whether an existing take may be reused: always (no key, backward
-     * compat), else only when the sidecar `<file>.key` matches [cacheKey].
+     * PRT-01 — whether an existing take may be reused.
+     *
+     * - A sidecar `<file>.key` exists: reuse only when it matches [cacheKey], so an
+     *   edited narration is re-synthesised (both modes).
+     * - No sidecar, pronunciation mode: not fresh (unchanged PRT-01 behaviour).
+     * - No sidecar, plain mode: reused — a take written by an external engine
+     *   (cloned voice, hand-picked take) is never overwritten.
      */
-    private fun cacheFresh(
+    internal fun cacheFresh(
         ttsFile: File,
-        cacheKey: String?,
+        cacheKey: String,
+        pronunciation: Boolean,
     ): Boolean {
-        if (cacheKey == null) return true
         val keyFile = File(ttsFile.parentFile, ttsFile.name + CACHE_KEY_SUFFIX)
-        return keyFile.isFile && keyFile.readText().trim() == cacheKey
+        if (!keyFile.isFile) return !pronunciation
+        return keyFile.readText().trim() == cacheKey
     }
 
     /** PRT-01 — records the spoken-text key next to the synthesised take. */

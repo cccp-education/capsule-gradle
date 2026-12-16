@@ -90,6 +90,11 @@ internal object CapsuleCoreRegistrar {
             task.group = CapsuleMessages.get("task.group.generate", lang)
             task.description = CapsuleMessages.get("task.generateCapsule.description", lang)
             task.dependsOn("generateCapsuleScript")
+            // Seul un @OutputDirectory est déclaré : Gradle jugeait la tâche
+            // UP-TO-DATE dès que build/capsule existait, même après une
+            // modification du script. La tâche tient son propre cache par
+            // prise (CapsuleBuildTask.cacheFresh) : la relancer ne coûte rien.
+            task.outputs.upToDateWhen { false }
         }
     }
 
@@ -99,6 +104,9 @@ internal object CapsuleCoreRegistrar {
             task.group = CapsuleMessages.get("task.group.generate", lang)
             task.description = CapsuleMessages.get("task.generateCapsuleVideo.description", lang)
             task.dependsOn("generateCapsule")
+            // Même cause : une narration ou un deck modifié n'était jamais
+            // re-rendu sans `--rerun`.
+            task.outputs.upToDateWhen { false }
         }
     }
 
