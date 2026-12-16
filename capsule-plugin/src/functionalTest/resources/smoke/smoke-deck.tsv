@@ -1,0 +1,11 @@
+# GBL-019 US-3 — reduced capsule fixture (versioned, never office/).
+#
+# Three slides, landscape (1920x1080). Domain defect carried on purpose: the
+# third slide was authored with a narration caption but no narration take was
+# ever produced (TTS `noop`), so the deck has zero audio for the whole capsule —
+# the "silent take" failure mode CAP-AUDIO-SILENCE exists for.
+#
+# Format: <id>\t<durationSeconds>\t<caption>
+slide-1	3.0	Opening hook
+slide-2	4.0	The method in one line
+slide-3	5.0	Call to action (narration take missing)

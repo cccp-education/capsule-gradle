@@ -12,12 +12,14 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.functional-test") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
-    id("education.cccp.build.kover") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.33"
+    id("education.cccp.build.publishing") version "0.0.33"
+    id("education.cccp.build.functional-test") version "0.0.33"
+    id("education.cccp.build.cucumber") version "0.0.33"
+    id("education.cccp.build.lint") version "0.0.33"
+    id("education.cccp.build.kover") version "0.0.33"
+    // GBL-019 US-3 — deliverable smoke (usable MP4, @Tag("smoke"), never in check).
+    id("education.cccp.build.smoke") version "0.0.33"
     alias(libs.plugins.codebase)
     alias(libs.plugins.youtube.auth)
     alias(libs.plugins.plugin.publish)
@@ -705,6 +707,34 @@ afterEvaluate {
     configurations.getByName("functionalTestImplementation").extendsFrom(
         configurations.getByName("testImplementation"),
     )
+}
+
+// GBL-019 US-3 — the deliverable smoke drives the production FFmpeg socle
+// in-process (ScreenshotPlanner, Mp4ConversionCommand, VttGenerator), so the
+// functional test classpath needs the plugin's own classes (same seam the
+// document pilot uses; the convention only extends testImplementation).
+configurations.named("functionalTestImplementation") {
+    dependencies.add(project.dependencies.create(project.files(sourceSets.main.get().output)))
+}
+
+// GBL-019 US-3 — the deliverable is a *playable* MP4 (duration, 1080p, audio
+// track) plus its captions, proven by the @Tag("smoke") CapsuleSmokeTest.
+// Declaring the deliverable enables `verifySmokeCoverage` on `check`.
+smoke {
+    deliverable = "mp4"
+}
+
+// GBL-019 US-3 — kover aggregates EVERY Test task into its total report, which
+// would drag `smokeTest` back into `check` (the one thing the smoke convention
+// forbids: a slow, binary-dependent smoke is promoted on demand). The smoke task
+// is therefore excluded from instrumentation — the same exclusion MEMPHIS had to
+// apply to `e2eTest` (S-299).
+plugins.withId("org.jetbrains.kotlinx.kover") {
+    extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
+        currentProject {
+            instrumentation { disabledForTestTasks.add("smokeTest") }
+        }
+    }
 }
 
 // Groovy 3 leaks onto the unit-test runtime classpath through
