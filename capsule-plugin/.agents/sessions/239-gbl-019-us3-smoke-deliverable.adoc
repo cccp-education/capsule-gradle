@@ -1,0 +1,63 @@
+= Session 239 — GBL-019 US-3 : smoke de livrable `capsule` (pilote)
+:session: 239
+:date: 2026-12-16
+:epic: GBL-019 (owner MEMPHIS) — US-3 livrée
+:statut: ✅ TERMINÉ (smoke vert en CI, ffmpeg réel)
+
+== Contexte
+
+GBL-019 : un build vert ne dit rien de l'**usage** du livrable. Pour `capsule`,
+un MP4 peut être produit et rester inutilisable (durée fausse, pas de piste
+audio, pas de sous-titre). La convention `education.cccp.build.smoke` (`0.0.33`)
+fournit la mécanique ; l'assertion appartient au borough.
+
+== Fait
+
+. `build.gradle.kts` : 6 conventions repinnées `0.0.32 → 0.0.33` +
+  `id("education.cccp.build.smoke") version "0.0.33"` ; `smoke { deliverable = "mp4" }`.
+. `functionalTestImplementation` enrichi de la sortie `main` (le smoke pilote la
+  production **in-process**, pas via TestKit).
+. `src/functionalTest/resources/smoke/smoke-deck.tsv` — fixture **versionnée** :
+  3 diapos (3 s / 4 s / 5 s) et le **défaut du domaine** : *aucune prise de
+  narration* (TTS `noop`) → capsule silencieuse, le mode de défaillance que
+  CAP-AUDIO-SILENCE traite.
+. `src/functionalTest/kotlin/capsule/smoke/CapsuleSmokeTest.kt` —
+  `@Tag("smoke")`. Rejoue le **socle FFmpeg de production** :
+  `ScreenshotPlanner` (PNG→WebM par diapo + concat),
+  `Mp4ConversionCommand.buildArgv` (WebM→MP4/H.264), `VttGenerator` (captions),
+  `ProcessRunner` (exécution). Puis `ffprobe` (via `ProcessRunner`) +
+  `MediaProbeUtil.probeDuration`.
+  Checks TSV : `narration-defect`, `slides-rendered`, `subtitle-present` (3 cues),
+  `mp4-duration` (somme déclarée ± 0,5 s), `mp4-1080p` (1920×1080),
+  `audio-track` (piste audio présente).
+. `kover` exclut `smokeTest` de l'instrumentation
+  (`disabledForTestTasks`) — sans quoi kover, qui agrège **toutes** les tâches
+  `Test`, ramenait `smokeTest` dans `check` (patron MEMPHIS `e2eTest`, S-299).
+  Vérifié : `check --dry-run` ne contient que `verifySmokeCoverage`.
+. Job CI **`Smoke (deliverable MP4)`** dans `full-tests.yml` (ffmpeg installé,
+  rapport `build/smoke/` téléversé).
+
+== Limite assumée (écrite au rapport)
+
+`AudioPostProcessorImpl` **ne peut pas injecter** une piste audio dans une vidéo
+qui n'en a pas (`[0:a]` est une exigence dure de ffmpeg) : le mode « capsule
+silencieuse » ne se répare pas à ce niveau. Le smoke muxe donc une piste de
+narration **silencieuse** (`anullsrc`) via le `ProcessRunner` de production, ce
+qui prouve que le livrable est *jouable avec audio* ; la propriété
+« normalisation EBU R128 » n'est pas exercée par ce smoke (elle l'est par
+`AudioPostFunctionalTest`).
+
+== Preuves
+
+* CI capsule-gradle **`49827756138`** (commit `e937e12`) : job
+  **`Smoke (deliverable MP4)` = success** (ffmpeg réel).
+* Trois shards/1 job ont échoué en `429 Too Many Requests` (CDN transitoire,
+  `education.cccp.build.*:0.0.33` non encore propagé sur `repo.maven.apache.org`)
+  → `gh run rerun --failed`.
+* `ktlintCheck` VERT (source set `functionalTest` inclus), `validatePlugins`
+  VERT, `compile*` VERTS, `verifySmokeCoverage` VERT.
+
+== Reste
+
+* Rollout `conventions 0.0.33` : ce dépôt est repiné (pilote GBL-019) ; les
+  autres dépôts restent en `0.0.32` (session dédiée).

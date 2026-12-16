@@ -1,84 +1,35 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 238 TERMINÉE → 239)
-:session: 239
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 239 TERMINÉE → 240)
+:session: 240
 :borough: Détroit
-:date: 2026-12-15
-:etat: ✅ S-238 — GBL-002-DIST-EXTRACT US-2 : domaine `capsule.distribution` (TikTok publisher, calendrier, analytics, 3 tâches) ; releases `0.0.25` puis corrective `0.0.26` (Central + Portal, tags `v0.0.25`/`v0.0.26`) ; catalogue MEMPHIS `0.0.226`. CI vertes `49514480975`/`49522849775`.
-:session_precedente: 238 — GBL-002-DIST-EXTRACT US-2 (distribution N2) ✅
+:date: 2026-12-16
+:etat: ✅ S-239 — GBL-019 **US-3** : smoke de livrable MP4 (`@Tag("smoke")`, socle FFmpeg de production, ffprobe durée/1080p/audio, captions) ; CI `Full Tests` **verte** `49827756138` (job `Smoke (deliverable MP4)` success).
+:session_precedente: 239 — GBL-019 US-3 (smoke de livrable) ✅
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
-== Session 238 (TERMINÉE) — GBL-002-DIST-EXTRACT US-2 : `capsule.distribution`
+== Session 239 (TERMINÉE) — GBL-019 US-3 : smoke de livrable MP4
 
-* Le cadrage runner **S-065** renverse l’arbitrage antérieur : la distribution est N2, pas N3.
-* Domaine `capsule.distribution` : `TikTokPublisher` (adapter `HttpTransport`+JDK), `CampaignCalendar`, `CampaignAnalytics` (+ `PublicationMetric`/`CampaignAnalyticsSummary`), `MockHttpTransport`, tâches `publishCampaignToTikTok`/`planCampaignCalendar`/`aggregateCampaignAnalytics` (noms et `-P` conservés).
-* `0.0.25` (bundle `47a88e10`) puis corrective **`0.0.26`** (bundle `bdea3966`) : transport construit paresseusement (configuration cache compatible chez le runner).
-* Rapport `.agents/sessions/238-gbl-002-dist-extract-us2.adoc`.
+* Convention `education.cccp.build.smoke` adoptée (`0.0.33`), `smoke {
+  deliverable = "mp4" }` ; 6 conventions repinnées `0.0.32 → 0.0.33`.
+* Fixture **versionnée** `smoke/smoke-deck.tsv` : 3 diapos, défaut du domaine =
+  aucune prise de narration (TTS `noop`) → capsule silencieuse.
+* Smoke : `ScreenshotPlanner` + `Mp4ConversionCommand` + `VttGenerator` +
+  `ProcessRunner` (production, in-process) ; `ffprobe` + `MediaProbeUtil` pour
+  durée (somme ± 0,5 s), 1920×1080, piste audio, 3 cues de sous-titre.
+* `kover` exclut `smokeTest` (`disabledForTestTasks`) : sinon kover ramenait le
+  smoke dans `check` (patron MEMPHIS `e2eTest`, S-299).
+* Limite consignée : `AudioPostProcessorImpl` ne peut pas **injecter** une piste
+  audio (`[0:a]` requis) → le smoke muxe une piste silencieuse via
+  `ProcessRunner` ; la normalisation EBU R128 reste couverte par
+  `AudioPostFunctionalTest`.
+* Job CI `Smoke (deliverable MP4)` dans `full-tests.yml` (ffmpeg).
+* Rapport `.agents/sessions/239-gbl-019-us3-smoke-deliverable.adoc`.
 
-== Session 237 (TERMINÉE) — propagation 0.0.24 + catalogue MEMPHIS 0.0.201
+== Ordre du jour — prochaine session
 
-* Propagation `capsule-plugin` **0.0.23** et **0.0.24** confirmée sur repo1
-  (POM + JAR + marker HTTP 200).
-* Catalogue MEMPHIS **0.0.201** (session MEMPHIS S-398) : toml source unique
-  `workspace-bom 0.0.201`, `capsule-plugin 0.0.24` ; Central régénéré ;
-  `PlatformCatalogAlignmentTest` verte en local (exception quota GH Actions) ;
-  `verifyCatalogueChannels` + `verifyBomChannel` VERTES ; publication nmcp
-  bundle `6a6a4bd5` ; tag `v0.0.201`.
-* Preuve : `workspace-catalog:0.0.201` déclare `capsule-plugin 0.0.24`, le BOM
-  `0.0.201` le contraint (HTTP 200). Rapport
-  `.agents/sessions/237-verify-and-memphis-catalog.adoc`.
+1. Rollout `conventions 0.0.33` (session dédiée, 23 dépôts encore en `0.0.32`).
+2. Backlog produit : `CAP-CHAPITRE`, `CAP-PODCAST`, `CAP-PREVIEW`, `CAP-CR3-4`,
+   `CAP-28` (P2) ; YouTube toujours gelé.
 
-== Mission Session 238
+== Règles dures
 
-* **Aucun travail bloquant côté capsule.** `GBL-002` (distribution) est **N3
-  runner** (arbitrage racine 2026-11-18, D1/D2) et **déjà implémenté** dans
-  `runner-gradle/buildSrc/runner/distribution/` (S-058 : TikTok via seam N1
-  `video.kernel.publish`/`HttpTransport`, `CampaignCalendar`, analytics) ;
-  reste **pilote** (upload TikTok réel + cadence). Le rôle capsule (produire le
-  `CampaignBundle`) est clos (CAP-VIRAL).
-* Optionnel (maintenance consommateur) : re-pin `ws` catalogue `0.0.198 → 0.0.201`
-  **avec** une release build-only `capsule 0.0.25` (pour respecter « version
-  build == version publiée ») — à ne faire que sur demande pilote.
-* Ne pas ouvrir de travail de distribution dans capsule (frontière D1).
-
-== Session 236 (TERMINÉE) — adoption N1 QC + release 0.0.24
-
-* Supprimés (−351 l.) : `capsule/voice/{TextNormalizer,NumberSpeller,WordAligner,
-  FidelityScorer,SnrEstimator}.kt` → consommés depuis `video.kernel.voice.*`
-  (`video-kernel 0.11.1`). Imports retargetés (2 prod, 9 tests, 2 steps BDD).
-* **Conservés** (N2, plus riches que le gate générique N1) : `VoiceQualityGate`,
-  `VoiceVerdict`, `VoiceThresholds`, `VoiceVerifier`, `VoiceReportJson`
-  (surplus + silence + SNR 66 dB + codes de raison stables).
-* Dette ktlint préexistante soldée (import mort `arrow.core.getOrElse`,
-  ordre d'imports `CapsulePluginTest` / `CapsuleVideoResolversTest`).
-* ws catalogue `0.0.198` (déjà), BOM plateforme `0.0.198`, version `0.0.24`.
-  Central bundle `e44cda22-b092-49a9-8a1a-f2ac2c07b1af` (AUTOMATIC), tag `v0.0.24`.
-* Observation : `0.0.23` (S-235) et `0.0.24` non encore servis par repo1 à la
-  clôture (uploads acceptés, propagation différée) ; `0.0.22` servie (200).
-  **Ne jamais re-tag** — `0.0.24` supersède `0.0.23`. Rapport
-  `.agents/sessions/236-n1-voice-qc-adoption.adoc`.
-
-== Session 235 (TERMINÉE) — adoption N1 VoiceMapping + release 0.0.23
-
-* `capsule/multilang/VoiceMapping.kt` supprimé ; consomme
-  `video.kernel.voice.VoiceMapping` (reverse lookups de 0.11.1).
-* ws `0.0.140 → 0.0.198` ; BOM `0.0.137 → 0.0.198` ; version `0.0.23` ; tag `v0.0.23`.
-* QC `capsule.voice.*` reporté → livré S-236.
-
-== Session 234 (TERMINÉE) — HF-VOICE-PROVIDER A-3/A-4 + release 0.0.22
-
-* `VoiceMapping.voiceCatalog()` (22 Piper NEURAL + 22 espeak FORMANT), ws `0.0.190`.
-* `CapsuleVideoResolvers.resolveTtsEngine(voice)` (VoiceSpec → engine).
-* Release `capsule-plugin 0.0.22` (bundle `71b83bc6`, tag `v0.0.22`).
-
-== Points d'attention
-
-* **Local = Build, Tests = CI** ; **Règle 2** accord permanent.
-* YouTube (`US-3c` chapitres, `US-4b` upload réel) reste **gelé** (S-037).
-* `capsule` produit, `GBL-002` distribue, `bakery` écrit — un propriétaire par verbe.
-* Zéro Python, English only (code/tests/features), aucun secret.
-* video-kernel : porter les tests de comportement QC au N1 (dette notée S-236).
-
-== Canal dual (2026-11-30, S-230)
-
-Publication Maven Central + Gradle Plugin Portal ; JitPack désactivé
-(implémentation conservée), défaut `central`. Détail :
-`.agents/sessions/230-canal-dual-*.adoc`.
+* Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
