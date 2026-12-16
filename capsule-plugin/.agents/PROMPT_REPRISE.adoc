@@ -1,35 +1,5 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 239 TERMINÉE → 240)
-:session: 240
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 240 TERMINÉE → 241)
+:session: 241
 :borough: Détroit
 :date: 2026-12-16
-:etat: ✅ S-239 — GBL-019 **US-3** : smoke de livrable MP4 (`@Tag("smoke")`, socle FFmpeg de production, ffprobe durée/1080p/audio, captions) ; CI `Full Tests` **verte** `49827756138` (job `Smoke (deliverable MP4)` success).
-:session_precedente: 239 — GBL-019 US-3 (smoke de livrable) ✅
-_note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
-
-== Session 239 (TERMINÉE) — GBL-019 US-3 : smoke de livrable MP4
-
-* Convention `education.cccp.build.smoke` adoptée (`0.0.33`), `smoke {
-  deliverable = "mp4" }` ; 6 conventions repinnées `0.0.32 → 0.0.33`.
-* Fixture **versionnée** `smoke/smoke-deck.tsv` : 3 diapos, défaut du domaine =
-  aucune prise de narration (TTS `noop`) → capsule silencieuse.
-* Smoke : `ScreenshotPlanner` + `Mp4ConversionCommand` + `VttGenerator` +
-  `ProcessRunner` (production, in-process) ; `ffprobe` + `MediaProbeUtil` pour
-  durée (somme ± 0,5 s), 1920×1080, piste audio, 3 cues de sous-titre.
-* `kover` exclut `smokeTest` (`disabledForTestTasks`) : sinon kover ramenait le
-  smoke dans `check` (patron MEMPHIS `e2eTest`, S-299).
-* Limite consignée : `AudioPostProcessorImpl` ne peut pas **injecter** une piste
-  audio (`[0:a]` requis) → le smoke muxe une piste silencieuse via
-  `ProcessRunner` ; la normalisation EBU R128 reste couverte par
-  `AudioPostFunctionalTest`.
-* Job CI `Smoke (deliverable MP4)` dans `full-tests.yml` (ffmpeg).
-* Rapport `.agents/sessions/239-gbl-019-us3-smoke-deliverable.adoc`.
-
-== Ordre du jour — prochaine session
-
-1. Rollout `conventions 0.0.33` (session dédiée, 23 dépôts encore en `0.0.32`).
-2. Backlog produit : `CAP-CHAPITRE`, `CAP-PODCAST`, `CAP-PREVIEW`, `CAP-CR3-4`,
-   `CAP-28` (P2) ; YouTube toujours gelé.
-
-== Règles dures
-
-* Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
+:etat: ✅ S-240 — PR #3 fusionnée (`fd9c8d1`) + release `0.0.27` (Central bundle `b0a31005`, Portal, tag `v0.0.27`) + catalogue MEMPHIS `0.0.232` + issues #4–#7. CI `main` (Test + Full Tests) et propagation repo1 vérifiées.

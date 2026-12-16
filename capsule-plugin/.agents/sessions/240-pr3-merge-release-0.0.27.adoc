@@ -1,0 +1,70 @@
+= Session 240 — PR #3 fusionnée + release capsule-plugin 0.0.27
+:session: 240
+:date: 2026-12-16
+:epic: GBL-019 (US-3 smoke déjà livrée) + maintenance PR externe
+:statut: ✅ fusion + release + issues
+
+== Contexte
+
+PR #3 (`lion92`, « re-run generateCapsule/generateCapsuleVideo and re-voice
+edited narrations ») reçue après un dogfooding réel (FR + EN) avec le plugin
+publié `0.0.26`. Revue : diagnostic exact et vérifié dans le code
+(`CapsuleBuildTask` / `CapsuleVideoTask` n'ont que `@get:OutputDirectory` +
+`@get:Internal` — aucune entrée comparable par Gradle).
+
+== Fait
+
+* **Revue** postée sur la PR : conditions et suites (voir §Constats).
+* **Fusion** : merge commit `fd9c8d1` (style du dépôt : merge commit, cf. PR #2).
+* **Bump** `capsule-plugin 0.0.26 → 0.0.27` (`capsule-plugin/gradle/libs.versions.toml`,
+  version dérivée `libs.plugins.capsule.version`) ; commit `c07fcac`.
+* **Release** `0.0.27` : `publishToMavenLocal` (signé), **Central** bundle
+  `b0a31005-009c-4385-a63b-063571f2ba75` (AUTOMATIC, PUBLISHING), **Portal**
+  `publishPlugins` OK, tag annoté `v0.0.27` poussé.
+* **Issues** ouvertes depuis les observations du dogfooding : #4 (mix ~−23 LUFS),
+  #5 (chargement plugin cassé sur `build.gradle.kts` / kotlin-stdlib 2.4.21 vs
+  2.5.0), #6 (Chromium snap `ECONNRESET`, doc `CAPSULE_CHROMIUM`), #7 (template
+  Remotion : figure/caption longues qui se chevauchent).
+* **MEMPHIS** : catalogue/BOM `0.0.232` déclarant `capsule-plugin 0.0.27`,
+  bundle `d3daf592-6998-4e42-84c7-4bb0344f6542` (PUBLISHING).
+
+== Constats de revue (consignés)
+
+1. **Coût vidéo** : `CapsuleVideoTask` a bien un cache de signature (`.sig`,
+   `isReusable`, sonde de décodage PRT-04) mais il est **opt-in**
+   (`reuseCapturedVideoEnabled` défaut `false`). Avec `upToDateWhen { false }`,
+   chaque invocation de `generateCapsuleVideo` re-capture et re-encode par
+   défaut. Le « re-running costs nothing » de la description est vrai pour
+   l'audio, faux pour la vidéo. Recommandation : activer le reuse (ou documenter).
+2. **Migration** : `cacheFresh` renvoie avant `writeCacheKey` → une prise
+   héritée de 0.0.26 en mode normal (sans `.key`) est traitée comme « externe »
+   et **ne reçoit jamais de clé** : le bug signalé persiste pour l'existant.
+   La migration n'est pas « supprimer le mp3 » : la signature vidéo est
+   `deck + script`, donc la vidéo est re-rendue avec l'ancien audio puis
+   enregistrée sous la **nouvelle** signature → supprimer `build/capsule` une
+   fois (`.mp3` **et** `.sig`/vidéo).
+3. **Test** : l'assertion d'up-to-date passe par `TaskOutputsInternal` /
+   `TaskInternal` (API internes Gradle, cassera au prochain upgrade) — un double
+   run TestKit serait stable.
+4. **Gouvernance** : deux commentaires Kotlin ajoutés en français (règle
+   English-only) ; la description annonce `CapsuleBuildTaskTest` alors que les
+   tests sont dans `CapsulePluginTest` ; `cacheFresh` passé `internal` sans
+   appelant de test.
+
+== Preuves
+
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin validatePlugins`
+  + `assemble` VERTS sur `0.0.27` (Local = Build).
+* Central bundle `b0a31005…` (PUBLISHING), Portal OK, tag `v0.0.27` sur `main`.
+* Catalogue MEMPHIS `0.0.232` (bundle `d3daf592…`, PUBLISHING).
+* CI de `main` après merge + bump : `Test` et `Full Tests` déclenchés.
+  Propagation repo1 vérifiée après publication (polling).
+
+== Reste
+
+* Vérifier la propagation repo1 (`capsule-plugin 0.0.27` + marker ;
+  `workspace-bom`/`workspace-catalog 0.0.232`) et la conclusion CI.
+* Traiter #4 (LUFS, P0 produit) et #5 (consommateur kotlin-stdlib, P0 adoption).
+* Décider la bascule de `reuseCapturedVideoEnabled` (défaut) ou documenter.
+* Rollout du pin `0.0.27` sur le consommateur racine (aujourd'hui `0.0.14`,
+  drift pré-existant) : session dédiée.

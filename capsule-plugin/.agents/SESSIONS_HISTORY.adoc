@@ -385,3 +385,21 @@ puis corrective **`0.0.26`** (bundle `bdea3966`, tag `v0.0.26`) : seam transport
 rendu paresseux (cache de configuration compatible chez le runner). CI `Test`
 `49514480850`/`49522849608` + `Full Tests` `49514480975`/`49522849775` vertes.
 Rapport `.agents/sessions/238-gbl-002-dist-extract-us2.adoc`.
+
+== Session 240 — PR #3 fusionnée + release capsule-plugin 0.0.27 (2026-12-16)
+
+PR #3 (`lion92`) : `generateCapsule`/`generateCapsuleVideo` ne déclaraient que
+`@get:OutputDirectory` (aucune entrée) → UP-TO-DATE après toute modification ;
+la prise TTS n'était pas re-synthétisée sur narration éditée (clé calculée
+seulement en mode prononciation). Fix : `outputs.upToDateWhen { false }` sur les
+deux tâches (le cache interne décide), clé `.key` toujours écrite, `cacheFresh`
+par mode. 4 tests. Revue : conditions consignées (coût vidéo avec
+`reuseCapturedVideoEnabled` opt-in ; prises héritées sans `.key` jamais
+re-voisées → migration = supprimer `build/capsule` une fois ; test via API
+internes Gradle ; commentaires FR). **Merge `fd9c8d1`**, bump **`0.0.27`**
+(`c07fcac`), **Central** bundle `b0a31005-009c-4385-a63b-063571f2ba75`
+(AUTOMATIC), **Portal** OK, **tag `v0.0.27`**. Issues ouvertes : #4 mix ~−23 LUFS,
+#5 consommateur `build.gradle.kts` / kotlin-stdlib 2.4.21 vs 2.5.0, #6 Chromium
+snap `ECONNRESET`, #7 template Remotion (chevauchement). Catalogue MEMPHIS
+`0.0.232` (bundle `d3daf592`). Rapport
+`.agents/sessions/240-pr3-merge-release-0.0.27.adoc`.
