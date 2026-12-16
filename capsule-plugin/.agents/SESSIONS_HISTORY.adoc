@@ -403,3 +403,9 @@ internes Gradle ; commentaires FR). **Merge `fd9c8d1`**, bump **`0.0.27`**
 snap `ECONNRESET`, #7 template Remotion (chevauchement). Catalogue MEMPHIS
 `0.0.232` (bundle `d3daf592`). Rapport
 `.agents/sessions/240-pr3-merge-release-0.0.27.adoc`.
+
+== Session 242 (2026-12-16) — Hygiène AsciiDoc
+
+`.agents/INDEX.adoc` réparé (structure AsciiDoc), chargement
+**0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `c50206c`.
+Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.

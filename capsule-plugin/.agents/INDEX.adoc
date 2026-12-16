@@ -5,6 +5,7 @@ _Règles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de generation de capsules video
 _Dependance N2_ : slider-gradle (compileOnly dans build.gradle.kts, runtime apply dans CapsulePlugin)
 
+ _Derniere mise a jour : 2026-12-16 — Session **242** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`)._
  _Derniere mise a jour : 2026-12-16 — Session **240** — **PR #3 fusionnée + release `0.0.27`** : `generateCapsule`/`generateCapsuleVideo` relancés (aucune entrée déclarée), prise re-synthétisée sur narration éditée ; Central bundle `b0a31005`, Portal, tag `v0.0.27` ; catalogue MEMPHIS `0.0.232` ; issues #4–#7 (LUFS −23, consommateur kotlin-stdlib, Chromium snap, template Remotion). Limites : `reuseCapturedVideoEnabled` opt-in, prises sans `.key` (migration = supprimer `build/capsule` une fois). Rapport `.agents/sessions/240-pr3-merge-release-0.0.27.adoc`.
  _Derniere mise a jour : 2026-12-16 — Session **239** — **GBL-019 US-3** : smoke de livrable MP4 (fixture 3 diapos à défaut de narration, socle FFmpeg de production, ffprobe durée/1080p/audio, captions), job CI `Smoke (deliverable MP4)` **vert** (`49827756138`). Rapport `.agents/sessions/239-gbl-019-us3-smoke-deliverable.adoc`.
 
