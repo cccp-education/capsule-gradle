@@ -1,30 +1,15 @@
 name: Test
 
 on:
-  push:
-    branches: [main, master]
-    # Governance/doc-only changes do not affect the plugin build (rule
-    # "Local = Build, Tests = CI"): skip CI on pure-doc paths.
-    paths-ignore:
-      - '**/*.adoc'
-      - '**/*.md'
-      - '.agents/**'
-      - '.github/**'
-      - 'docs/**'
-      - 'LICENSE'
-      - '.gitignore'
-      - 'fish_example.yaml'
-  pull_request:
-    branches: [main, master]
-    paths-ignore:
-      - '**/*.adoc'
-      - '**/*.md'
-      - '.agents/**'
-      - '.github/**'
-      - 'docs/**'
-      - 'LICENSE'
-      - '.gitignore'
-      - 'fish_example.yaml'
+  # CI governance (S-430): validation is MANUAL, never a side effect of a commit.
+  # Documentation (.adoc, .md, .agents/**, .github/**, docs/**) never triggers it.
+  #   gh workflow run test.yml --repo cccp-education/capsule
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this validation run (visible in the run)"
+        required: false
+        default: "manual validation"
 
 jobs:
   test:
