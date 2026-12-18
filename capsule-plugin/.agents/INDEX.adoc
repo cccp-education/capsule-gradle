@@ -22,6 +22,7 @@ _Dependance N2_ : slider-gradle (compileOnly dans build.gradle.kts, runtime appl
  _Derniere mise a jour_ : 2026-11-13 (S-221 — **publication JitPack `capsule-plugin v0.0.21`** ✅ — `v0.0.20` déjà taggé/publié (stale) → bump `0.0.21` + commit `bce7f3f`/`8aa6b2e` + tag `v0.0.21`. JitPack build `ok`, POM/JAR/marker **HTTP 200**, POM importe `workspace-bom:0.0.115`, JAR contient `capsule/a11y/*` + `capsule/audio/music/*`. Coordonnée `com.github.cccp-education.capsule-gradle:capsule-plugin:v0.0.21` (shim requis). Central/Portal toujours bloqués. Rapport `.agents/sessions/221-jitpack-release.adoc`.)
  _Derniere mise a jour_ : 2026-11-13 (S-220 — **release `0.0.20` BLOQUÉE sur les DEUX canaux** : Central = quota Sonatype mensuel (`Usage resets 2026-12-01`, bundle `460fba3e` non publié) ; **Portal = `plugin-publish 2.2.1` câblé (compatibility false/false) mais `publishPlugins` refusé** `You are not the owner of group education.cccp` (clés du compte `cccp-education` requises). **Défaut latent POM corrigé** : `compileOnly(platform(workspace-bom))` → `implementation(...)` (import `workspace-bom:0.0.115` ; 4 dépendances versionless sinon rejetées). `publishToMavenLocal` VERT. MEMPHIS non touché (working tree sale). Rapport `.agents/sessions/220-release-0.0.20-blocked.adoc`.)
  _Derniere mise a jour_ : 2026-11-12 (S-219 — **CAP-AUDIODESC US-4 — EPIC TERMINÉ 4/4** ✅ — porte d'acceptation pure `capsule.a11y.A11yAcceptance` (`A11yInputs` → `Accepted`/`Degraded` + limite v1 **toujours déclarée**), BDD `capsule_audiodesc.feature` (6 scénarios `@audiodesc` : placement, limite déclarée, ducking, verdicts) + shard CI dédié `cucumberTestShardAudiodesc`, 5 unit. Compiles + `ktlintCheck` VERTS. Rapport `.agents/sessions/219-cap-audiodesc-us4.adoc`.)
+ _Derniere mise a jour_ : 2026-12-18 (S-244 — **Issues #4-#7 + release `0.0.28`** ✅ : #4 loudness par défaut (opt-out) + codec MP4→AAC + smoke ±1 LU ; #5 plugin chargeable Gradle 9.9.4/Kotlin 2.4.21 (stdlib `compileOnly`, BOM non publiée, stdlib `codebase-plugin` exclu, repro consommateur verte) ; #6 `CAPSULE_CHROMIUM` documenté + warning snap ; #7 garde-fous CSS Remotion. Central `02fd6e87` + Portal, tag `v0.0.28`, CI `50215547763` verte. Rapport `.agents/sessions/244-issues-4-5-6-7.adoc`.)
  _Derniere mise a jour_ : 2026-11-12 (S-218 — **CAP-AUDIODESC US-3** ✅ — TTS + mixage + piste séparée : `AudioDescriptionMixCommand` pur (`adelay` par cue, `amix`, `sidechaincompress` ducking, `asplit` vers `[aout]`/`[asep]`) + `applyAudioDescriptionIfEnabled` (fenêtres de narration dérivées des durées `slide-NN.mp3`, TTS existant, `<deck>-audiodesc.m4a`, dégradation silencieuse) + section `a11y` 4 sources. 7 unit mix. Compiles + `ktlintCheck` VERTS. Rapport `.agents/sessions/218-cap-audiodesc-us3.adoc`.)
  _Derniere mise a jour_ : 2026-11-12 (S-217 — **CAP-AUDIODESC US-2** ✅ — source du texte explicite : `capsule.a11y.AudioDescriptionScriptParser` (format `durée | texte`, commentaires/blancs ignorés, ligne malformée **ignorée**, fichier absent/invalide = liste vide → dégradation silencieuse) ; 7 unit. Compiles + `ktlintCheck` VERTS. Rapport `.agents/sessions/217-cap-audiodesc-us2.adoc`.)
  _Derniere mise a jour_ : 2026-11-12 (S-216 — **HF-MUSIC-LIBRARY US-6 : BGM résolu depuis la bibliothèque** ✅ — `audioPost { bgmLibraryFile; bgmTrack; bgmMood }` (4 sources) + `capsule.audio.music` (modèle + loader + sélecteur N2 + `MusicAssetResolver`) + `CapsuleVideoTask.resolveBgmFile()` (`bgmFile` prioritaire, copie `sha256`, dégradation silencieuse). Session pilotée hyperframes S-057 ; **EPIC `HF-MUSIC-LIBRARY` TERMINÉ 9/9**. 18 tests (6+6+6) + merger. Compiles + `ktlintCheck` VERTS. Rapport `.agents/sessions/216-hf-music-library-us6-capsule-adoption.adoc`.)
@@ -29,8 +30,8 @@ _Dependance N2_ : slider-gradle (compileOnly dans build.gradle.kts, runtime appl
  _Derniere mise a jour_ : 2026-11-12 (S-214 — **Chapitres YouTube câblés + sélection vidéo déterministe** : `PublishCapsuleToYouTubeTask` lit `build/capsule/chapters/chapters.txt` (@InputFiles @Optional) et dépend de `generateCapsuleChapters` ; `PublicationInputSelection` (MP4 unique, sinon suffixe `_<lang>`, sinon premier + avertissement) ; packaging JitPack corrigé (exclut `org.jetbrains:annotations` sur `codebase-plugin`/Arrow/coroutines). 8 unit + 3 FT. Version locale `0.0.20` (JitPack). Rapport `.agents/sessions/214-publish-chapters-and-video-selection.adoc`.)
  _Derniere mise a jour (anterieure)_ : 2026-10-31 (S-211 — **Release `capsule-plugin 0.0.14`** ✅ : adoption `video-kernel 0.6.0` + `CAP-AUDIO-SILENCE` US-1/US-2 + fix `AudioEnvelopeExtractor` (`-y`). DAG MEMPHIS `0.0.113` (`455f513d`, propagation 200) → capsule re-pin BOM `0.0.113`, bump `0.0.13 → 0.0.14` → Central bundle `ba697bda` (AUTOMATIC), propagation repo1 200. Consommateur racine `0.0.14`. **CI verte** : `Test` `41216985076` + `Full Tests` `41216985090` **25/25** ; MEMPHIS `runAllTests` `41216979601` (21/21), hyperframes `Test` `41216989798`. YouTube gelé. Rapport `.agents/sessions/211-release-0.0.14.adoc`.)
  _Derniere mise a jour (anterieure)_ : 2026-10-26 (S-208 — **Release `capsule-plugin 0.0.13`** ✅ : MEMPHIS BOM/catalog `0.0.107` (bundle `c572e214`, propagation repo1 200) → capsule re-pin `workspace-bom 0.0.96 → 0.0.107`, bump `capsule 0.0.12 → 0.0.13` → Central bundle `ab765133` (AUTOMATIC), propagation repo1 200 (plugin + marker). Consommateur racine `0.0.13`. Contenu : US-3a/3b/4 `HF-YOUTUBE-PUBLISH` + fix précédence 4 sources. YouTube reste gelé. Rapport `.agents/sessions/208-release-0.0.13.adoc`.)
- _Derniere session terminee_ : 237 — propagation `0.0.24` vérifiée + catalogue MEMPHIS `0.0.201` (`capsule-plugin 0.0.24`, tag `v0.0.201`).
-_Prochaine session_ : 238 — aucun travail bloquant ; `GBL-002` (distribution) est N3 runner (déjà S-058, reste pilote upload TikTok). Optionnel : re-pin `ws` catalogue `0.0.201` via release build-only `0.0.25` (sur demande pilote).
+ _Derniere session terminee_ : 244 — issues #4-#7 + release `0.0.28` (Central `02fd6e87` + Portal, tag `v0.0.28`, CI `50215547763` verte) ; #4/#5/#6 fermées, #7 ouverte (smoke rendu réel GBL-019).
+_Prochaine session_ : 245 — cross-borough #5 (`codebase-plugin` publie encore `kotlin-stdlib-jdk8 2.5.0`) ; politique Kotlin vs Gradle 9.9.4 (2.4.21) ; déclarer `capsule-plugin 0.0.28` au catalogue MEMPHIS au prochain train ; GBL-019 smoke Remotion. Aucune publication/bump sans décision pilote.
  _Session en cours_ : —.
  _Littérature de référence_ : `.agents/CADRAGE_EPIC_CAP_DECOMPOSE.adoc` (✅ clos) + `video-kernel/.agents/CADRAGE_EPIC_VK_SHARED_PORTS.adoc` (✅ clos).
 
@@ -306,3 +307,23 @@ Central/Portal retirés. Zéro code. Rapport
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
 
 _session terminee_ : 232 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `capsule-gradle/capsule-plugin/.agents/sessions/232-conventions-adoption.adoc`.
+
+== Session 244 (2026-12-18) — Issues #4-#7 + release `0.0.28`
+
+Quatre issues ouvertes auditées : aucune n'était entièrement traitée.
+
+* **#4** ✅ Loudness normalisation **par défaut** (`audioPost.loudnessNormalizationEnabled`,
+  opt-out), codec MP4→AAC (`AudioCodecs.forContainer`), smoke mesurant le fichier
+  final MP4 à **±1 LU de −14 LUFS** (cible documentée `-16` défaut / `-14` YouTube).
+* **#5** ✅ Plugin chargeable sur Gradle 9.9.4 + Kotlin 2.4.21 (`.kts`) : stdlib
+  `compileOnly`, BOM **non publiée** (build-time only, libs `langchain4j`/`coroutines`
+  épinglées), stdlib de `codebase-plugin` exclu. **Reproduction réelle** verte
+  (`help` + `tasks --all`). Garde `PublishedKotlinStdBoundaryTest`.
+* **#6** ✅ `CAPSULE_CHROMIUM` documenté (10 README) + détection/warning snap
+  (`render.mjs`).
+* **#7** ✅ Garde-fous CSS Remotion (max-width, wrap, `line-clamp` 4/2 + ellipsis),
+  test statique. Smoke de rendu réel laissé à GBL-019 → issue #7 ouverte.
+* Release `0.0.28` : commit `f9053ce`, tag `v0.0.28`, Central bundle
+  `02fd6e87-5993-4b35-ba4c-bf8baa072441` (repo1 POM/module/marker 200), Portal
+  marker + page 200. CI `50215547763` verte (1 job relancé, panne réseau Maven
+  Central).

@@ -1,9 +1,33 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 240 TERMINÉE → 241)
-:session: 242
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 244 TERMINÉE → 245)
+:session: 245
 :borough: Détroit
-:date: 2026-12-16
-:etat: ✅ S-242 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). ✅ S-240 — PR #3 fusionnée (`fd9c8d1`) + release `0.0.27` (Central bundle `b0a31005`, Portal, tag `v0.0.27`) + catalogue MEMPHIS `0.0.232` + issues #4–#7. CI `main` (Test + Full Tests) et propagation repo1 vérifiées.
+:date: 2026-12-18
+:etat: ✅ S-244 — issues #4-#7 traitées + release `0.0.28`.
 
-== Session 242 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
+== Session 244 — Issues #4-#7 + release 0.0.28 (2026-12-18)
+
+* **#4** ✅ Loudness normalisation **par défaut** (`audioPost.loudnessNormalizationEnabled`,
+  opt-out), codec MP4→AAC, smoke mesurant le fichier final à ±1 LU de −14 LUFS.
+* **#5** ✅ Plugin chargeable sur Gradle 9.9.4 + Kotlin 2.4.21 (`.kts`) :
+  stdlib `compileOnly`, BOM non publiée (libs épinglées), stdlib de
+  `codebase-plugin` exclu. Reproduit et vérifié sur un consommateur réel.
+* **#6** ✅ `CAPSULE_CHROMIUM` documenté (10 README) + warning snap dans `render.mjs`.
+* **#7** ✅ Garde-fous CSS Remotion (max-width, wrap, line-clamp + ellipsis).
+  Le smoke de rendu réel reste au backlog GBL-019 → issue #7 laissée ouverte.
+* Release `0.0.28` : commit `f9053ce`, tag `v0.0.28`, Central bundle
+  `02fd6e87-…` (repo1 200), Portal marker/page 200.
+* CI Full Tests `50215547763` **verte** (un job relancé sur panne réseau Maven
+  Central, non imputable).
+
+== Prochaine session (245) — props
+
+. **Cross-borough #5** : `codebase-plugin` publie encore `kotlin-stdlib-jdk8 2.5.0` ;
+  les consommateurs capsule sont protégés par l'exclusion, pas les autres.
+  Candidat EPIC transverse (codebase + politiques de publication).
+. **Politique Kotlin vs Gradle** : Gradle 9.9.4 embarque 2.4.21, le workspace
+  publie 2.5.0. Décider `languageVersion/apiVersion = 2.4` (+ metadata 2.4)
+  pour les plugins, ou aligner le workspace.
+. **MEMPHIS** : déclarer `capsule-plugin 0.0.28` au catalogue au prochain train.
+. **GBL-019** : smoke de rendu Remotion réel (long hook/caption, anti-overflow),
+  pour clore #7.
+. Aucune publication ni bump sans décision pilote (GBL-022 / GBL-017 D12).

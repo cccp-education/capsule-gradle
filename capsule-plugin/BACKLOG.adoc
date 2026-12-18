@@ -1,15 +1,32 @@
 = BACKLOG — capsule-gradle (Détroit)
 :toc:
-:last_update: 2026-12-13 (S-237 — propagation `capsule 0.0.24` vérifiée + catalogue MEMPHIS `0.0.201` déclarant `capsule-plugin 0.0.24`.)
+:last_update: 2026-12-18 (S-244 — issues #4-#7 + release `capsule-plugin 0.0.28` Central + Portal, tag `v0.0.28`.)
 
-== 🔎 État courant du code (vérifié S-237)
+== 🔎 État courant du code (vérifié S-244)
 
 _Ancre de synchronisation backlog ↔ code ; **supersède les comptages d'audit antérieurs** (ex. S-178 « 19 domaines / 38 `CucumberTaskSpec` / 44 `.feature` / Gradle 9.8.1 »)._
 
-* Version plugin : `capsule = "0.0.24"` (publiée Central, tag `v0.0.24` ; `capsule-plugin 0.0.24` déclaré au catalogue MEMPHIS `0.0.201`).
-* Dépendances : `ws` catalogue `0.0.198`, plateforme BOM `0.0.198` ; N1 `video-kernel 0.11.1`.
+* Version plugin : `capsule = "0.0.28"` (publiée Central bundle `02fd6e87` + Portal, tag `v0.0.28`). Déclaration au catalogue MEMPHIS `0.0.28` à faire au prochain train.
+* Dépendances : `ws` catalogue `0.0.226`, BOM `0.0.198` **build-time only** (non publiée, libs `langchain4j`/`coroutines` épinglées) ; N1 `video-kernel 0.9.2`, `codebase-plugin 0.0.18` (stdlib exclu).
 * QC voix : les **primitives pures** (`TextNormalizer`, `NumberSpeller`, `WordAligner`, `FidelityScorer`, `SnrEstimator`, `VoiceScore`) viennent de `video.kernel.voice.*` (N1, S-236) ; `capsule.voice` ne conserve que `VoiceQualityGate`/`VoiceVerdict`/`VoiceThresholds`/`VoiceVerifier`/`VoiceReportJson`/`TakeSelector`/`SpeechRecognizer`/tasks.
 * Code mesuré : **21** sous-paquets de domaine (`src/main/kotlin/capsule/*`), **64** `CucumberTaskSpec` (`build.gradle.kts`), **50** fichiers `.feature`, wrapper Gradle **9.9.4**, **0** item `[ ]` en attente.
+
+== ✅ S-244 — Issues #4-#7 + release `0.0.28` (2026-12-18)
+
+. [x] **#4** — loudness normalisation **par défaut** (`audioPost.loudnessNormalizationEnabled`,
+  opt-out), codec MP4→AAC, smoke mesurant le fichier final à ±1 LU de −14 LUFS.
+. [x] **#5** — plugin chargeable Gradle 9.9.4/Kotlin 2.4.21 : stdlib `compileOnly`,
+  BOM non publiée (libs épinglées), stdlib `codebase-plugin` exclu ; reproduction
+  consommateur réelle verte ; garde `PublishedKotlinStdBoundaryTest`.
+. [x] **#6** — `CAPSULE_CHROMIUM` documenté (10 README) + warning snap (`render.mjs`).
+. [x] **#7** — garde-fous CSS Remotion (max-width, wrap, line-clamp + ellipsis),
+  `CapsuleOverflowTemplateTest` ; **issue laissée ouverte** : smoke de rendu réel
+  (GBL-019, Node+Chromium dans le job smoke).
+. [x] Release `0.0.28` : commit `f9053ce`, tag `v0.0.28`, Central `02fd6e87`
+  (repo1 POM/module/marker 200) + Portal (marker/page 200). CI `50215547763` verte.
+. [ ] **Suites** : porter #5 à `codebase-plugin` (publie encore `kotlin-stdlib-jdk8 2.5.0`) ;
+  arbitrer la politique Kotlin vs Gradle 9.9.4 (2.4.21) ; déclarer `capsule-plugin 0.0.28`
+  au catalogue MEMPHIS ; GBL-019 smoke Remotion.
 
 == ✅ HF-VOICE-PROVIDER A — adoption N1 voix (S-233→S-236, capsule)
 

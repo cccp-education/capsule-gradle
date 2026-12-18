@@ -1,0 +1,131 @@
+= Session 244 — Issues #4-#7 : loudness, plugin load, Chromium, overflow
+:session: 244
+:borough: Détroit (capsule-gradle)
+:date: 2026-12-18
+:commit: f9053ce
+:tag: v0.0.28
+:version: capsule-plugin 0.0.28
+
+== Mission
+
+Auditer les quatre issues ouvertes du borough, vérifier leur traitement
+dans le code, les corriger, puis publier. Décision pilote : « go » sur le
+plan proposé (bump `0.0.28` + commit/push + CI manuelle + publication
+Central/Portal + clôture).
+
+== État initial (aucune issue entièrement traitée)
+
+[cols="1,3,4", options="header"]
+|===
+| # | État dans le code | Cause racine
+
+| #4
+| Partiel
+| `AudioPostCommand` appliquait `loudnorm`, et un two-pass PRT-09 existait,
+  **mais** `CapsuleVideoTask.applyAudioPostIfEnabled` sortait avant tout
+  traitement sauf si BGM/ducking/two-pass étaient activés (tous `false` par
+  défaut) → aucune normalisation par défaut (~−23 LUFS). Codec `libvorbis`
+  codé en dur → invalide pour un MP4 (Remotion).
+
+| #5
+| Non traité
+| POM + `.module` publiaient `kotlin-stdlib-jdk8 2.5.0` (`dependencyManagement`
+  + runtime) ; `codebase-plugin` publiait aussi `kotlin-stdlib-jdk8 2.5.0` ;
+  la BOM contraignait `kotlin-stdlib 2.5.0`. Gradle 9.9.4 embarque 2.4.21 →
+  échec au chargement du plugin dans un `build.gradle.kts`.
+
+| #6
+| Non traité
+| `render.mjs` lisait `CAPSULE_CHROMIUM`, mais aucune doc README et aucune
+  détection snap.
+
+| #7
+| Partiel
+| Seulement `max-width: 40%` ; pas de `line-clamp`/ellipsis → un bloc long
+  grandit et chevauche son voisin.
+|===
+
+== Correctifs (commit `f9053ce`)
+
+=== #4 — loudness + codec
+
+* `AudioPostConfig.loudnessNormalizationEnabled` (défaut `true`), propagé aux
+  **4 sources** (CLI > YAML > props > ENV), extension DSL + `CapsuleConventions`.
+* `CapsuleVideoTask.applyAudioPostIfEnabled` : la normalisation tourne par
+  défaut dès que la vidéo a une piste audio ; `MediaProbeUtil.hasAudioStream`
+  évite un `loudnorm` impossible sur un capsule silencieux (économie d'encre).
+* `AudioPostCommand` : chaîne voix conditionnelle (loudnorm ou simple resample)
+  + codec **container-aware** via `AudioCodecs.forContainer` (WebM→Vorbis,
+  MP4→AAC). Corrige un bug latent MP4 (Remotion).
+* Smoke livrable : un ton calme est normalisé par la vraie chaîne puis mesuré ;
+  assertion **±1 LU de −14 LUFS** sur le fichier final. Cible documentée :
+  `-16` défaut, `-14` YouTube.
+
+=== #5 — plugin load
+
+La reproduction (consommateur réel Gradle 9.9.4 + Kotlin 2.4.21) a montré que
+`compileOnly` seul ne suffisait pas : trois sources forçaient 2.5.0 (stdlib
+direct, BOM, `codebase-plugin`). Correctif :
+
+* `compileOnly(kotlin("stdlib-jdk8"))` ;
+* BOM **build-time only** : `compileOnly(platform(...))` (+ `testImplementation`
+  pour les tests du plugin), retirée du POM/`.module` publié ;
+* les 3 libs auparavant versionless sont épinglées (`langchain4j 1.22.0`,
+  `coroutines 1.11.0`) pour garder un POM valide sans plateforme ;
+* `codebase-plugin` : exclusion des transitives `kotlin-stdlib`/`jdk7`/`jdk8`.
+
+**Preuve** : `./gradlew help` et `./gradlew tasks --all` VERT sur le
+consommateur (tâches `generateCapsuleVideo*` enregistrées). Garde
+`PublishedKotlinStdBoundaryTest` (stdlib `compileOnly`, BOM non publiée,
+exclusions codebase, libs épinglées).
+
+=== #6 — Chromium
+
+Section « Remotion capture & Chromium (`CAPSULE_CHROMIUM`) » (README + 9
+traductions) avec le contournement `chrome-headless-shell`. `render.mjs`
+détecte un Chromium snap et avertit avec la marche à suivre au lieu de laisser
+fuir `ECONNRESET`.
+
+=== #7 — overflow
+
+`Capsule.jsx` : `overflow-wrap`/`word-break`, `max-width`, `-webkit-line-clamp`
+(4 lignes légendes, 2 lignes figures) + ellipsis. Garde
+`CapsuleOverflowTemplateTest`. Le smoke de rendu réel (Node+Chromium) est
+laissé au backlog GBL-019.
+
+== Vérifications
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` :
+  BUILD SUCCESSFUL.
+* POM + `.module` : **0 `dependencyManagement`**, **0 dépendance `kotlin-stdlib`**
+  (seulement des exclusions sur `codebase-plugin`).
+* Reproduction consommateur : `help` + `tasks --all` VERT.
+* CI **Full Tests** run `50215547763` : **success** (un job
+  `BDD · capsule-subtitles-burnin` avait échoué sur une panne réseau Maven
+  Central `io.cucumber:query` — `rerun --failed` vert ; échec non imputable).
+* Aucun test lancé en local (Local = Build, Tests = CI).
+
+== Publication `0.0.28`
+
+* Bump `capsule = 0.0.27 → 0.0.28`, commit `f9053ce`, tag annoté `v0.0.28`.
+* Central (nmcp, AUTOMATIC) : bundle `02fd6e87-5993-4b35-ba4c-bf8baa072441`,
+  propagation repo1 **200** (POM, `.module`, marker).
+* Gradle Plugin Portal (`publishPlugins`) : **BUILD SUCCESSFUL**, marker **200**,
+  page `plugins.gradle.org/plugin/education.cccp.capsule/0.0.28` **200**.
+
+== Issues
+
+* #4, #5, #6 **fermées** (commentaire de preuve, version, commit, tag).
+* #7 **laissée ouverte** : CSS corrigé, mais le smoke de rendu réel reste à
+  faire (GBL-019, nécessite Node+Chromium dans le job smoke).
+
+== Suites proposées (non faites)
+
+. Porter le correctif #5 aux autres artefacts : `codebase-plugin` publie
+  toujours `kotlin-stdlib-jdk8 2.5.0` (les consommateurs capsule sont
+  protégés par l'exclusion, mais les autres ne le sont pas).
+. Décider de la politique Kotlin globale : Gradle 9.9.4 embarque 2.4.21 ;
+  le workspace publie 2.5.0. Option : `languageVersion/apiVersion = 2.4` +
+  `-Xmetadata-version=2.4.0` pour les plugins, ou aligner le workspace.
+. Aligner le catalogue MEMPHIS (`capsule-plugin 0.0.28`) lors du prochain train.
+. GBL-019 : smoke de rendu Remotion réel (long hook/caption, anti-overflow).

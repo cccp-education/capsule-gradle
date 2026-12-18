@@ -1,5 +1,18 @@
 = TODO — capsule-gradle (Détroit)
-:last_update: 2026-10-31 (S-211 — **Release `capsule-plugin 0.0.14`** ; YouTube gelé.)
+:last_update: 2026-12-18 (S-244 — issues #4-#7 + release `capsule-plugin 0.0.28`.)
+
+'''
+== ✅ S-244 — Issues #4-#7 + release `0.0.28`
+
+. [x] #4 loudness par défaut + `loudnessNormalizationEnabled` (opt-out) + codec MP4→AAC + smoke final ±1 LU.
+. [x] #5 plugin chargeable Gradle 9.9.4/Kotlin 2.4.21 (stdlib `compileOnly`, BOM non publiée, stdlib `codebase-plugin` exclu).
+. [x] #6 `CAPSULE_CHROMIUM` documenté (10 README) + warning snap.
+. [x] #7 garde-fous CSS Remotion + test statique (issue laissée ouverte : smoke rendu réel).
+. [x] Release `0.0.28` Central + Portal, tag `v0.0.28`, CI verte.
+. [ ] Porter #5 à `codebase-plugin` (EPIC transverse).
+. [ ] Déclarer `capsule-plugin 0.0.28` au catalogue MEMPHIS (prochain train).
+. [ ] Arbitrer la politique Kotlin vs Gradle 9.9.4 (2.4.21).
+. [ ] GBL-019 smoke de rendu Remotion réel (clôt #7).
 
 '''
 == ✅ S-211 — Release `capsule-plugin 0.0.14`
