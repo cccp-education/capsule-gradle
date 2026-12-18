@@ -29,5 +29,6 @@
   pour les plugins, ou aligner le workspace.
 . **MEMPHIS** : déclarer `capsule-plugin 0.0.28` au catalogue au prochain train.
 . **GBL-019** : smoke de rendu Remotion réel (long hook/caption, anti-overflow),
-  pour clore #7.
+  pour clore #7. Cadrage : `.agents/CADRAGE_GBL_019_REMOTION_OVERFLOW_SMOKE.adoc`
+  (rendu + analyse pixels + Node/Chromium dans le job `smoke`).
 . Aucune publication ni bump sans décision pilote (GBL-022 / GBL-017 D12).

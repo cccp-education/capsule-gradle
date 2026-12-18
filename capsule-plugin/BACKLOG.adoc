@@ -24,9 +24,10 @@ _Ancre de synchronisation backlog ↔ code ; **supersède les comptages d'audit 
   (GBL-019, Node+Chromium dans le job smoke).
 . [x] Release `0.0.28` : commit `f9053ce`, tag `v0.0.28`, Central `02fd6e87`
   (repo1 POM/module/marker 200) + Portal (marker/page 200). CI `50215547763` verte.
-. [ ] **Suites** : porter #5 à `codebase-plugin` (publie encore `kotlin-stdlib-jdk8 2.5.0`) ;
+. [ ] **Suites** : porter #5 à `codebase-plugin` (✅ source S-292, release en attente du train) ;
   arbitrer la politique Kotlin vs Gradle 9.9.4 (2.4.21) ; déclarer `capsule-plugin 0.0.28`
-  au catalogue MEMPHIS ; GBL-019 smoke Remotion.
+  au catalogue MEMPHIS ; GBL-019 smoke Remotion
+  (cadrage `.agents/CADRAGE_GBL_019_REMOTION_OVERFLOW_SMOKE.adoc`).
 
 == ✅ HF-VOICE-PROVIDER A — adoption N1 voix (S-233→S-236, capsule)
 

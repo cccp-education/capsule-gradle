@@ -1,0 +1,69 @@
+= Cadrage — Smoke de rendu Remotion anti-débordement (clôture #7)
+:date: 2026-12-18
+:statut: PROPOSITION (suite de S-244)
+:portee: capsule (GBL-019 smoke livrable)
+:issue: https://github.com/cccp-education/capsule-gradle/issues/7
+
+== Contexte
+
+L'issue #7 (figure > ~18 car., légende > ~30) est **partiellement** corrigée en
+`0.0.28` : `Capsule.jsx` borne la colonne de texte (`max-width: 40%`),
+ajoute `overflow-wrap`/`word-break` et un `line-clamp` (4 lignes légende,
+2 lignes figure) avec ellipse. Garde statique `CapsuleOverflowTemplateTest`.
+
+Il manque la **preuve de rendu** : un défaut visuel ne se voit ni dans les
+tests unitaires ni dans l'aperçu navigateur (la composition est plus étroite).
+
+== Pourquoi un smoke dédié
+
+Le smoke actuel (`CapsuleSmokeTest`, `@Tag("smoke")`) rejoue le socle FFmpeg
+(`ScreenshotPlanner`/`Mp4ConversionCommand`/`VttGenerator`), sans Node ni
+Chromium. Il ne peut pas exercer Remotion. Le job CI `smoke` n'installe que
+`ffmpeg`.
+
+== Design proposé (option A — recommandée)
+
+. **Fixture déterministe** : une slide unique, **sans Manim**, fond fixe
+  (pas de token de marque), une légende de ~80 caractères et une figure de
+  ~24 caractères.
+. **Rendu réel** : `RemotionTemplate.materialiseInto(tmp)` (npm install) +
+  `RemotionPlanner` (`toPropsJson`, `renderArgs`) → `render.mjs`.
+. **Image** : extraire une frame au milieu du clip (`ffmpeg -ss … -frames:v 1`).
+  1920×1080, fond connu.
+. **Assertion d'usage** (pixels, `ImageIO`) :
+   * aucun pixel de texte (seuil de luminance) dans la bande droite
+     `x > 45 %` hors barre de progression (c'est-à-dire que la colonne bornée
+     n'a pas fui) ;
+   * aucun pixel de texte dans `y > 92 %` de la colonne gauche (le clamp
+     empêche de grandir sur le bloc voisin) ;
+   * tolérance faible (anti-aliasing), pas de dépendance à une police exacte.
+. **Garde-ci** : `@Tag("smoke")` (donc hors `check`, exécuté par `smokeTest`) ;
+   `assumeTrue(node/chromium disponibles)` en local ; **obligatoire** dans le job
+   CI `smoke` (voir ci-dessous).
+
+=== Options écartées
+
+* **B — mesure DOM** : charger le bundle Remotion et lire
+  `getBoundingClientRect` ; nécessite un hook non stable de `@remotion/renderer`.
+* **C — test Node du seul `applyCues`** : vérifie la logique, pas le rendu ;
+  ne prouve pas « ne se chevauche pas ».
+
+== Impact CI
+
+Le job `smoke` (`full-tests.yml`) doit ajouter, **uniquement pour ce job** :
+`actions/setup-node@v6` (Node 22) + Chromium (réutiliser
+`.github/actions/setup-playwright` ou `npx playwright install --with-deps chromium`).
+Coût estimé : +1 à 2 min (npm install mis en cache, rendu court). Le job reste
+hors `check` et hors PR.
+
+== Définition de terminé
+
+* Le test échoue si l'on retire le `line-clamp` (preuve par sabotage).
+* Il passe sur `0.0.28`.
+* Le job CI `smoke` l'exécute (pas un skip).
+* Alors seulement, fermer #7.
+
+== Statut
+
+Proposition — **aucun code modifié ici**. L'implémentation (test + job CI) est
+une session dédiée ; #7 reste ouverte jusqu'à la preuve de rendu réelle.
