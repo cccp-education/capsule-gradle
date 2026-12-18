@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — capsule-gradle
 
+== Session 246 — 2026-12-18
+
+Titre:: Re-pin catalogue 0.0.250
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+
 _Date creation_ : 2026-05-14
 _Derniere rotation_ : 2026-12-18 (S-244) — Issues #4-#7 + release `capsule-plugin 0.0.28`. Rapports détaillés dans `.agents/sessions/`.
 

@@ -9,3 +9,8 @@ Le fichier canonique de la mission en cours est :
   `.agents/PROMPT_REPRISE.adoc`
 
 Ne pas éditer ce pointeur : toute mise à jour de mission se fait dans `.agents/PROMPT_REPRISE.adoc`.
+
+== Clôture S-246 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/246-catalog-0.0.250.adoc`.
