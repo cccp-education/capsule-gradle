@@ -8,7 +8,7 @@
  *   node render.mjs --props <file.json> --out <file.webm> --concurrency <n>
  */
 import { bundle } from '@remotion/bundler';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { renderMedia, selectComposition, ensureBrowser } from '@remotion/renderer';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -71,6 +71,13 @@ if (browserExecutable && isSnapChromium(browserExecutable)) {
       `  find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f\n` +
       `  export CAPSULE_CHROMIUM="<path printed above>"`,
   );
+}
+
+// No usable Chromium on the machine: let Remotion fetch its own headless shell
+// (cached, first run only) instead of failing deep inside selectComposition with
+// an opaque "browser executable not found".
+if (!browserExecutable) {
+  await ensureBrowser();
 }
 
 const bundleLocation = await bundle({ entryPoint: path.join(__dirname, 'src/index.js') });

@@ -227,6 +227,14 @@ jobs:
           done
           [ "$ok" = 1 ] || { echo "apt install failed after retries" >&2; exit 1; }
 
+      # Issue #7 — the smoke also renders the Remotion composition (real MP4) to
+      # assert the long-text clamp. Remotion needs Node; it fetches its own
+      # Chrome Headless Shell on first run (ensureBrowser, cached by Remotion).
+      - name: Set up Node 22 (Remotion)
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
       - name: Deliverable smoke (smokeTest)
         run: ./gradlew smokeTest
         working-directory: capsule-plugin

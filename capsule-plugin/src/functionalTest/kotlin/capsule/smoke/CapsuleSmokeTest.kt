@@ -3,6 +3,7 @@ package capsule.smoke
 import capsule.MediaProbeUtil
 import capsule.Mp4ConversionCommand
 import capsule.ProcessRunner
+import capsule.RemotionCaptureImpl
 import capsule.ScreenshotPlanner
 import capsule.SubtitleEntry
 import capsule.VttGenerator
@@ -184,6 +185,53 @@ class CapsuleSmokeTest {
                 detail = "input_i=${measurement?.inputI ?: "unmeasured"} LUFS target=$YOUTUBE_LOUDNESS_TARGET±$LOUDNESS_TOLERANCE_LU (applied=$applied)",
             )
 
+        // Issue #7 — Remotion overflow is a *render* property: the CSS line-clamp
+        // must keep a long caption/figure inside the safe area. A unit test can
+        // only read the template; the defect (a block growing over its neighbour)
+        // is invisible until the MP4 is rendered. Fixture: one slide, no Manim,
+        // a ~360-char caption and a 23-char figure. Measured on the production
+        // composition: clamped = 508 px of text, unclamped = 907 px.
+        if (!ProcessRunner.probe("node", "--version")) {
+            checks += Check("remotion-overflow", false, "node not available (the smoke job must install Node)")
+        } else {
+            val remotionDir = workDir.resolve("remotion")
+            val remotionOut = workDir.resolve("remotion-out").also { it.mkdirs() }
+            val deck = workDir.resolve("remotion-overflow-deck.html").apply { writeText(remotionOverflowDeck()) }
+            try {
+                RemotionCaptureImpl(remotionDir, "node", concurrency = 1, fps = REMOTION_FPS).capture(
+                    deckHtmlPath = deck.absolutePath,
+                    outputDir = remotionOut,
+                    viewportWidth = VIEWPORT_WIDTH,
+                    viewportHeight = VIEWPORT_HEIGHT,
+                    slideDurations = listOf(REMOTION_SECONDS),
+                )
+                val mp4 = remotionOut.resolve("capsule.mp4")
+                val png = workDir.resolve("remotion-overflow.png")
+                val extracted =
+                    ProcessRunner.run(
+                        "ffmpeg",
+                        "-y",
+                        "-ss",
+                        "2",
+                        "-i",
+                        mp4.absolutePath,
+                        "-frames:v",
+                        "1",
+                        png.absolutePath,
+                    )
+                check(extracted.isSuccess) { "frame extraction failed: ${extracted.tail()}" }
+                val textHeight = textBlockHeight(png)
+                checks +=
+                    Check(
+                        id = "remotion-overflow",
+                        passed = textHeight in 1..MAX_TEXT_BLOCK_PX,
+                        detail = "text block height=${textHeight}px (expected ≤ $MAX_TEXT_BLOCK_PX; unclamped ≈ 907)",
+                    )
+            } catch (e: Exception) {
+                checks += Check("remotion-overflow", false, "Remotion render failed: ${e.message}")
+            }
+        }
+
         writeChecks(checks, System.currentTimeMillis() - started)
 
         // Usage property — the file is a playable capsule: right duration, right
@@ -258,6 +306,66 @@ class CapsuleSmokeTest {
         ImageIO.write(image, "png", file)
     }
 
+    /**
+     * Deterministic overflow fixture (issue #7): one slide, no Manim, a long
+     * caption (~360 chars) and a 23-char figure. The composition's `line-clamp`
+     * must keep the whole text block inside the safe area.
+     */
+    private fun remotionOverflowDeck(): String {
+        val longCaption =
+            "Le contenu de cette capsule doit rester dans sa colonne sans jamais chevaucher le bloc suivant. "
+                .repeat(6)
+                .trim()
+        return """
+            <html><head><style>
+            .reveal .slides section { position: relative; width: 100%; height: 100%; }
+            .kicker { font-size: 1.4rem; color: #8ab4f8; letter-spacing: .2em; }
+            .lede { font-size: 2.4rem; line-height: 1.3; color: #ffffff; }
+            .stat { font-size: 7rem; line-height: 1.05; color: #ffffff; font-weight: 700; }
+            .statlabel { font-size: 1.2rem; color: #99aabb; }
+            </style></head><body>
+            <div class="reveal"><div class="slides">
+            <section>
+              <div class="kicker">ISSUE 7</div>
+              <p class="lede" data-at="0.3">$longCaption</p>
+              <div class="stat" data-at="0.3">12 345 678 901 234 567</div>
+              <div class="statlabel">légende de contrôle</div>
+            </section>
+            </div></div></body></html>
+        """.trimIndent()
+    }
+
+    /**
+     * Vertical extent (px) of the bright pixels (text) in the left text column,
+     * above the bottom safe area. Measured on the real composition: clamped
+     * ≈ 508 px, unclamped ≈ 907 px.
+     */
+    private fun textBlockHeight(png: File): Int {
+        val image = ImageIO.read(png) ?: return 0
+        val maxX = (image.width * TEXT_COLUMN_FRACTION).toInt()
+        val maxY = (image.height * TEXT_SAFE_FRACTION).toInt()
+        var top = -1
+        var bottom = -1
+        for (y in 0 until maxY) {
+            var hasText = false
+            var x = 0
+            while (x < maxX && !hasText) {
+                val rgb = image.getRGB(x, y)
+                val r = (rgb shr 16) and 0xFF
+                val g = (rgb shr 8) and 0xFF
+                val b = rgb and 0xFF
+                val luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+                if (luminance > TEXT_LUMINANCE) hasText = true
+                x++
+            }
+            if (hasText) {
+                if (top < 0) top = y
+                bottom = y
+            }
+        }
+        return if (top < 0) 0 else bottom - top + 1
+    }
+
     private fun writeChecks(
         checks: List<Check>,
         durationMs: Long,
@@ -295,5 +403,19 @@ class CapsuleSmokeTest {
 
         /** The measured integrated loudness must land within ±1 LU of the target. */
         const val LOUDNESS_TOLERANCE_LU = 1.0
+
+        /** Issue #7 — Remotion fixture: 3 s at 15 fps (45 frames). */
+        const val REMOTION_FPS = 15
+        const val REMOTION_SECONDS = 3.0
+
+        /** Clamped text block ≈ 508 px, unclamped ≈ 907 px: 650 discriminates. */
+        const val MAX_TEXT_BLOCK_PX = 650
+
+        /** Text column (40% + margin) and bottom safe area. */
+        const val TEXT_COLUMN_FRACTION = 0.45
+        const val TEXT_SAFE_FRACTION = 0.93
+
+        /** Luminance (0..255) above which a pixel counts as text (≈ 60%). */
+        const val TEXT_LUMINANCE = 153.0
     }
 }
