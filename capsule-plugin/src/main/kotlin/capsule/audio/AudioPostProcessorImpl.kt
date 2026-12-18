@@ -57,7 +57,8 @@ class AudioPostProcessorImpl(
         outputFile.parentFile.mkdirs()
 
         // PRT-09 — opt-in two-pass loudness (exact), single-input only (no BGM).
-        if (config.twoPassLoudnessEnabled && bgmFile == null) {
+        // A two-pass chain makes no sense when loudness normalization is disabled.
+        if (config.twoPassLoudnessEnabled && config.loudnessNormalizationEnabled && bgmFile == null) {
             return processTwoPass(videoFile, outputFile, config)
         }
 

@@ -149,7 +149,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-নতুন ক্ষমতাগুলি পশ্চাৎ-সঙ্গতির জন্য **opt-in (ডিফল্ট `false`)**।
+নতুন ক্ষমতাগুলি পশ্চাৎ-সঙ্গতির জন্য **opt-in (ডিফল্ট `false`)**। একমাত্র ব্যতিক্রম **loudness normalization** (`audioPost`), যা ডিফল্টে চালু।
+
+### অডিও পোস্ট ও loudness (`audioPost`)
+
+EBU R128 loudness normalization **চূড়ান্ত** ফাইলে প্রয়োগ হয় (narration মিক্স, subtitle burn-in ও audio description-এর পরে, ফরম্যাট রূপান্তরের আগে):
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # ডিফল্ট (issue #4); false = বন্ধ
+  loudnessTarget: -16.0     # ডিফল্ট — স্ট্রিমিং ওয়েব
+  # loudnessTarget: -14.0   # YouTube (প্রায় −14 LUFS)
+  bgmEnabled: false         # opt-in
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # opt-in (BGM প্রয়োজন)
+  twoPassLoudnessEnabled: false  # opt-in, সঠিক (শুধু single-input)
+```
+
+অডিও স্ট্রিম ছাড়া ভিডিও এই ধাপটি এড়িয়ে যায়। BGM, ducking ও two-pass opt-in; loudness normalization নয়। deliverable smoke (`smokeTest`) উৎপাদিত ফাইল মাপে এবং লক্ষ্য থেকে ±1 LU-এর বেশি বিচ্যুত হলে ব্যর্থ হয়।
+
+### Remotion ক্যাপচার ও Chromium (`CAPSULE_CHROMIUM`)
+
+`REMOTION` ক্যাপচার স্ট্র্যাটেজি headless Chromium দিয়ে `@remotion/renderer` চালায়। সাধারণ Ubuntu/Debian-এ `chromium-browser` একটি **snap**, এবং snap sandbox প্রায়ই Remotion-এর DevTools সংযোগ প্রত্যাখ্যান করে (`ECONNRESET`)। রেন্ডারার এই ক্রমে খোঁজে: `CAPSULE_CHROMIUM`, `/usr/bin/chromium-browser`, `/usr/bin/chromium`, `/usr/bin/google-chrome` — এবং নির্বাচিত বাইনারি snap হলে সতর্ক করে।
+
+পরিবর্তে non-snap headless shell নির্দেশ করুন:
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` পড়ে `src/main/resources/capsule/remotion/render.mjs` এবং Node প্রসেসে inherit হয়; এটি শুধু `REMOTION` স্ট্র্যাটেজিকে প্রভাবিত করে।
 
 ## টেস্ট ম্যাট্রিক্স
 

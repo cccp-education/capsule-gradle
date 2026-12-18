@@ -1,5 +1,5 @@
 [versions]
-capsule = "0.0.27"
+capsule = "0.0.28"
 plugin-publish = "2.2.1"
 youtube-auth = "0.0.2"
 slider = "0.0.20"
@@ -25,6 +25,12 @@ workspace-bom = "0.0.115"
 i18n-contracts = "0.0.136"
 video-kernel = "0.9.2"
 codebase-contracts = "0.0.136"
+# Issue #5 — the BOM is build-time only (compileOnly). These three libraries
+# were versionless (resolved by the BOM); they are pinned so the published POM
+# stays valid without importing the platform (and without publishing its
+# kotlin-stdlib 2.5.0 constraint to consumers).
+langchain4j = "1.22.0"
+coroutines = "1.11.0"
 
 [libraries]
 kotlin-test-junit5 = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit5", version.ref = "kotlin" }
@@ -42,10 +48,10 @@ koog-agents = { module = "ai.koog:koog-agents", version.ref = "koog" }
 arrow-core = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }
 arrow-fx-coroutines = { module = "io.arrow-kt:arrow-fx-coroutines", version.ref = "arrow" }
 arrow-resilience = { module = "io.arrow-kt:arrow-resilience", version.ref = "arrow" }
-kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 codebase-plugin = { module = "com.github.cccp-education.codebase-gradle:codebase-plugin", version.ref = "codebase" }
-langchain4j = { module = "dev.langchain4j:langchain4j" }
-langchain4j-ollama = { module = "dev.langchain4j:langchain4j-ollama" }
+langchain4j = { module = "dev.langchain4j:langchain4j", version.ref = "langchain4j" }
+langchain4j-ollama = { module = "dev.langchain4j:langchain4j-ollama", version.ref = "langchain4j" }
 i18n-contracts = { module = "com.github.cccp-education.workspace-bom:i18n-contracts", version.ref = "i18n-contracts" }
 video-kernel = { module = "com.github.cccp-education:video-kernel-gradle", version.ref = "video-kernel" }
 codebase-contracts = { module = "com.github.cccp-education.workspace-bom:codebase-contracts", version.ref = "codebase-contracts" }

@@ -636,17 +636,32 @@ afterEvaluate {
 }
 
 dependencies {
-    // Published as a `<dependencyManagement><scope>import</scope>` in the POM:
-    // the BOM versions the versionless dependencies below (langchain4j,
-    // arrow-core-jvm, …). `compileOnly` would omit it from the POM and Central
-    // rejects versionless dependencies (MEMPHIS-BOM-FIX pattern).
-    // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
+    // Issue #5 — the workspace BOM is a BUILD-TIME platform only. Publishing it
+    // as `implementation` put the platform (with `endorseStrictVersions`) on the
+    // consumer's buildscript classpath, where its `kotlin-stdlib 2.5.0`
+    // constraint collided with the Kotlin embedded in Gradle 9.9.4 (2.4.21) and
+    // made the plugin unloadable from `build.gradle.kts`. `compileOnly` keeps the
+    // alignment for compilation; the three libs that used to be versionless are
+    // pinned in the catalog so the published POM stays valid without importing
+    // the platform. GBL-014 — channel-projected platform.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.198"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.198"))
+        // Keep the alignment on the plugin's own test classpath without
+        // publishing it (functionalTestImplementation extends testImplementation).
+        testImplementation(platform("education.cccp:workspace-bom:0.0.198"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
     }
-    implementation(kotlin("stdlib-jdk8"))
+    // Issue #5 — never publish a kotlin-stdlib version into the consumer's
+    // buildscript classpath. A Gradle plugin always runs on the Kotlin runtime
+    // of the build that loads it, and every Kotlin consumer pins kotlin-stdlib
+    // to its own compiler line. `implementation` published
+    // `dependencyConstraints { kotlin-stdlib-jdk8 = <plugin Kotlin> }` (2.5.0),
+    // which collided with a consumer on Kotlin 2.4.21 in `build.gradle.kts`
+    // (opaque plugin-load failure). `compileOnly` keeps the plugin compilable
+    // against its Kotlin line without forcing that version on anyone.
+    compileOnly(kotlin("stdlib-jdk8"))
 
     compileOnly(libs.slider)
     implementation(libs.playwright)
@@ -654,9 +669,17 @@ dependencies {
     implementation(libs.jackson.module.kotlin)
     implementation(libs.jackson.dataformat.yaml)
 
-    // N1 codebase — LLM socle (CAP-ARCH-1): LlmBuildService + LlmProvider
+    // N1 codebase — LLM socle (CAP-ARCH-1): LlmBuildService + LlmProvider.
+    // Issue #5 — codebase-plugin publishes kotlin-stdlib-jdk8:2.5.0; a Gradle
+    // plugin must not force that over the consumer's embedded Kotlin (2.4.21).
+    // The stdlib is provided by the Gradle runtime, so the transitives are
+    // excluded from the published metadata (the plugin still compiles against
+    // its own Kotlin line via `compileOnly`).
     implementation(ws.codebase.plugin) {
         exclude(group = "org.jetbrains", module = "annotations")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
     }
 
     // koog-agents — orchestration DSL (CAP-ARCH-3). Not transitive via codebase

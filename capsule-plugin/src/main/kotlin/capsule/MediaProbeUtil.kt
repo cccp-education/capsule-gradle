@@ -40,4 +40,35 @@ object MediaProbeUtil {
      * Returns true if the ffprobe binary at [ffprobePath] is available and executable.
      */
     fun isFfprobeAvailable(ffprobePath: String): Boolean = ProcessRunner.probe(ffprobePath, "-version")
+
+    /**
+     * Returns true when [file] carries at least one audio stream.
+     *
+     * Used by the audio post step (issue #4) to avoid invoking `loudnorm` on a
+     * silent video: `[0:a]` is a hard FFmpeg requirement, so a loudness-only
+     * pass on a video without audio can only fail. When ffprobe is missing or
+     * fails, the answer is `true` (let the caller attempt and degrade) — the
+     * probe must never turn a cosmetic optimisation into a hard failure.
+     */
+    fun hasAudioStream(
+        file: File,
+        ffprobePath: String = "ffprobe",
+    ): Boolean =
+        runCatching {
+            val result =
+                ProcessRunner.run(
+                    ffprobePath,
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "a",
+                    "-show_entries",
+                    "stream=codec_type",
+                    "-of",
+                    "csv=p=0",
+                    file.absolutePath,
+                )
+            if (!result.isSuccess) return@runCatching true
+            result.output.lineSequence().any { it.trim().startsWith("audio") }
+        }.getOrDefault(true)
 }

@@ -719,25 +719,45 @@ open class CapsuleVideoTask : DefaultTask() {
     }
 
     /**
-     * Audio post-production (CAP-AUDIO US-3). Applies BGM mix, loudness
-     * normalization (EBU R128), and sidechain ducking to the final WebM,
-     * *after* subtitle burn-in and *before* MP4 format conversion.
+     * Audio post-production (CAP-AUDIO US-3). Applies loudness normalization
+     * (EBU R128), and optionally BGM mix + sidechain ducking, to the final
+     * WebM, *after* subtitle burn-in and *before* MP4 format conversion.
      *
-     * Economy of ink (AGENT.adoc): the step is skipped entirely when both
-     * [CapsuleExtension.audioPostBgmEnabled] and
-     * [CapsuleExtension.audioPostDuckingEnabled] are `false` (default —
-     * backward compat). When enabled, the resolved [capsule.audio.AudioPostProcessor]
-     * is invoked; a `false` result (NoOp fallback, ffmpeg unavailable,
-     * missing BGM file) keeps the original video (degraded mode).
+     * Issue #4 — **loudness normalization is on by default.** It used to be
+     * gated behind the opt-in BGM/ducking switches, so a default capsule was
+     * never normalized and the final mix measured ~−23 LUFS (quiet on
+     * YouTube). The gate was also contradicting [capsule.audio.AudioPostCommand],
+     * whose graph has always applied `loudnorm` unconditionally. The step now
+     * runs whenever the video carries an audio stream; BGM, ducking and the
+     * two-pass mode remain opt-in.
+     *
+     * Economy of ink (AGENT.adoc): a video **without** an audio track skips the
+     * step entirely (a loudness-only pass has nothing to normalize and `[0:a]`
+     * would fail). When invoked, the resolved
+     * [capsule.audio.AudioPostProcessor] is used; a `false` result (NoOp
+     * fallback, ffmpeg unavailable, missing BGM file) keeps the original video
+     * (degraded mode).
      */
     internal fun applyAudioPostIfEnabled(finalVideo: File) {
         val bgmEnabled = capsuleExtension.audioPostBgmEnabled.get()
         val duckingEnabled = capsuleExtension.audioPostDuckingEnabled.get()
         val twoPassLoudnessEnabled = capsuleExtension.audioPostTwoPassLoudnessEnabled.getOrElse(false)
-        if (!bgmEnabled && !duckingEnabled && !twoPassLoudnessEnabled) return
+        val loudnessEnabled = capsuleExtension.audioPostLoudnessNormalizationEnabled.getOrElse(true)
+
+        // Issue #4 — everything off (loudness opt-out + no BGM/ducking/two-pass):
+        // nothing to do. Loudness normalization is otherwise on by default.
+        if (!loudnessEnabled && !bgmEnabled && !duckingEnabled && !twoPassLoudnessEnabled) return
 
         if (!finalVideo.exists()) {
             logger.warn("Audio post: final video not found ('{}') — skipping", finalVideo.name)
+            return
+        }
+
+        // Loudness normalization alone needs an audio stream; when no BGM is
+        // requested there is genuinely nothing to do on a silent capsule.
+        if (!bgmEnabled && !duckingEnabled && !twoPassLoudnessEnabled &&
+            !MediaProbeUtil.hasAudioStream(finalVideo, "ffprobe")
+        ) {
             return
         }
 
@@ -757,6 +777,7 @@ open class CapsuleVideoTask : DefaultTask() {
                 bgmFile = resolveBgmFile(),
                 bgmLevel = capsuleExtension.audioPostBgmLevel.get(),
                 loudnessTarget = capsuleExtension.audioPostLoudnessTarget.get(),
+                loudnessNormalizationEnabled = loudnessEnabled,
                 duckingEnabled = duckingEnabled,
                 twoPassLoudnessEnabled = twoPassLoudnessEnabled,
             )

@@ -69,6 +69,28 @@ class AudioPostProcessorTest {
     }
 
     @Test
+    fun `buildFilterGraph omits loudnorm when loudness normalization is disabled`() {
+        val config = AudioPostConfig(bgmEnabled = false, loudnessNormalizationEnabled = false)
+        val graph = AudioPostCommand.buildFilterGraph(config, hasBgmInput = false)
+        assertFalse(graph.contains("loudnorm"), "loudness normalization must be opt-out (issue #4)")
+        assertTrue(graph.contains("aresample=48000"), "the voice chain still resamples for a later BGM mix")
+    }
+
+    @Test
+    fun `buildFilterGraph BGM mix without loudnorm when normalization is disabled`() {
+        val config =
+            AudioPostConfig(
+                bgmEnabled = true,
+                bgmLevel = -18.0,
+                loudnessNormalizationEnabled = false,
+                duckingEnabled = false,
+            )
+        val graph = AudioPostCommand.buildFilterGraph(config, hasBgmInput = true)
+        assertFalse(graph.contains("loudnorm"), "no loudnorm when opted out")
+        assertTrue(graph.contains("amix=inputs=2"), "BGM is still mixed")
+    }
+
+    @Test
     fun `buildFilterGraph ducking without BGM is ignored (loudness-only fallback)`() {
         val config = AudioPostConfig(bgmEnabled = false, duckingEnabled = true, loudnessTarget = -16.0)
         val graph = AudioPostCommand.buildFilterGraph(config, hasBgmInput = false)
@@ -99,6 +121,36 @@ class AudioPostProcessorTest {
         val argv = AudioPostCommand.buildArgv(video, null, output, config, "ffmpeg")
         assertEquals(1, argv.count { it == "-i" }, "should have exactly 1 -i flag (video only) when no BGM")
         assertFalse(argv.contains("-filter_complex"), "no filter_complex needed for loudness-only (uses -af)")
+    }
+
+    @Test
+    fun `buildArgv chooses libvorbis for a WebM output`() {
+        val config = AudioPostConfig(bgmEnabled = false, loudnessTarget = -16.0)
+        val argv = AudioPostCommand.buildArgv(File("/tmp/deck.webm"), null, File("/tmp/out.webm"), config, "ffmpeg")
+        assertEquals("libvorbis", argv[argv.indexOf("-c:a") + 1])
+    }
+
+    @Test
+    fun `buildArgv chooses aac for an MP4 output (Remotion capture)`() {
+        // Remotion writes MP4; muxing Vorbis into it is refused by most players.
+        val config = AudioPostConfig(bgmEnabled = false, loudnessTarget = -16.0)
+        val argv = AudioPostCommand.buildArgv(File("/tmp/deck.mp4"), null, File("/tmp/out.mp4"), config, "ffmpeg")
+        assertEquals("aac", argv[argv.indexOf("-c:a") + 1])
+    }
+
+    @Test
+    fun `buildTwoPassArgv chooses aac for an MP4 output`() {
+        val config = AudioPostConfig(bgmEnabled = false, loudnessTarget = -14.0, twoPassLoudnessEnabled = true)
+        val measured = capsule.audio.LoudnormMeasurement(-23.0, -2.0, 4.0, -33.0, 0.2)
+        val argv =
+            AudioPostCommand.buildTwoPassArgv(
+                File("/tmp/deck.mp4"),
+                File("/tmp/out.mp4"),
+                config,
+                measured,
+                "ffmpeg",
+            )
+        assertEquals("aac", argv[argv.indexOf("-c:a") + 1])
     }
 
     // ─── AudioPostProcessorImpl (without real ffmpeg) ─────────────

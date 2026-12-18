@@ -43,12 +43,21 @@ object AudioPostCommand {
         //     consumed by BOTH `sidechaincompress` and `amix` (a filter output
         //     pad is single-use — reusing the label fails with
         //     "Invalid stream specifier: voice").
-        val loudness = "loudnorm=I=${config.loudnessTarget}:TP=-1.5:LRA=11,aresample=48000"
+        //
+        // Issue #4 — loudness normalization is opt-out. When disabled, the voice
+        // chain is only resampled (amix needs a common rate); with no BGM the
+        // caller never reaches here (the step is a no-op).
+        val voiceChain =
+            if (config.loudnessNormalizationEnabled) {
+                "loudnorm=I=${config.loudnessTarget}:TP=-1.5:LRA=11,aresample=48000"
+            } else {
+                "aresample=48000"
+            }
 
         // Ducking without BGM is meaningless — ignore it.
         val effectiveBgm = config.bgmEnabled && hasBgmInput
         if (!effectiveBgm) {
-            return loudness
+            return voiceChain
         }
 
         // BGM mix path: voice → loudnorm, BGM → volume, amix both.
@@ -57,14 +66,14 @@ object AudioPostCommand {
 
         if (!config.duckingEnabled) {
             // loudness on voice, volume on BGM, amix — filter_complex chain.
-            return "[0:a]$loudness[voice];" +
+            return "[0:a]$voiceChain[voice];" +
                 "[1:a]$bgmVolume[bgm];" +
                 "[voice][bgm]$amix[aout]"
         }
 
         // Ducking: sidechaincompress on BGM driven by voice; voice split for mix.
         val ducking = "sidechaincompress=threshold=0.1:ratio=4:attack=5:release=300"
-        return "[0:a]$loudness[voice];" +
+        return "[0:a]$voiceChain[voice];" +
             "[1:a]$bgmVolume[bgm];" +
             "[voice]asplit=2[vsc][vmix];" +
             "[vsc][bgm]$ducking[ducked];" +
@@ -108,7 +117,7 @@ object AudioPostCommand {
         argv.add("-c:v")
         argv.add("copy")
         argv.add("-c:a")
-        argv.add("libvorbis")
+        argv.add(capsule.AudioCodecs.forContainer(outputFile.extension))
         argv.add("-shortest")
         argv.add(outputFile.absolutePath)
 
@@ -190,7 +199,7 @@ object AudioPostCommand {
             "-c:v",
             "copy",
             "-c:a",
-            "libvorbis",
+            capsule.AudioCodecs.forContainer(outputFile.extension),
             "-shortest",
             outputFile.absolutePath,
         )

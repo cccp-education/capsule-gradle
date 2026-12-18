@@ -138,6 +138,46 @@ ${CARRIED_BY_TRANSITION.map((c) => {
 .capsule-slide .slides section > .lede,
 .capsule-slide .slides section > .stat,
 .capsule-slide .slides section > .statlabel { max-width: 40%; }
+
+/*
+ * Débordement du contenu (issue #7).
+ *
+ * Un chiffre-clé de plus de ~18 caractères, ou une légende de plus de ~30,
+ * passait à la ligne et chevauchait les blocs voisins — invisible dans l'aperçu
+ * navigateur, visible seulement une fois le MP4 rendu, parce que la composition
+ * est plus étroite que la prévisualisation. La colonne est bornée à 40 % ; on y
+ * ajoute une césure propre et surtout un **plafond de lignes avec ellipse** :
+ * un bloc ne peut plus grandir au point de recouvrir son voisin.
+ */
+.capsule-slide .slides section > .kicker,
+.capsule-slide .slides section > h1,
+.capsule-slide .slides section > h2,
+.capsule-slide .slides section > .lede,
+.capsule-slide .slides section > .stat,
+.capsule-slide .slides section > .statlabel {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Une légende tient en quatre lignes au plus ; au-delà, ellipse. */
+.capsule-slide .slides section > .lede {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Le chiffre de chute reste lisible : deux lignes maximum, jamais davantage. */
+.capsule-slide .slides section > .stat {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.02;
+}
 `;
 
 /**

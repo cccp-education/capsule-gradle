@@ -149,7 +149,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-نئی صلاحیتیں پسماندہ مطابقت کے لیے **opt-in (طے شدہ `false`)** ہیں۔
+نئی صلاحیتیں پسماندہ مطابقت کے لیے **opt-in (طے شدہ `false`)** ہیں۔ واحد استثنا **loudness normalization** (`audioPost`) ہے، جو طے شدہ طور پر فعال ہے۔
+
+### آڈیو پوسٹ پروڈکشن اور loudness (`audioPost`)
+
+EBU R128 loudness normalization **حتمی** فائل پر لاگو ہوتا ہے (narration mix، subtitle burn-in اور audio description کے بعد، format conversion سے پہلے):
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # طے شدہ (issue #4); false = بند
+  loudnessTarget: -16.0     # طے شدہ — اسٹریمنگ ویب
+  # loudnessTarget: -14.0   # YouTube (تقریباً −14 LUFS)
+  bgmEnabled: false         # opt-in
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # opt-in (BGM درکار)
+  twoPassLoudnessEnabled: false  # opt-in، درست (صرف single-input)
+```
+
+آڈیو اسٹریم کے بغیر ویڈیو یہ مرحلہ چھوڑ دیتی ہے۔ BGM، ducking اور two-pass opt-in ہیں؛ loudness normalization نہیں۔ deliverable smoke (`smokeTest`) تیار شدہ فائل کی پیمائش کرتا ہے اور ہدف سے ±1 LU سے زیادہ انحراف پر ناکام ہوتا ہے۔
+
+### Remotion capture اور Chromium (`CAPSULE_CHROMIUM`)
+
+`REMOTION` capture strategy ہیڈ لیس Chromium کے ساتھ `@remotion/renderer` چلاتی ہے۔ معیاری Ubuntu/Debian پر `chromium-browser` ایک **snap** ہے، اور snap sandbox اکثر Remotion کا DevTools کنکشن مسترد کر دیتا ہے (`ECONNRESET`)۔ renderer اس ترتیب سے تلاش کرتا ہے: `CAPSULE_CHROMIUM`، `/usr/bin/chromium-browser`، `/usr/bin/chromium`، `/usr/bin/google-chrome` — اور منتخب کردہ بائنری snap ہونے پر تنبیہ کرتا ہے۔
+
+اس کے بجائے non-snap headless shell کی طرف اشارہ کریں:
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` کو `src/main/resources/capsule/remotion/render.mjs` پڑھتا ہے اور Node عمل اسے ورثے میں لیتا ہے؛ یہ صرف `REMOTION` strategy پر اثر انداز ہوتا ہے۔
 
 ## ٹیسٹ میٹرکس
 

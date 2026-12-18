@@ -149,7 +149,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-Новые возможности **opt-in (`false` по умолчанию)** для обратной совместимости.
+Новые возможности **opt-in (`false` по умолчанию)** для обратной совместимости. Единственное исключение — **нормализация громкости** (`audioPost`), включённая по умолчанию.
+
+### Постобработка звука и громкость (`audioPost`)
+
+Нормализация громкости EBU R128 применяется к **итоговому** файлу — после микширования narration, вжигания субтитров и аудиоописания, до конвертации формата:
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # по умолчанию (issue #4); false = отключить
+  loudnessTarget: -16.0     # по умолчанию — веб-стриминг
+  # loudnessTarget: -14.0   # YouTube (около −14 LUFS)
+  bgmEnabled: false         # opt-in
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # opt-in (требуется BGM)
+  twoPassLoudnessEnabled: false  # opt-in, точный (только один вход)
+```
+
+Видео **без** звуковой дорожки пропускает этот шаг. BGM, ducking и two-pass — opt-in; нормализация громкости — нет. Smoke артефакта (`smokeTest`) измеряет итоговый файл и падает при отклонении интегральной громкости более чем на ±1 LU от цели.
+
+### Захват Remotion и Chromium (`CAPSULE_CHROMIUM`)
+
+Стратегия захвата `REMOTION` использует `@remotion/renderer` с headless Chromium. В стандартной установке Ubuntu/Debian пакет `chromium-browser` — это **snap**, и песочница snap часто отклоняет подключение DevTools от Remotion (`ECONNRESET`). Рендерер проверяет по порядку: `CAPSULE_CHROMIUM`, `/usr/bin/chromium-browser`, `/usr/bin/chromium`, `/usr/bin/google-chrome` — и предупреждает, если выбранный бинарник из snap.
+
+Укажите headless shell вне snap:
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` читается в `src/main/resources/capsule/remotion/render.mjs` и наследуется процессом Node; влияет только на стратегию `REMOTION`.
 
 ## Матрица тестов
 

@@ -149,7 +149,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-Novas capacidades são **opt-in (`false` por padrão)** para compatibilidade retroativa.
+Novas capacidades são **opt-in (`false` por padrão)** para compatibilidade retroativa. A única exceção é a **normalização de loudness** (`audioPost`), ativa por padrão.
+
+### Pós-produção de áudio e loudness (`audioPost`)
+
+A normalização de loudness (EBU R128) é aplicada ao arquivo **final**, após a mixagem da narração, o burn-in das legendas e a audiodescrição, e antes da conversão de formato:
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # padrão (issue #4); false = desativar
+  loudnessTarget: -16.0     # padrão — web em streaming
+  # loudnessTarget: -14.0   # YouTube (normaliza em torno de −14 LUFS)
+  bgmEnabled: false         # opt-in
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # opt-in (requer BGM)
+  twoPassLoudnessEnabled: false  # opt-in, exato (apenas entrada única)
+```
+
+Um vídeo **sem** faixa de áudio pula a etapa. BGM, ducking e two-pass são opt-in; a normalização de loudness não. O smoke do entregável (`smokeTest`) mede o arquivo produzido e falha se a loudness integrada desviar mais de ±1 LU do alvo.
+
+### Captura Remotion e Chromium (`CAPSULE_CHROMIUM`)
+
+A estratégia de captura `REMOTION` usa `@remotion/renderer` com um Chromium headless. Numa instalação padrão Ubuntu/Debian, o pacote `chromium-browser` é um **snap**, e o sandbox do snap frequentemente recusa a conexão DevTools do Remotion (`ECONNRESET`). O renderizador sonda, em ordem: `CAPSULE_CHROMIUM`, `/usr/bin/chromium-browser`, `/usr/bin/chromium`, `/usr/bin/google-chrome` — e avisa quando o binário escolhido é um snap.
+
+Aponte para um shell headless fora do snap:
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` é lido por `src/main/resources/capsule/remotion/render.mjs` e herdado pelo processo Node; afeta apenas a estratégia `REMOTION`.
 
 ## Matriz de testes
 

@@ -146,7 +146,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-新能力均为 **opt-in（默认 `false`）** 以保持向后兼容。
+新能力均为 **opt-in（默认 `false`）** 以保持向后兼容。唯一例外是 **响度归一化**（`audioPost`），默认开启。
+
+### 音频后期与响度（`audioPost`）
+
+EBU R128 响度归一化作用于**最终**文件（旁白混音、字幕烧录、音频描述之后，格式转换之前）：
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # 默认（issue #4）；false = 关闭
+  loudnessTarget: -16.0     # 默认 — 流媒体 Web
+  # loudnessTarget: -14.0   # YouTube（约 −14 LUFS）
+  bgmEnabled: false         # 可选
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # 可选（需要 BGM）
+  twoPassLoudnessEnabled: false  # 可选，精确（仅单输入）
+```
+
+没有音频流的视频会跳过该步骤。BGM、ducking 和两遍模式为可选；响度归一化默认开启。交付物 smoke（`smokeTest`）会测量生成文件，偏离目标超过 ±1 LU 时失败。
+
+### Remotion 捕获与 Chromium（`CAPSULE_CHROMIUM`）
+
+`REMOTION` 捕获策略使用无头 Chromium 驱动 `@remotion/renderer`。在标准 Ubuntu/Debian 上，`chromium-browser` 是 **snap** 包，snap 沙箱经常拒绝 Remotion 的 DevTools 连接（`ECONNRESET`）。渲染器按顺序探测：`CAPSULE_CHROMIUM`、`/usr/bin/chromium-browser`、`/usr/bin/chromium`、`/usr/bin/google-chrome`，并在选中 snap 时发出警告。
+
+请改用非 snap 的无头 shell：
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` 由 `src/main/resources/capsule/remotion/render.mjs` 读取并传给 Node 进程；仅影响 `REMOTION` 策略（默认 Playwright 捕获自带 Chromium）。
 
 ## 测试矩阵
 

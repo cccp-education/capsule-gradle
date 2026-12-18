@@ -149,7 +149,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-नई क्षमताएँ पश्च-संगतता हेतु **opt-in (डिफ़ॉल्ट `false`)** हैं।
+नई क्षमताएँ पश्च-संगतता हेतु **opt-in (डिफ़ॉल्ट `false`)** हैं। एकमात्र अपवाद **loudness normalization** (`audioPost`) है, जो डिफ़ॉल्ट रूप से चालू है।
+
+### ऑडियो पोस्ट व loudness (`audioPost`)
+
+EBU R128 loudness normalization **अंतिम** फ़ाइल पर लागू होता है (नैरेशन मिक्स, सबटाइटल बर्न-इन और ऑडियो डिस्क्रिप्शन के बाद, फ़ॉर्मेट रूपांतरण से पहले):
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # डिफ़ॉल्ट (issue #4); false = बंद
+  loudnessTarget: -16.0     # डिफ़ॉल्ट — स्ट्रीमिंग वेब
+  # loudnessTarget: -14.0   # YouTube (लगभग −14 LUFS)
+  bgmEnabled: false         # opt-in
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # opt-in (BGM आवश्यक)
+  twoPassLoudnessEnabled: false  # opt-in, सटीक (केवल सिंगल-इनपुट)
+```
+
+बिना ऑडियो स्ट्रीम वाला वीडियो इस चरण को छोड़ देता है। BGM, ducking और two-pass opt-in हैं; loudness normalization नहीं। deliverable smoke (`smokeTest`) उत्पादित फ़ाइल को मापता है और लक्ष्य से ±1 LU से अधिक विचलन पर विफल होता है।
+
+### Remotion कैप्चर व Chromium (`CAPSULE_CHROMIUM`)
+
+`REMOTION` कैप्चर रणनीति हेडलेस Chromium के साथ `@remotion/renderer` चलाती है। मानक Ubuntu/Debian पर `chromium-browser` एक **snap** है, और snap सैंडबॉक्स अक्सर Remotion का DevTools कनेक्शन अस्वीकार करता है (`ECONNRESET`)। रेंडरर इस क्रम में खोजता है: `CAPSULE_CHROMIUM`, `/usr/bin/chromium-browser`, `/usr/bin/chromium`, `/usr/bin/google-chrome` — और चयनित बाइनरी snap होने पर चेतावनी देता है।
+
+इसके बजाय non-snap headless shell इंगित करें:
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` को `src/main/resources/capsule/remotion/render.mjs` पढ़ता है और Node प्रक्रिया इसे विरासत में लेती है; यह केवल `REMOTION` रणनीति को प्रभावित करता है।
 
 ## टेस्ट मैट्रिक्स
 

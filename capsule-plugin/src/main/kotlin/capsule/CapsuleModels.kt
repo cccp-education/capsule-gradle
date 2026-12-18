@@ -430,6 +430,16 @@ open class CapsuleExtension
                 .property(Double::class.java)
                 .convention(-16.0)
 
+        /**
+         * CAP-AUDIO / issue #4 — `true` to apply EBU R128 loudness normalization.
+         * Defaults to `true`: a capsule without normalization sounds quiet. Set
+         * `false` to opt out (e.g. a downstream chain that normalizes itself).
+         */
+        val audioPostLoudnessNormalizationEnabled: Property<Boolean> =
+            objects
+                .property(Boolean::class.java)
+                .convention(true)
+
         /** CAP-AUDIO — `true` to lower BGM when voice speaks (sidechain compression). Defaults to false. */
         val audioPostDuckingEnabled: Property<Boolean> =
             objects
@@ -691,6 +701,7 @@ open class CapsuleExtension
                 audioPostBgmFile = "",
                 audioPostBgmLevel = -18.0,
                 audioPostLoudnessTarget = -16.0,
+                audioPostLoudnessNormalizationEnabled = true,
                 audioPostDuckingEnabled = false,
                 audioPostTwoPassLoudnessEnabled = false,
                 audioPostBgmLibraryFile = "",
@@ -788,6 +799,7 @@ data class CapsuleConventions(
     val audioPostBgmFile: String,
     val audioPostBgmLevel: Double,
     val audioPostLoudnessTarget: Double,
+    val audioPostLoudnessNormalizationEnabled: Boolean,
     val audioPostDuckingEnabled: Boolean,
     val audioPostTwoPassLoudnessEnabled: Boolean,
     val audioPostBgmLibraryFile: String,

@@ -6,6 +6,10 @@ import capsule.ProcessRunner
 import capsule.ScreenshotPlanner
 import capsule.SubtitleEntry
 import capsule.VttGenerator
+import capsule.audio.AudioPostCommand
+import capsule.audio.AudioPostConfig
+import capsule.audio.AudioPostProcessorImpl
+import capsule.audio.LoudnormAnalysisParser
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.io.TempDir
 import java.awt.Color
@@ -132,6 +136,54 @@ class CapsuleSmokeTest {
                 detail = "audio stream ${if (streams.contains(AUDIO_STREAM_MARKER)) "present" else "missing"}",
             )
 
+        // Issue #4 — loudness is a *usage* property: the production loudnorm
+        // path must bring a quiet track to the configured target (measured on
+        // the final file, never on an intermediate). The fixture itself is
+        // silent (no narration take), so a quiet tone is synthesized and run
+        // through the real [AudioPostCommand] + [AudioPostProcessorImpl] on an
+        // MP4 (the Remotion container, which also exercises the AAC codec
+        // selection fixed in issue #4).
+        val quiet = workDir.resolve("quiet-tone.mp4")
+        val tone =
+            ProcessRunner.run(
+                "ffmpeg",
+                "-y",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=black:s=320x240:d=2",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=frequency=440:sample_rate=48000:duration=2",
+                "-filter:a",
+                "volume=-30dB",
+                "-shortest",
+                "-c:v",
+                "libx264",
+                "-c:a",
+                "aac",
+                quiet.absolutePath,
+            )
+        check(tone.isSuccess) { "quiet tone fixture generation failed: ${tone.tail()}" }
+
+        val normalized = workDir.resolve("quiet-tone-normalized.mp4")
+        val loudnessConfig = AudioPostConfig(bgmEnabled = false, loudnessTarget = -14.0)
+        val applied = AudioPostProcessorImpl("ffmpeg").process(quiet, normalized, loudnessConfig)
+        val measurement = LoudnormAnalysisParser.parse(
+            ProcessRunner.run(AudioPostCommand.loudnormMeasureArgs(normalized, loudnessConfig, "ffmpeg")).output,
+        )
+        val loudnessOk =
+            applied &&
+                measurement != null &&
+                kotlin.math.abs(measurement.inputI - YOUTUBE_LOUDNESS_TARGET) <= LOUDNESS_TOLERANCE_LU
+        checks +=
+            Check(
+                id = "audio-loudness",
+                passed = loudnessOk,
+                detail = "input_i=${measurement?.inputI ?: "unmeasured"} LUFS target=$YOUTUBE_LOUDNESS_TARGET±$LOUDNESS_TOLERANCE_LU (applied=$applied)",
+            )
+
         writeChecks(checks, System.currentTimeMillis() - started)
 
         // Usage property — the file is a playable capsule: right duration, right
@@ -237,5 +289,11 @@ class CapsuleSmokeTest {
 
         /** `ffprobe -of flat` renders the stream type as `codec_type="audio"`. */
         const val AUDIO_STREAM_MARKER = "codec_type=\"audio\""
+
+        /** YouTube normalises around −14 LUFS (issue #4). */
+        const val YOUTUBE_LOUDNESS_TARGET = -14.0
+
+        /** The measured integrated loudness must land within ±1 LU of the target. */
+        const val LOUDNESS_TOLERANCE_LU = 1.0
     }
 }

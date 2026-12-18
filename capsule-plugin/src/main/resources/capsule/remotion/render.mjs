@@ -11,7 +11,6 @@ import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -41,15 +40,38 @@ function findChromium() {
     '/usr/bin/google-chrome',
   ].filter(Boolean);
   for (const c of candidates) {
-    try {
-      execSync(`test -f ${c}`);
-      return c;
-    } catch {}
+    if (fs.existsSync(c)) return c;
   }
   return undefined;
 }
 
+/**
+ * A snap-packaged Chromium runs inside a strict sandbox that Remotion's
+ * renderer frequently cannot drive (the DevTools socket dies with ECONNRESET).
+ * Detect it and point the user at the documented CAPSULE_CHROMIUM workaround
+ * instead of surfacing the opaque error (issue #6).
+ */
+function isSnapChromium(browserPath) {
+  if (browserPath.includes('/snap/')) return true;
+  try {
+    return fs.realpathSync(browserPath).includes('/snap/');
+  } catch {
+    return false;
+  }
+}
+
 const browserExecutable = findChromium();
+
+if (browserExecutable && isSnapChromium(browserExecutable)) {
+  console.warn(
+    `[capsule] snap Chromium detected (${browserExecutable}). Remotion commonly fails ` +
+      `against the snap sandbox with ECONNRESET. Point CAPSULE_CHROMIUM at a non-snap ` +
+      `binary, e.g. Puppeteer's chrome-headless-shell:\n` +
+      `  npx puppeteer browsers install chrome-headless-shell\n` +
+      `  find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f\n` +
+      `  export CAPSULE_CHROMIUM="<path printed above>"`,
+  );
+}
 
 const bundleLocation = await bundle({ entryPoint: path.join(__dirname, 'src/index.js') });
 

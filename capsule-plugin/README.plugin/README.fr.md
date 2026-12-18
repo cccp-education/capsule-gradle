@@ -150,6 +150,54 @@ CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
 Les nouvelles capacités sont **opt-in (`false` par défaut)** pour la compatibilité ascendante.
+Seule exception : la **normalisation de loudness** (`audioPost`), active par
+défaut parce que le plugin promet un mix prêt pour la diffusion (voir ci-dessous).
+
+### Post-production audio & loudness (`audioPost`)
+
+La normalisation de loudness (EBU R128) s'applique au fichier **final**, après le
+mix de narration, le burn-in des sous-titres et l'audiodescription, et avant la
+conversion de format :
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # défaut (issue #4) ; false = opt-out
+  loudnessTarget: -16.0     # défaut — web streaming
+  # loudnessTarget: -14.0   # YouTube (normalise autour de −14 LUFS)
+  bgmEnabled: false         # opt-in
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # opt-in (requiert une BGM)
+  twoPassLoudnessEnabled: false  # opt-in, exact (entrée unique seulement)
+```
+
+Une vidéo **sans** piste audio saute l'étape (rien à normaliser). La BGM, le
+ducking et le mode deux passes sont opt-in ; la normalisation de loudness ne
+l'est pas. Le smoke du livrable (`smokeTest`) mesure le fichier produit et
+échoue si la loudness intégrée dérive de plus de ±1 LU de la cible.
+
+### Capture Remotion & Chromium (`CAPSULE_CHROMIUM`)
+
+La stratégie de capture `REMOTION` pilote `@remotion/renderer` avec un Chromium
+headless. Sur une installation Ubuntu/Debian standard, le paquet
+`chromium-browser` est un **snap**, et le bac à sable snap refuse fréquemment la
+connexion DevTools de Remotion (`ECONNRESET`). Le moteur de rendu sonde, dans
+l'ordre : `CAPSULE_CHROMIUM`, `/usr/bin/chromium-browser`, `/usr/bin/chromium`,
+`/usr/bin/google-chrome` — et avertit quand le binaire retenu est un snap.
+
+Pointez-le plutôt vers un binaire headless hors snap :
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+# affiche le chemin installé, puis exportez-le
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+`CAPSULE_CHROMIUM` est lu par `src/main/resources/capsule/remotion/render.mjs`
+(point d'entrée du rendu) et hérité par le processus Node. Il ne concerne que la
+stratégie `REMOTION` : la capture Playwright par défaut télécharge et pilote son
+propre Chromium.
 
 ## Matrice de tests
 

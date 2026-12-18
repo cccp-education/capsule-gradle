@@ -11,14 +11,18 @@ import kotlin.test.assertTrue
  * Functional tests for CAP-AUDIO US-3 wiring — `applyAudioPostIfEnabled`
  * in `CapsuleVideoTask` (post-burnIn, pre-convertFormat).
  *
- * Three scenarios (NoOp processor — no real FFmpeg):
- * 1. Default config (bgmEnabled=false, duckingEnabled=false) → audio post
- *    step skipped entirely (economy of ink), no "Audio post" log, WebM produced.
+ * Four scenarios (NoOp processor for the opt-in paths):
+ * 1. Default config (loudness on, no BGM/ducking) on a **silent** fixture
+ *    (TTS `noop` ⇒ no take ⇒ no audio stream) → loudness-only pass has nothing
+ *    to normalize, so the step is skipped (economy of ink), no "Audio post"
+ *    log, WebM produced. A narrated video (audio stream present) *is*
+ *    normalized by default — issue #4.
  * 2. BGM enabled + NoOp processor (ffmpegPath="noop") → step triggered,
  *    NoOp `process()` returns `false` → degraded (keeps original), WebM produced.
  * 3. Ducking enabled + NoOp processor → step triggered (duckingEnabled=true
  *    passes the economy-of-ink guard), NoOp `process()` returns `false` →
  *    degraded (keeps original), WebM produced.
+ * 4. Two-pass loudness enabled + NoOp processor → step triggered, degraded.
  *
  * Pattern: [CaptureStrategyFunctionalTest] (NoOp capture, `generateCapsuleVideo`
  * task, assert WebM + log output).
@@ -67,7 +71,7 @@ class AudioPostFunctionalTest {
     }
 
     @Test
-    fun `audio post default config skips step and produces WebM`() {
+    fun `audio post default config skips the step on a silent video and produces WebM`() {
         setupBuild(
             """
             capsule {

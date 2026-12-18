@@ -1544,20 +1544,18 @@ class CapsuleConfigMergerTest {
 
     // ─── AudioPostConfig (CAP-AUDIO US-1) ─────────────────────────
     //
-    // 5 fields: bgmEnabled (Bool=false), bgmFile (Str=""),
-    // bgmLevel (Double=-18.0), loudnessTarget (Double=-16.0),
-    // duckingEnabled (Bool=false). All default disabled to preserve
-    // backward compat — existing configs without an `audioPost`
-    // section keep the no-audio-post behavior.
+    // BGM/ducking/two-pass default disabled (backward compat). Loudness
+    // normalization defaults to true (issue #4) and is opt-out.
 
     @Test
-    fun `default merge has audioPost disabled with default levels`() {
+    fun `default merge has audioPost loudness on with default levels`() {
         val projectDir = File(tempDir, "audio-default").also { it.mkdirs() }
         val merged = CapsuleConfigMerger.merge(projectDir, CapsuleConfig(), emptyMap())
         assertEquals(false, merged.audioPost.bgmEnabled, "audioPost.bgmEnabled should default to false")
         assertEquals("", merged.audioPost.bgmFile, "audioPost.bgmFile should default to empty")
         assertEquals(-18.0, merged.audioPost.bgmLevel, 0.001, "audioPost.bgmLevel should default to -18.0")
         assertEquals(-16.0, merged.audioPost.loudnessTarget, 0.001, "audioPost.loudnessTarget should default to -16.0")
+        assertEquals(true, merged.audioPost.loudnessNormalizationEnabled, "audioPost.loudnessNormalizationEnabled should default to true (issue #4)")
         assertEquals(false, merged.audioPost.duckingEnabled, "audioPost.duckingEnabled should default to false")
         assertEquals("", merged.audioPost.bgmLibraryFile, "audioPost.bgmLibraryFile should default to empty")
         assertEquals("", merged.audioPost.bgmTrack, "audioPost.bgmTrack should default to empty")
@@ -1617,6 +1615,18 @@ class CapsuleConfigMergerTest {
         assertEquals(-22.0, merged.audioPost.bgmLevel, 0.001, "CLI bgmLevel should override YAML")
         assertEquals(-18.0, merged.audioPost.loudnessTarget, 0.001, "CLI loudnessTarget should override YAML")
         assertEquals(false, merged.audioPost.duckingEnabled, "CLI duckingEnabled false should override YAML true")
+    }
+
+    @Test
+    fun `audioPost loudness normalization can be disabled by CLI`() {
+        val projectDir = File(tempDir, "audio-loudness-cli").also { it.mkdirs() }
+        val merged =
+            CapsuleConfigMerger.merge(
+                projectDir,
+                CapsuleConfig(),
+                mapOf("audioPost.loudnessNormalizationEnabled" to "false"),
+            )
+        assertEquals(false, merged.audioPost.loudnessNormalizationEnabled, "CLI can opt out of loudness normalization")
     }
 
     @Test

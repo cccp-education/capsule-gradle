@@ -148,7 +148,39 @@ capsule.output.format=mp4
 CAPSULE_OUTPUT_FORMAT=mp4
 ```
 
-القدّرات الجديدة **اختيارية (`false` افتراضيًا)** للتوافق الرجعي.
+القدّرات الجديدة **اختيارية (`false` افتراضيًا)** للتوافق الرجعي، باستثناء **تطبيع الجهارة** (`audioPost`) الذي يكون مفعّلًا افتراضيًا.
+
+### ما بعد إنتاج الصوت والجهارة (`audioPost`)
+
+يُطبَّق تطبيع الجهارة (EBU R128) على الملف **النهائي**، بعد مزج السرد وحرق الترجمة والوصف الصوتي، وقبل تحويل الصيغة:
+
+```yaml
+audioPost:
+  loudnessNormalizationEnabled: true  # افتراضي (issue #4); false = تعطيل
+  loudnessTarget: -16.0     # افتراضي — بث الويب
+  # loudnessTarget: -14.0   # YouTube (حوالي −14 LUFS)
+  bgmEnabled: false         # اختياري
+  bgmFile: music/loop.mp3
+  duckingEnabled: false     # اختياري (يتطلب BGM)
+  twoPassLoudnessEnabled: false  # اختياري، دقيق (مدخل واحد فقط)
+```
+
+الفيديو **بدون** مسار صوتي يتخطى هذه الخطوة. BGM وducking والوضع ثنائي المرور اختيارية؛ أما تطبيع الجهارة فمفعّل افتراضيًا. يقيس smoke التسليم (`smokeTest`) الملف الناتج ويفشل إذا انحرفت الجهارة المتكاملة أكثر من ±1 LU عن الهدف.
+
+### التقاط Remotion وChromium (`CAPSULE_CHROMIUM`)
+
+تستخدم استراتيجية الالتقاط `REMOTION` برنامج `@remotion/renderer` مع Chromium بلا واجهة. في تثبيت Ubuntu/Debian القياسي تكون حزمة `chromium-browser` من نوع **snap**، وكثيرًا ما ترفض بيئة snap اتصال DevTools الخاص بـ Remotion (`ECONNRESET`). يفحص العارض بالترتيب: `CAPSULE_CHROMIUM`، `/usr/bin/chromium-browser`، `/usr/bin/chromium`، `/usr/bin/google-chrome` — ويحذّر عندما يكون الملف المختار من snap.
+
+وجّهه إلى shell بلا واجهة ومن خارج snap:
+
+```bash
+npx puppeteer browsers install chrome-headless-shell
+find "$HOME/.cache/puppeteer" -name chrome-headless-shell -type f
+export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/chrome-headless-shell-linux64/chrome-headless-shell"
+./gradlew generateCapsuleVideo
+```
+
+يقرأ `CAPSULE_CHROMIUM` الملف `src/main/resources/capsule/remotion/render.mjs` ويرثه عملية Node؛ ولا يؤثر إلا في استراتيجية `REMOTION`.
 
 ## مصفوفة الاختبارات
 
