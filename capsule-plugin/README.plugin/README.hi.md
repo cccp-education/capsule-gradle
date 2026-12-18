@@ -1,15 +1,15 @@
-<!-- translated from README.md rev 0.0.10 -->
+<!-- translated from README.md rev 0.0.28 -->
 # capsule-gradle — प्लगइन की आंतरिक जानकारी
 
 > `capsule-plugin` Gradle प्लगइन के लिए डेवलपर एवं योगदानकर्ता मार्गदर्शिका।
 
-[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.10&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
+[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.28&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.capsule.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.capsule)
 [![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/capsule-gradle/test.yml?branch=main&label=CI)](https://github.com/cheroliv/capsule-gradle/actions/workflows/test.yml)
 [![कवरेज](https://img.shields.io/static/v1?label=%E0%A4%95%E0%A4%B5%E0%A4%B0%E0%A5%87%E0%A4%9C&message=Kover&color=blue)]()
 [![लाइसेंस](https://img.shields.io/github/license/cheroliv/capsule-gradle?label=%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%B8%E0%A5%87%E0%A4%82%E0%A4%B8)](../../LICENSE)
 
-- **संस्करण**: `0.0.10` (Maven Central) · **समूह**: `education.cccp` · **प्लगइन ID**: `education.cccp.capsule`
+- **संस्करण**: `0.0.28` (Maven Central) · **समूह**: `education.cccp` · **प्लगइन ID**: `education.cccp.capsule`
 - **टूलचेन**: Java 25 · Kotlin 2.4.10 · Gradle 9.8.1
 - **बिल्ड**: `./gradlew build -x test` · **टेस्ट**: `./gradlew check` (यूनिट + TestKit द्वारा कार्यात्मक; Cucumber के लिए `-PrunCucumber`) · **कवरेज**: `./gradlew koverReport`
 
@@ -192,7 +192,7 @@ export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/
 | `functionalTest` | Gradle TestKit | प्लगइन अनुप्रयोग के कार्यात्मक टेस्ट |
 | `check` | सभी | `test` + `cucumberTest` + `functionalTest` पर निर्भर |
 
-Cucumber टैग: `@ai`, `@architecture`, `@audio`, `@boundary`, `@burnin`, `@capsule`, `@capture`, `@ci`, `@config`, `@context`, `@cross-borough`, `@distrib`, `@docs`, `@duration`, `@feed`, `@format`, `@glossary`, `@i18n`, `@integration`, `@logging`, `@manim`, `@model`, `@multilang`, `@no-yaml`, `@parallel`, `@pipeline`, `@post`, `@provenance`, `@rag`, `@scenario`, `@sequential`, `@strategy`, `@strict`, `@style`, `@subtitles`, `@timeout`, `@transcript`, `@translation`, `@tts`, `@validation`, `@versioning`, `@vtt`, `@wiring`। **38** समर्पित `cucumberTest*` टास्क प्रत्येक एक feature को अलग करते हैं (`build.gradle.kts` में `CucumberTaskSpec`)।
+Cucumber टैग: `@ai`, `@architecture`, `@audio`, `@boundary`, `@burnin`, `@capsule`, `@capture`, `@ci`, `@config`, `@context`, `@cross-borough`, `@distrib`, `@docs`, `@duration`, `@feed`, `@format`, `@glossary`, `@i18n`, `@integration`, `@logging`, `@manim`, `@model`, `@multilang`, `@no-yaml`, `@parallel`, `@pipeline`, `@post`, `@provenance`, `@rag`, `@scenario`, `@sequential`, `@strategy`, `@strict`, `@style`, `@subtitles`, `@timeout`, `@transcript`, `@translation`, `@tts`, `@validation`, `@versioning`, `@vtt`, `@wiring`। **64** समर्पित `cucumberTest*` टास्क प्रत्येक एक feature को अलग करते हैं (`build.gradle.kts` में `CucumberTaskSpec`)।
 
 टेस्ट बेसलाइन: प्रामाणिक हरा रंग `main` पर CI `Full Tests` वर्कफ़्लो है
 (यूनिट + कार्यात्मक TestKit + समग्र/वास्तविक-रेंडर Cucumber; नैदानिक `cucumberTest`
@@ -260,7 +260,7 @@ export GRADLE_OPTS="-Xmx2g"   # स्थानीय बिल्ड
 
 ## प्रकाशन (NMCP)
 
-**Maven Central पर प्रकाशित** — संस्करण `0.0.10` (पूर्व `0.0.7`, `0.0.6`, `0.0.5`, …)।
+**Maven Central पर प्रकाशित** — संस्करण `0.0.28` (पूर्व `0.0.7`, `0.0.6`, `0.0.5`, …)।
 POM `maven-publish` और `signing` द्वारा कॉन्फ़िगर है:
 
 - POM: name "Capsule Gradle Plugin", description "Generation automatisee de capsules video

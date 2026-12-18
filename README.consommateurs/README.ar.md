@@ -1,14 +1,14 @@
-<!-- translated from README.md rev 0.0.10 -->
+<!-- translated from README.md rev 0.0.28 -->
 # capsule-gradle — دليل المستخدم
 
 > إضافة Gradle تحوّل عرض reveal.js إلى كبسولة فيديو متزامنة — تعليق TTS، التقاط، ترجمات، تحويل صيغة، ما بعد الصوت وخط قصير/فيروسي — دون أي ما بعد إنتاج بشري.
 
-[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.10&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
+[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.28&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.capsule.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.capsule)
 [![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/capsule-gradle/test.yml?branch=main&label=CI)](https://github.com/cheroliv/capsule-gradle/actions/workflows/test.yml)
 [![الرخصة](https://img.shields.io/github/license/cheroliv/capsule-gradle?label=%D8%A7%D9%84%D8%B1%D8%AE%D8%B5%D8%A9)](../LICENSE)
 
-- **الإصدار**: `0.0.10` (Maven Central) · **المجموعة**: `education.cccp` · **معرّف الإضافة**: `education.cccp.capsule`
+- **الإصدار**: `0.0.28` (Maven Central) · **المجموعة**: `education.cccp` · **معرّف الإضافة**: `education.cccp.capsule`
 - **يتطلّب**: Java 25+ · Gradle 9.8+
 - **الوثائق**: [داخليّات الإضافة](../capsule-plugin/README.md) · [معمارية خط الأنابيب](../capsule-plugin/doc/CAPSULE_ARCHITECTURE.adoc)
 
@@ -50,7 +50,7 @@
 
 ```gradle
 plugins {
-    id("education.cccp.capsule") version "0.0.10"
+    id("education.cccp.capsule") version "0.0.28"
 }
 ```
 

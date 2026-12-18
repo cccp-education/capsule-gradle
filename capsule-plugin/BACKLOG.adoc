@@ -9,7 +9,7 @@ _Ancre de synchronisation backlog ↔ code ; **supersède les comptages d'audit 
 * Version plugin : `capsule = "0.0.28"` (publiée Central bundle `02fd6e87` + Portal, tag `v0.0.28`). Déclaration au catalogue MEMPHIS `0.0.28` à faire au prochain train.
 * Dépendances : `ws` catalogue `0.0.226`, BOM `0.0.198` **build-time only** (non publiée, libs `langchain4j`/`coroutines` épinglées) ; N1 `video-kernel 0.9.2`, `codebase-plugin 0.0.18` (stdlib exclu).
 * QC voix : les **primitives pures** (`TextNormalizer`, `NumberSpeller`, `WordAligner`, `FidelityScorer`, `SnrEstimator`, `VoiceScore`) viennent de `video.kernel.voice.*` (N1, S-236) ; `capsule.voice` ne conserve que `VoiceQualityGate`/`VoiceVerdict`/`VoiceThresholds`/`VoiceVerifier`/`VoiceReportJson`/`TakeSelector`/`SpeechRecognizer`/tasks.
-* Code mesuré : **21** sous-paquets de domaine (`src/main/kotlin/capsule/*`), **64** `CucumberTaskSpec` (`build.gradle.kts`), **50** fichiers `.feature`, wrapper Gradle **9.9.4**, **0** item `[ ]` en attente.
+* Code mesuré : **22** sous-paquets de domaine (`src/main/kotlin/capsule/*`), **64** `CucumberTaskSpec` (`build.gradle.kts`), **50** fichiers `.feature`, wrapper Gradle **9.9.4**, **0** item `[ ]` en attente.
 
 == ✅ S-244 — Issues #4-#7 + release `0.0.28` (2026-12-18)
 
@@ -24,10 +24,11 @@ _Ancre de synchronisation backlog ↔ code ; **supersède les comptages d'audit 
   (GBL-019, Node+Chromium dans le job smoke).
 . [x] Release `0.0.28` : commit `f9053ce`, tag `v0.0.28`, Central `02fd6e87`
   (repo1 POM/module/marker 200) + Portal (marker/page 200). CI `50215547763` verte.
-. [ ] **Suites** : porter #5 à `codebase-plugin` (✅ source S-292, release en attente du train) ;
-  arbitrer la politique Kotlin vs Gradle 9.9.4 (2.4.21) ; déclarer `capsule-plugin 0.0.28`
-  au catalogue MEMPHIS ; GBL-019 smoke Remotion
-  (cadrage `.agents/CADRAGE_GBL_019_REMOTION_OVERFLOW_SMOKE.adoc`).
+. [x] **GBL-019 smoke Remotion** ✅ S-245 — rendu réel + assertion pixels
+  (`remotion-overflow` 508 px ≤ 650, CI `50222033989`) ; **issue #7 fermée**.
+. [ ] **Suites transverses** : porter #5 à `codebase-plugin` (✅ source S-292,
+  release en attente du train) ; arbitrer la politique Kotlin vs Gradle 9.9.4 ;
+  déclarer `capsule-plugin 0.0.28` au catalogue MEMPHIS (train).
 
 == ✅ HF-VOICE-PROVIDER A — adoption N1 voix (S-233→S-236, capsule)
 
@@ -215,8 +216,8 @@ l'audio-post capsule, sans dépendance de code à newpipe.
 * `CapsuleVideoTask.resolveBgmFile()` : `bgmFile` explicite **prioritaire** ;
   sinon sélection + copie dans `build/capsule/assets/audio/` (skip `sha256`) ;
   toute erreur **dégrade** (warning, vidéo conservée).
-* Dette assumée : copie N2 de `video.kernel.music` (0.8.0 = JitPack only) — même
-  dette que hyperframes, à supprimer au reset Central.
+* Dette **résolue S-229** : copie N2 de `video.kernel.music` supprimée ;
+  consommation de `video.kernel.music.*` (video-kernel 0.9.2).
 * Tests : 6 manifest + 6 sélecteur + 6 resolver + merger (défauts + props).
 * Rapport `.agents/sessions/216-hf-music-library-us6-capsule-adoption.adoc`.
 
@@ -1163,7 +1164,7 @@ Rapports par US dans `.agents/sessions/`._
 | CAP-ANIM | Remotion capture strategy | 3 | ✅ TERMINÉ (S-122)
 | CAP-PODCAST | Extraction audio-only podcast MP3 | 3 | ✅ TERMINÉ (S-127)
 | CAP-PREVIEW | Mode dry-run previewOnly | 3 | ✅ TERMINÉ (S-128)
-| CAP-AUDIO-SILENCE | Détection d'un take muet indépendante de l'ASR (US-1) | 1/2 | ✅ S-209 (US-2 promotion N1 à planifier)
+| CAP-AUDIO-SILENCE | Détection d'un take muet indépendante de l'ASR (US-1) | 2/2 | ✅ S-209 (US-1) + S-210 (US-2 promotion N1) — EPIC TERMINÉ
 | SLD-11 | Expulsion slider.capsule → capsule.feed | 6 | ✅ TERMINÉ (S-058)
 | CAP-MAINT-PIPELINE | Robustesse pipeline processus + rendus Manim + sync anim Remotion (PR #2) | 6 | ✅ TERMINÉ (S-131)
 | CAP-ANIM-TEST | Couverture timing JS Remotion (`Capsule.jsx`) — `RemotionTiming` | 6 | ✅ TERMINÉ (S-132)

@@ -1,7 +1,22 @@
 = TEST_COVERAGE_ANALYSIS — capsule-gradle
-:date: 2026-11-12
-:session: 215 CAP-AUDIODESC US-1 (domaine pur `capsule.a11y`)
+:date: 2026-12-18
+:session: 244/245 — issues #4/#5/#7 + release 0.0.28
 :rotation: 2026-08-29 (S-131) — sections antérieures à S-120 archivées. Historique reconstituable depuis `.agents/sessions/`.
+
+== Couverture — 18 décembre 2026 (issues #4/#5/#7)
+
+.Loudness, frontière stdlib, overflow Remotion
+|===
+| Élément | Changement | Tests
+
+| `AudioPostConfig`, `AudioPostCommand`, `CapsuleVideoTask`, `MediaProbeUtil` | loudness par défaut + opt-out, codec MP4→AAC, probe de piste audio | `AudioPostConfigTest`, `AudioPostProcessorTest`, `CapsuleConfigMergerTest`, smoke `audio-loudness` |
+| `CapsuleSmokeTest` | assertion loudness du fichier final (±1 LU) + rendu Remotion anti-overflow | `smokeTest` (CI `Smoke`) → `build/smoke/report.json` |
+| `build.gradle.kts` (stdlib/BOM) | stdlib `compileOnly`, BOM non publiée, exclusions | `PublishedKotlinStdBoundaryTest` |
+| `Capsule.jsx` | `max-width` + `line-clamp` + ellipsis | `CapsuleOverflowTemplateTest` + smoke `remotion-overflow` (508 px ≤ 650) |
+|===
+
+_Le smoke est hors Kover par conception (tâche exclue de l'instrumentation). Les
+chiffres de couverture Kover font foi dans le run CI du commit poussé._
 
 == Couverture — 12 novembre 2026 (après session 219)
 

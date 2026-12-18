@@ -30,8 +30,8 @@ _Dependance N2_ : slider-gradle (compileOnly dans build.gradle.kts, runtime appl
  _Derniere mise a jour_ : 2026-11-12 (S-214 — **Chapitres YouTube câblés + sélection vidéo déterministe** : `PublishCapsuleToYouTubeTask` lit `build/capsule/chapters/chapters.txt` (@InputFiles @Optional) et dépend de `generateCapsuleChapters` ; `PublicationInputSelection` (MP4 unique, sinon suffixe `_<lang>`, sinon premier + avertissement) ; packaging JitPack corrigé (exclut `org.jetbrains:annotations` sur `codebase-plugin`/Arrow/coroutines). 8 unit + 3 FT. Version locale `0.0.20` (JitPack). Rapport `.agents/sessions/214-publish-chapters-and-video-selection.adoc`.)
  _Derniere mise a jour (anterieure)_ : 2026-10-31 (S-211 — **Release `capsule-plugin 0.0.14`** ✅ : adoption `video-kernel 0.6.0` + `CAP-AUDIO-SILENCE` US-1/US-2 + fix `AudioEnvelopeExtractor` (`-y`). DAG MEMPHIS `0.0.113` (`455f513d`, propagation 200) → capsule re-pin BOM `0.0.113`, bump `0.0.13 → 0.0.14` → Central bundle `ba697bda` (AUTOMATIC), propagation repo1 200. Consommateur racine `0.0.14`. **CI verte** : `Test` `41216985076` + `Full Tests` `41216985090` **25/25** ; MEMPHIS `runAllTests` `41216979601` (21/21), hyperframes `Test` `41216989798`. YouTube gelé. Rapport `.agents/sessions/211-release-0.0.14.adoc`.)
  _Derniere mise a jour (anterieure)_ : 2026-10-26 (S-208 — **Release `capsule-plugin 0.0.13`** ✅ : MEMPHIS BOM/catalog `0.0.107` (bundle `c572e214`, propagation repo1 200) → capsule re-pin `workspace-bom 0.0.96 → 0.0.107`, bump `capsule 0.0.12 → 0.0.13` → Central bundle `ab765133` (AUTOMATIC), propagation repo1 200 (plugin + marker). Consommateur racine `0.0.13`. Contenu : US-3a/3b/4 `HF-YOUTUBE-PUBLISH` + fix précédence 4 sources. YouTube reste gelé. Rapport `.agents/sessions/208-release-0.0.13.adoc`.)
- _Derniere session terminee_ : 244 — issues #4-#7 + release `0.0.28` (Central `02fd6e87` + Portal, tag `v0.0.28`, CI `50215547763` verte) ; #4/#5/#6 fermées, #7 ouverte (smoke rendu réel GBL-019).
-_Prochaine session_ : 245 — cross-borough #5 (`codebase-plugin` publie encore `kotlin-stdlib-jdk8 2.5.0`) ; politique Kotlin vs Gradle 9.9.4 (2.4.21) ; déclarer `capsule-plugin 0.0.28` au catalogue MEMPHIS au prochain train ; GBL-019 smoke Remotion. Aucune publication/bump sans décision pilote.
+ _Derniere session terminee_ : 245 — #7 **fermée** par un smoke de rendu Remotion réel (`remotion-overflow` 508 px ≤ 650 ; run `50222033989`) + hygiène post-0.0.28. **Backlog capsule vide** (4/4 issues fermées).
+_Prochaine session_ : 246 — train MEMPHIS (`codebase-plugin 0.0.19` + déclaration `capsule-plugin 0.0.28` ; outillage `workspaceBump` absent, conventions `0.0.48/49` 404 à rétablir) ; politique Kotlin vs Gradle ; rollout `compileOnly` stdlib. Aucune publication/bump sans décision pilote.
  _Session en cours_ : —.
  _Littérature de référence_ : `.agents/CADRAGE_EPIC_CAP_DECOMPOSE.adoc` (✅ clos) + `video-kernel/.agents/CADRAGE_EPIC_VK_SHARED_PORTS.adoc` (✅ clos).
 
@@ -327,3 +327,18 @@ Quatre issues ouvertes auditées : aucune n'était entièrement traitée.
   `02fd6e87-5993-4b35-ba4c-bf8baa072441` (repo1 POM/module/marker 200), Portal
   marker + page 200. CI `50215547763` verte (1 job relancé, panne réseau Maven
   Central).
+
+== Session 245 (2026-12-18) — #7 fermée (smoke Remotion) + hygiène
+
+* `CapsuleSmokeTest` rend la composition Remotion réelle (fixture longue
+  légende/figure, sans Manim), extrait une frame et mesure l'étendue verticale
+  du texte : **508 px** clampé vs **907 px** non clampé, seuil 650. CI
+  `50222033989` verte, job `Smoke` 1m43s, `report.json`
+  `remotion-overflow: PASS`. `render.mjs` : `ensureBrowser` (Chrome Headless
+  Shell) ; job CI `smoke` : Node 22. **Issue #7 fermée**.
+* Hygiène : README master + 9 traductions + guide consommateur (version
+  `0.0.28`, Kotlin 2.5.0 / Gradle 9.9.4, 22 domaines / 64 specs / 50 features) ;
+  FR `19 sections` ; BACKLOG désencombré ; `TEST_COVERAGE_ANALYSIS` ; bandeau
+  historique `CODE_REVIEW`.
+* **Backlog capsule vide** ; restent les items transverses (train MEMPHIS,
+  politique Kotlin, rollout `compileOnly`).

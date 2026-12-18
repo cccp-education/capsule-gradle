@@ -7,12 +7,12 @@
 . [x] #4 loudness par défaut + `loudnessNormalizationEnabled` (opt-out) + codec MP4→AAC + smoke final ±1 LU.
 . [x] #5 plugin chargeable Gradle 9.9.4/Kotlin 2.4.21 (stdlib `compileOnly`, BOM non publiée, stdlib `codebase-plugin` exclu).
 . [x] #6 `CAPSULE_CHROMIUM` documenté (10 README) + warning snap.
-. [x] #7 garde-fous CSS Remotion + test statique (issue laissée ouverte : smoke rendu réel).
+. [x] #7 garde-fous CSS Remotion + test statique (rendu réel : voir S-245).
 . [x] Release `0.0.28` Central + Portal, tag `v0.0.28`, CI verte.
 . [ ] Porter #5 à `codebase-plugin` (EPIC transverse).
 . [ ] Déclarer `capsule-plugin 0.0.28` au catalogue MEMPHIS (prochain train).
 . [ ] Arbitrer la politique Kotlin vs Gradle 9.9.4 (2.4.21).
-. [ ] GBL-019 smoke de rendu Remotion réel (clôt #7).
+. [x] GBL-019 smoke de rendu Remotion réel — `remotion-overflow` 508 px ≤ 650 (CI `50222033989`) ; **#7 fermée** (S-245).
 
 '''
 == ✅ S-211 — Release `capsule-plugin 0.0.14`

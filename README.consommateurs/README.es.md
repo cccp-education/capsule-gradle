@@ -1,14 +1,14 @@
-<!-- translated from README.md rev 0.0.10 -->
+<!-- translated from README.md rev 0.0.28 -->
 # capsule-gradle — Guía del consumidor
 
 > Plugin Gradle que convierte un deck reveal.js en una cápsula de vídeo sincronizada — locución TTS, captura, subtítulos, conversión de formato, audio post y un pipeline corto/viral — sin postproducción humana.
 
-[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.10&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
+[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.28&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.capsule.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.capsule)
 [![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/capsule-gradle/test.yml?branch=main&label=CI)](https://github.com/cheroliv/capsule-gradle/actions/workflows/test.yml)
 [![Licencia](https://img.shields.io/github/license/cheroliv/capsule-gradle?label=Licencia)](../LICENSE)
 
-- **Versión**: `0.0.10` (Maven Central) · **Grupo**: `education.cccp` · **ID del plugin**: `education.cccp.capsule`
+- **Versión**: `0.0.28` (Maven Central) · **Grupo**: `education.cccp` · **ID del plugin**: `education.cccp.capsule`
 - **Requiere**: Java 25+ · Gradle 9.8+
 - **Docs**: [interioridades del plugin](../capsule-plugin/README.md) · [arquitectura del pipeline](../capsule-plugin/doc/CAPSULE_ARCHITECTURE.adoc)
 
@@ -51,7 +51,7 @@ Parte del ecosistema multi-plugin CCCP Education (`groupId: education.cccp`).
 
 ```gradle
 plugins {
-    id("education.cccp.capsule") version "0.0.10"
+    id("education.cccp.capsule") version "0.0.28"
 }
 ```
 

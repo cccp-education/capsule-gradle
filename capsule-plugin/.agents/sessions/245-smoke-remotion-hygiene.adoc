@@ -1,0 +1,69 @@
+= Session 245 — Smoke Remotion (#7) + hygiène post-0.0.28
+:session: 245
+:borough: Détroit (capsule-gradle)
+:date: 2026-12-18
+:commit: 128c0da
+
+== Mission
+
+Suite de S-244 (issues #4-#7). Traiter le seul item produit restant du backlog
+capsule — l'issue #7 (débordement Remotion) — par un **smoke de rendu réel**,
+puis l'hygiène documentaire.
+
+== #7 — smoke de rendu anti-débordement (commit `128c0da`)
+
+=== Preuve avant implémentation
+
+Rendu réel hors Gradle de la composition avec une légende de ~360 caractères et
+une figure de 23 caractères (1920×1080, 3 s à 15 fps), puis frame extraite et
+mesure de l'étendue verticale des pixels de texte dans la colonne gauche :
+
+* template **clampé** (0.0.28) : **508 px** ;
+* template **non clampé** (line-clamp désactivé) : **907 px**.
+
+=== Livré
+
+* `CapsuleSmokeTest` : nouveau bloc `remotion-overflow`. Il rend la composition
+  réelle via `RemotionCaptureImpl` (fixture déterministe, sans Manim), extrait
+  une frame (`ffmpeg`), mesure l'étendue verticale du texte et exige
+  **≤ 650 px** (discrimine 508 vs 907). Le résultat est écrit dans
+  `build/smoke/report.json`.
+* `render.mjs` : `ensureBrowser()` quand aucun Chromium système n'est trouvé
+  (Remotion télécharge son Chrome Headless Shell) — suppression de l'échec
+  opaque « browser executable not found ».
+* CI `full-tests.yml` : job `smoke` installe Node 22 (`actions/setup-node@v6`).
+
+=== Preuve CI
+
+Run `50222033989` (Full Tests) : **success**. Job `Smoke (deliverable MP4)`
+**1m43s**. `report.json` : `verdict=PASS`, et notamment
+`remotion-overflow: PASS — text block height=508px (expected ≤650; unclamped ≈907)`,
+`audio-loudness: PASS — input_i=-14.05 LUFS`.
+
+**Issue #7 fermée** (commentaire avec la preuve).
+
+== Hygiène post-0.0.28
+
+* README master + 9 traductions + guide consommateur : version `0.0.10 → 0.0.28`,
+  toolchain `Kotlin 2.4.10 → 2.5.0` / `Gradle 9.8.1 → 9.9.4`, compteurs réels
+  (**22** domaines, **64** `CucumberTaskSpec`, **50** features).
+* FR : `18 sections → 19`.
+* BACKLOG : `21 → 22` sous-paquets ; dette `video.kernel.music` marquée
+  **résolue S-229** ; CAP-AUDIO-SILENCE `2/2` (US-2 ✅ S-210).
+* `TEST_COVERAGE_ANALYSIS.adoc` : section issue #4/#5/#7 (smoke hors Kover).
+* `CODE_REVIEW.adoc` : bandeau **HISTORIQUE** (revue S-019 périmée, ne pas
+  utiliser comme backlog).
+
+== Vérifications
+
+* `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin` : VERT.
+* CI Full Tests `50222033989` : verte (tous jobs).
+* Aucun test local. Aucune publication (D12) ; `render.mjs` (ensureBrowser)
+  partira dans une prochaine release.
+
+== Suites (hors capsule)
+
+* Train MEMPHIS : `codebase-plugin 0.0.19` (source S-292 prête) + déclaration
+  `capsule-plugin 0.0.28` au catalogue.
+* Politique Kotlin vs Gradle (cadrage `workspace-bom/.agents/CADRAGE_KOTLIN_GRADLE_ALIGNMENT.adoc`).
+* Rollout `compileOnly` stdlib aux plugins restants (graphify, slider, …).

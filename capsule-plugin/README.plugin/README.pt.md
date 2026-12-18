@@ -1,15 +1,15 @@
-<!-- translated from README.md rev 0.0.10 -->
+<!-- translated from README.md rev 0.0.28 -->
 # capsule-gradle — Interiores do Plugin
 
 > Guia para desenvolvedores e contribuidores do plugin Gradle `capsule-plugin`.
 
-[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.10&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
+[![Maven Central](https://img.shields.io/static/v1?label=Maven%20Central&message=0.0.28&color=green)](https://central.sonatype.com/artifact/education.cccp/capsule-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.capsule.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.capsule)
 [![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/capsule-gradle/test.yml?branch=main&label=CI)](https://github.com/cheroliv/capsule-gradle/actions/workflows/test.yml)
 [![Cobertura](https://img.shields.io/static/v1?label=cobertura&message=Kover&color=blue)]()
 [![Licença](https://img.shields.io/github/license/cheroliv/capsule-gradle?label=Licen%C3%A7a)](../../LICENSE)
 
-- **Versão**: `0.0.10` (Maven Central) · **Grupo**: `education.cccp` · **ID do plugin**: `education.cccp.capsule`
+- **Versão**: `0.0.28` (Maven Central) · **Grupo**: `education.cccp` · **ID do plugin**: `education.cccp.capsule`
 - **Toolchain**: Java 25 · Kotlin 2.4.10 · Gradle 9.8.1
 - **Build**: `./gradlew build -x test` · **Testes**: `./gradlew check` (unitários + funcionais via TestKit; Cucumber com `-PrunCucumber`) · **Cobertura**: `./gradlew koverReport`
 
@@ -192,7 +192,7 @@ export CAPSULE_CHROMIUM="$HOME/.cache/puppeteer/chrome-headless-shell/<version>/
 | `functionalTest` | Gradle TestKit | Testes funcionais de aplicação do plugin |
 | `check` | Tudo | Depende de `test` + `cucumberTest` + `functionalTest` |
 
-Tags Cucumber: `@ai`, `@architecture`, `@audio`, `@boundary`, `@burnin`, `@capsule`, `@capture`, `@ci`, `@config`, `@context`, `@cross-borough`, `@distrib`, `@docs`, `@duration`, `@feed`, `@format`, `@glossary`, `@i18n`, `@integration`, `@logging`, `@manim`, `@model`, `@multilang`, `@no-yaml`, `@parallel`, `@pipeline`, `@post`, `@provenance`, `@rag`, `@scenario`, `@sequential`, `@strategy`, `@strict`, `@style`, `@subtitles`, `@timeout`, `@transcript`, `@translation`, `@tts`, `@validation`, `@versioning`, `@vtt`, `@wiring`. **38** tarefas `cucumberTest*` dedicadas isolam uma feature cada (`CucumberTaskSpec` em `build.gradle.kts`).
+Tags Cucumber: `@ai`, `@architecture`, `@audio`, `@boundary`, `@burnin`, `@capsule`, `@capture`, `@ci`, `@config`, `@context`, `@cross-borough`, `@distrib`, `@docs`, `@duration`, `@feed`, `@format`, `@glossary`, `@i18n`, `@integration`, `@logging`, `@manim`, `@model`, `@multilang`, `@no-yaml`, `@parallel`, `@pipeline`, `@post`, `@provenance`, `@rag`, `@scenario`, `@sequential`, `@strategy`, `@strict`, `@style`, `@subtitles`, `@timeout`, `@transcript`, `@translation`, `@tts`, `@validation`, `@versioning`, `@vtt`, `@wiring`. **64** tarefas `cucumberTest*` dedicadas isolam uma feature cada (`CucumberTaskSpec` em `build.gradle.kts`).
 
 Base de testes: o verde de referência é o workflow CI `Full Tests` em `main`
 (unitários + TestKit funcional + Cucumber agregado/render real; o `cucumberTest`
@@ -260,7 +260,7 @@ catálogo), `.github/actions/setup-ollama` (imagem + modelos).
 
 ## Publicação (NMCP)
 
-**Publicado no Maven Central** — versão `0.0.10` (anteriores `0.0.7`, `0.0.6`, `0.0.5`, …).
+**Publicado no Maven Central** — versão `0.0.28` (anteriores `0.0.7`, `0.0.6`, `0.0.5`, …).
 O POM é configurado com `maven-publish` e `signing`:
 
 - POM: nome "Capsule Gradle Plugin", descrição "Generation automatisee de capsules video

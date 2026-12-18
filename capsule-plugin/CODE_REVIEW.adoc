@@ -1,5 +1,12 @@
 # 📊 RAPPORT DE CODE REVIEW COMPLET - `cccp-edu/capsule-gradle`
 
+> ⚠️ **HISTORIQUE — revue de l'ère S-019 (score 6/10, « ne pas merger »).**
+> Plusieurs constats sont depuis soldés : `ProcessRunner`/`FileReplace` (anti-
+> interblocage, 14 appelants), Cucumber hors `check` (CR-10), découpe
+> `CAP-DECOMPOSE`, loudness/codec audio, frontière stdlib N0… Les numéros de
+> ligne ne correspondent plus. **Ne pas l'utiliser comme backlog** : une revue
+> fraîche est une tâche séparée. Conservé pour traçabilité.
+
 ---
 
 ## 📋 EXECUTIVE SUMMARY
