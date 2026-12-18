@@ -645,10 +645,10 @@ dependencies {
     // pinned in the catalog so the published POM stays valid without importing
     // the platform. GBL-014 — channel-projected platform.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.249"))
         // Keep the alignment on the plugin's own test classpath without
         // publishing it (functionalTestImplementation extends testImplementation).
-        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.249"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
