@@ -1,8 +1,8 @@
 = PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 245 TERMINÉE → 246)
-:session: 246
+:session: 248
 :borough: Détroit
-:date: 2026-12-18
-:etat: ✅ S-245 — #7 fermée par un smoke de rendu réel + hygiène post-0.0.28.
+:date: 2026-12-19
+:etat: ✅ S-247 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
 
 == Session 245 — Smoke Remotion (#7) + hygiène (2026-12-18)
 

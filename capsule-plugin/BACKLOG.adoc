@@ -1326,3 +1326,5 @@ double compte)._
 * `Full Tests` `43683466818`, `43690893554` vertes.
 * Rapport `.agents/sessions/228-gbl-014-4-and-node-lts.adoc`.
 
+
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-247.
