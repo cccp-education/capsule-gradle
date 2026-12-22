@@ -429,3 +429,8 @@ Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.
 * Preuves locales : compiles + ktlint main/test + validatePlugins VERTS ;
   ktlint functionalTest préexistant hors périmètre ; aucun test local, zéro secret.
 * Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`.
+
+== Session 249 (2026-12-22) — Clôture CAP-SLD-1 ✅ TERMINÉ
+
+* CI Test + Full vertes (`51036467670`, `51037304744`) ; `CAP-SLD-1` clos ; train 0.0.257.
+* Rapport `.agents/sessions/249-cloture-cap-sld-1-train-0.0.257.adoc`.

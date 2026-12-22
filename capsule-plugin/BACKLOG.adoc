@@ -1345,7 +1345,7 @@ jamais le deck source**.
   `ar`/`ur`/`fa`, zéro mutation du deck, smoke associé (deck réel réduit →
   segments/captions) ; test cross-borough avec fixture slider N3
 | 2
-| 🟡 IMPLÉMENTÉ S-248 — `DeckHandoffContract` pur (22 langues, notes, RTL, drift, digest source) + 5 UT `DeckHandoffContractTest` ; compiles + ktlint main/test + validatePlugins VERTS ; preuve CI à pousser
+| ✅ TERMINÉ (S-248+249, CI Test + Full vertes `51036467670`/`51037304744`, aucune publication requise)
 
 |===
 

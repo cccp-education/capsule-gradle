@@ -1,0 +1,11 @@
+= Session 249 — Clôture CAP-SLD-1 + train 0.0.257
+:session: 249
+:date: 2026-12-22
+:borough: Détroit — capsule-gradle (N2)
+:type: clôture
+
+== Livré
+
+* CI `Test` verte `51036467670` (commit `4ada63a`) + `Full Tests` verte `51037304744`.
+* `CAP-SLD-1` (`DeckHandoffContract`) clos — domaine pur N2, aucune publication requise.
+* Train `0.0.257` : catalogue/BOM et lock `release.lock.yml` / `sources.lock.yml` publiés.

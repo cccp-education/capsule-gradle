@@ -54,3 +54,8 @@ Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).
 
 * Contrat de passation deck → capsule (22 langues, notes, RTL, zéro mutation) ;
   5 UT. Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`.
+
+== Session 249 (2026-12-22) — Clôture CAP-SLD-1
+
+* CI Test + Full vertes ; `CAP-SLD-1` clos ; train 0.0.257.
+* Rapport `.agents/sessions/249-cloture-cap-sld-1-train-0.0.257.adoc`.
