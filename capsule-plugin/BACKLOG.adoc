@@ -1329,7 +1329,7 @@ double compte)._
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-247.
 
-== 🟡 CAP-SLD-1 — Contrat de passation deck → capsule sur variantes 22 langues (GBL-035) — 2026-12-22
+== ✅ CAP-SLD-1 — Contrat de passation deck → capsule sur variantes 22 langues (GBL-035) — TERMINÉ (S-248+249)
 
 *Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
 (S-103, GBL-035). La règle capsule existante demeure : **capsule ne modifie
