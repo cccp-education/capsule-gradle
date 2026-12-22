@@ -1,4 +1,6 @@
 = INDEX — Capsule Gradle
+_Derniere mise a jour_ : 2026-12-22 — Session **248** — **`CAP-SLD-1` IMPLÉMENTÉ** (GBL-035) : `DeckHandoffContract` pur (notes d'orateur `RevealJsSpeakerNoteParser`, RTL `ar`/`ur`/`fa` vs `LanguageCatalog`, `NOTES_MISSING`/`SEGMENT_COUNT_DRIFT`/`RTL_DIRECTION_*`/`SOURCE_MUTATED`, digest SHA-256 source) + 5 UT `DeckHandoffContractTest` dont la boucle 22 langues ; compiles + ktlint main/test + `validatePlugins` VERTS (ktlint functionalTest préexistant hors périmètre ; preuve CI à pousser). Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`._
+_Derniere mise a jour_ : 2026-12-22 — **CAP-SLD-1 ajouté au backlog** (cadrage cross-borough GBL-035 / slider S-103) : contrat de passation deck → capsule sur variantes 22 langues + smoke associé ; aucun code, aucun test._
 _Derniere mise a jour_ : 2026-12-19 — Session 247 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/247-catalog-0.0.251.adoc`._
 
 :toc:

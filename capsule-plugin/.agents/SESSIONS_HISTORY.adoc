@@ -420,3 +420,12 @@ snap `ECONNRESET`, #7 template Remotion (chevauchement). Catalogue MEMPHIS
 Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.
 
 [2026-12-19] Session 247 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/247-catalog-0.0.251.adoc`.
+
+== Session 248 (2026-12-22) — CAP-SLD-1 : DeckHandoffContract (GBL-035) ✅ TERMINÉ (implémentation, preuve CI à pousser)
+
+* `DeckHandoffContract` pur : notes d'orateur, RTL/LTR via `LanguageCatalog`,
+  drift de segments, digest source (zéro mutation) ; `DeckHandoffReport`.
+* 5 UT `DeckHandoffContractTest` (dont boucle 22 langues).
+* Preuves locales : compiles + ktlint main/test + validatePlugins VERTS ;
+  ktlint functionalTest préexistant hors périmètre ; aucun test local, zéro secret.
+* Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`.

@@ -1,8 +1,22 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 245 TERMINÉE → 246)
-:session: 248
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 248 TERMINÉE → 249)
+:session: 249
 :borough: Détroit
-:date: 2026-12-19
-:etat: ✅ S-247 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+:date: 2026-12-22
+:etat: ✅ S-248 — **CAP-SLD-1 IMPLÉMENTÉ** (GBL-035) : `DeckHandoffContract` (deck → capsule, 22 langues, notes, RTL, zéro mutation) + 5 UT ; compiles + ktlint main/test + validatePlugins VERTS ; preuve CI à pousser.
+
+== Session 248 — CAP-SLD-1 : DeckHandoffContract (2026-12-22)
+
+* `capsule.adapter.revealjs.DeckHandoffContract` pur : valide une variante
+  de deck pour la capsule (parse `RevealJsSpeakerNoteParser`, notes
+  présentes/sans drift, direction RTL/LTR via `LanguageCatalog`, digest
+  SHA-256 source inchangé) ; rapport `DeckHandoffReport` (`passed`, `summary`).
+* 5 UT `DeckHandoffContractTest` (boucle 22 langues, notes manquantes, drift
+  de segments, RTL/LTR, langue inconnue/variante vide).
+* Preuves locales : `compileKotlin`, `compileTestKotlin`, `ktlintMainSourceSetCheck`,
+  `ktlintTestSourceSetCheck`, `validatePlugins` VERTS ; `ktlintFunctionalTestSourceSetCheck`
+  échoue sur `CapsuleSmokeTest.kt` **préexistant** hors périmètre ; aucun test
+  local, aucune publication, zéro secret.
+* Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`.
 
 == Session 245 — Smoke Remotion (#7) + hygiène (2026-12-18)
 

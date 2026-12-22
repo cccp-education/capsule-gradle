@@ -49,3 +49,8 @@ Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).
 
 * `capsule.distribution` : `TikTokPublisher` (adapter), `CampaignCalendar`, `CampaignAnalytics`, `PublishCampaignToTikTokTask`, `PlanCampaignCalendarTask`, `AggregateCampaignAnalyticsTask`, `CapsuleDistributionRegistrar`, `MockHttpTransport` (test) + tests.
 * Release `capsule-plugin 0.0.26` (Central `bdea3966` + Portal, tag `v0.0.26`) ; catalogue `0.0.226` ; CI verte `49522849608`. Rapport `.agents/sessions/238-gbl-002-dist-extract-us2.adoc`.
+
+== Session 248 (2026-12-22) — CAP-SLD-1 : DeckHandoffContract (GBL-035)
+
+* Contrat de passation deck → capsule (22 langues, notes, RTL, zéro mutation) ;
+  5 UT. Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`.

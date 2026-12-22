@@ -1328,3 +1328,26 @@ double compte)._
 
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-247.
+
+== 🟡 CAP-SLD-1 — Contrat de passation deck → capsule sur variantes 22 langues (GBL-035) — 2026-12-22
+
+*Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
+(S-103, GBL-035). La règle capsule existante demeure : **capsule ne modifie
+jamais le deck source**.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| CAP-SLD-1
+| Contrat de passation deck → capsule validé sur variantes 22 langues :
+  notes d'orateur (`RevealJsSpeakerNoteParser`/`SegmentSource`), RTL
+  `ar`/`ur`/`fa`, zéro mutation du deck, smoke associé (deck réel réduit →
+  segments/captions) ; test cross-borough avec fixture slider N3
+| 2
+| 🟡 IMPLÉMENTÉ S-248 — `DeckHandoffContract` pur (22 langues, notes, RTL, drift, digest source) + 5 UT `DeckHandoffContractTest` ; compiles + ktlint main/test + validatePlugins VERTS ; preuve CI à pousser
+
+|===
+
+*Frontière* : capsule reste consommateur aval (N2) ; aucun import de plugin N2
+à N2, orchestration runner N3.

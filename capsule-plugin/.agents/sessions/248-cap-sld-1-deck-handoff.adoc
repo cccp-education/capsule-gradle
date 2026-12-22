@@ -1,0 +1,50 @@
+= Session 248 — CAP-SLD-1 : DeckHandoffContract
+:session: 248
+:date: 2026-12-22
+:borough: Détroit — capsule-gradle (N2)
+:type: implémentation (domaine + tests)
+
+== Mission
+
+`CAP-SLD-1` (cadrage GBL-035 / slider S-103) : contrat de passation
+deck → capsule sur variantes 22 langues (notes d'orateur, RTL, zéro mutation du
+deck source) + smoke associé.
+
+== Livré
+
+* `capsule.adapter.revealjs.DeckHandoffContract` (pur, sans I/O) :
+  * `DeckHandoffFindingCode` (`UNKNOWN_LANGUAGE`, `EMPTY_SOURCE`, `EMPTY_VARIANT`,
+    `NOTES_MISSING`, `SEGMENT_COUNT_DRIFT`, `RTL_DIRECTION_MISSING`,
+    `RTL_DIRECTION_UNEXPECTED`, `SOURCE_MUTATED`) ;
+  * `DeckHandoffReport` (`passed`, `summary()`, nombre de segments, digest
+    source SHA-256) ;
+  * `verify(sourceAdoc, variantAdoc, language, deckName)` : parse via
+    `RevealJsSpeakerNoteParser`, vérifie la conservation des notes et du nombre
+    de segments, la direction RTL/LTR via `LanguageCatalog` (`ar`/`ur`/`fa`),
+    et le digest source inchangé (zéro mutation).
+* Tests : `DeckHandoffContractTest` (5 UT, dont la boucle sur les 22 langues du
+  `LanguageCatalog` comme smoke de contrat).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintMainSourceSetCheck ktlintTestSourceSetCheck` → VERTS.
+* `./gradlew validatePlugins` → BUILD SUCCESSFUL.
+* `ktlintFunctionalTestSourceSetCheck` échoue sur `CapsuleSmokeTest.kt`
+  **préexistant** (hors périmètre, fichier non modifié).
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Limites / suite
+
+* `CAP-SLD-1` est `🟡 IMPLÉMENTÉ` : preuve CI à obtenir après push.
+* Aucun import de plugin N2 à N2 : le contrat est un domaine pur consommé par
+  capsule ; la fixture réelle cross-borough reste à câbler par runner N3.
+
+== Fichiers touchés
+
+* `src/main/kotlin/capsule/adapter/revealjs/DeckHandoffContract.kt` (créé)
+* `src/test/kotlin/capsule/adapter/revealjs/DeckHandoffContractTest.kt` (créé)
+* `BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/248-cap-sld-1-deck-handoff.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / CAP-SLD-1)
