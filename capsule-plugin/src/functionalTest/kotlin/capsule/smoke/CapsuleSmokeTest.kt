@@ -171,9 +171,10 @@ class CapsuleSmokeTest {
         val normalized = workDir.resolve("quiet-tone-normalized.mp4")
         val loudnessConfig = AudioPostConfig(bgmEnabled = false, loudnessTarget = -14.0)
         val applied = AudioPostProcessorImpl("ffmpeg").process(quiet, normalized, loudnessConfig)
-        val measurement = LoudnormAnalysisParser.parse(
-            ProcessRunner.run(AudioPostCommand.loudnormMeasureArgs(normalized, loudnessConfig, "ffmpeg")).output,
-        )
+        val measurement =
+            LoudnormAnalysisParser.parse(
+                ProcessRunner.run(AudioPostCommand.loudnormMeasureArgs(normalized, loudnessConfig, "ffmpeg")).output,
+            )
         val loudnessOk =
             applied &&
                 measurement != null &&
@@ -332,7 +333,7 @@ class CapsuleSmokeTest {
               <div class="statlabel">légende de contrôle</div>
             </section>
             </div></div></body></html>
-        """.trimIndent()
+            """.trimIndent()
     }
 
     /**
