@@ -671,7 +671,13 @@ object CapsuleConfigMerger {
             bgmFile = mergeStr(cli, "audioPost.bgmFile", yaml?.bgmFile, props.bgmFile, env.bgmFile),
             bgmLevel = mergeDouble(cli, "audioPost.bgmLevel", yaml?.bgmLevel, props.bgmLevel),
             loudnessTarget = mergeDouble(cli, "audioPost.loudnessTarget", yaml?.loudnessTarget, props.loudnessTarget),
-            loudnessNormalizationEnabled = mergeBoolean(cli, "audioPost.loudnessNormalizationEnabled", yaml?.loudnessNormalizationEnabled, props.loudnessNormalizationEnabled),
+            loudnessNormalizationEnabled =
+                mergeBoolean(
+                    cli,
+                    "audioPost.loudnessNormalizationEnabled",
+                    yaml?.loudnessNormalizationEnabled,
+                    props.loudnessNormalizationEnabled,
+                ),
             duckingEnabled = mergeBoolean(cli, "audioPost.duckingEnabled", yaml?.duckingEnabled, props.duckingEnabled),
             twoPassLoudnessEnabled = mergeBoolean(cli, "audioPost.twoPassLoudnessEnabled", yaml?.twoPassLoudnessEnabled, props.twoPassLoudnessEnabled),
             bgmLibraryFile = mergeStr(cli, "audioPost.bgmLibraryFile", yaml?.bgmLibraryFile, props.bgmLibraryFile, env.bgmLibraryFile),

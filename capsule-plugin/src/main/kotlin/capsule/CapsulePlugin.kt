@@ -242,7 +242,9 @@ class CapsulePlugin : Plugin<Project> {
         if (!ext.audioPostLoudnessTarget.isPresent || ext.audioPostLoudnessTarget.get() == conventions.audioPostLoudnessTarget) {
             ext.audioPostLoudnessTarget.set(config.audioPost.loudnessTarget)
         }
-        if (!ext.audioPostLoudnessNormalizationEnabled.isPresent || ext.audioPostLoudnessNormalizationEnabled.get() == conventions.audioPostLoudnessNormalizationEnabled) {
+        if (!ext.audioPostLoudnessNormalizationEnabled.isPresent ||
+            ext.audioPostLoudnessNormalizationEnabled.get() == conventions.audioPostLoudnessNormalizationEnabled
+        ) {
             ext.audioPostLoudnessNormalizationEnabled.set(config.audioPost.loudnessNormalizationEnabled)
         }
         if (!ext.audioPostDuckingEnabled.isPresent || ext.audioPostDuckingEnabled.get() == conventions.audioPostDuckingEnabled) {

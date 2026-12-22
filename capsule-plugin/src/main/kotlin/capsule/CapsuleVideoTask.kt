@@ -755,7 +755,9 @@ open class CapsuleVideoTask : DefaultTask() {
 
         // Loudness normalization alone needs an audio stream; when no BGM is
         // requested there is genuinely nothing to do on a silent capsule.
-        if (!bgmEnabled && !duckingEnabled && !twoPassLoudnessEnabled &&
+        if (!bgmEnabled &&
+            !duckingEnabled &&
+            !twoPassLoudnessEnabled &&
             !MediaProbeUtil.hasAudioStream(finalVideo, "ffprobe")
         ) {
             return
