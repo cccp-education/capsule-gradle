@@ -1,5 +1,13 @@
 = TODO — capsule-gradle (Détroit)
-:last_update: 2026-12-18 (S-244 — issues #4-#7 + release `capsule-plugin 0.0.28`.)
+:last_update: 2026-12-29 (S-250 — CNV-21-5 conventions 0.0.57 + settings plugin.)
+
+'''
+== ✅ S-250 — CNV-21-5 : conventions `0.0.57` + settings plugin `build.workspace`
+
+. [x] `settings.gradle.kts` migré vers `education.cccp.build.workspace` `0.0.57` (catalogue `0.0.268`).
+. [x] Ids `education.cccp.build.*` sans version ; plateforme `workspace-bom` `0.0.268`.
+. [x] `compileKotlin compileTestKotlin compileFunctionalTestKotlin` + `ktlintCheck` + `validatePlugins` + `verifyChannel` VERTS.
+. [ ] Déclencher CI manuelle `workflow_dispatch` `test.yml` et consigner le run.
 
 '''
 == ✅ S-244 — Issues #4-#7 + release `0.0.28`

@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — capsule-gradle
 
+== Session 250 — 2026-12-29
+
+Titre:: CNV-21-5 — adoption conventions `0.0.57` + settings plugin `build.workspace`
+Settings plugin `education.cccp.build.workspace` `0.0.57` (catalogue/BOM `0.0.268`,
+branche JitPack `0.0.136` conservée) ; ids conventions sans version ;
+compiles + ktlint + validatePlugins + verifyChannel VERTS ; surface consommateur
+modifiée ? non. Rapport `.agents/sessions/250-cnv-21-5-conventions-0.0.57.adoc`.
+
 == Session 246 — 2026-12-18
 
 Titre:: Re-pin catalogue 0.0.250

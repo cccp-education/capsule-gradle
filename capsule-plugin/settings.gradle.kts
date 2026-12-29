@@ -3,32 +3,17 @@
 pluginManagement {
     repositories {
         mavenLocal()
+        mavenCentral()
         gradlePluginPortal()
-        mavenCentral()
-    }
-}
-// GBL-014 — the publication channel is a build property, never a branch.
-val publicationChannel = providers.gradleProperty("channel").getOrElse("central")
-
-dependencyResolutionManagement {
-    repositories {
-        mavenLocal()
-        mavenCentral()
-    }
-    versionCatalogs {
-        create("ws") {
-            if (publicationChannel == "central") {
-                from("education.cccp:workspace-catalog:0.0.251")
-            } else {
-                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
-            }
-        }
     }
 }
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention").version("1.0.0")
     id("com.gradleup.nmcp.settings").version("1.5.0")
+    // CNV-20.6 / CNV-21-5 — channel, repositories, workspace catalogue `ws` and
+    // JitPack shim are supplied by the shared settings plugin (data below).
+    id("education.cccp.build.workspace") version "0.0.57"
 }
 
 val globalProps =
@@ -39,23 +24,17 @@ val globalProps =
 
 nmcpSettings {
     centralPortal {
+        // Tolerate a credential-less runner (CI): publishing later fails loudly,
+        // but configuration + tests run. Mirrors the capsule settings (S-016 fix).
         username = globalProps.getProperty("ossrhUsername") ?: ""
         password = globalProps.getProperty("ossrhPassword") ?: ""
         publishingType = "AUTOMATIC"
     }
 }
 
-rootProject.name = "capsule-plugin"
-
-if (publicationChannel == "jitpack") {
-    // CNV-16 — JitPack mirror for the education.cccp.build.* conventions
-    // (bypasses Sonatype / Gradle Plugin Portal). The JitPack tag is pinned
-    // while the canonical plugin declarations may stay on the released version.
-    pluginManagement.repositories.maven("https://jitpack.io")
-    pluginManagement.resolutionStrategy.eachPlugin {
-        if (requested.id.id.startsWith("education.cccp.build.")) {
-            useModule("com.github.cccp-education.conventions-gradle:conventions-plugin:0.0.19")
-        }
-    }
-    dependencyResolutionManagement.repositories.maven("https://jitpack.io")
+workspaceConventions {
+    catalogVersion = "0.0.268"
+    jitpackCatalogVersion = "0.0.136"
+    jitpackConventionsVersion = "0.0.19"
+    projectName = "capsule-plugin"
 }

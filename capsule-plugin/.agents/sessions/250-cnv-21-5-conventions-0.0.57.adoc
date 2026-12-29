@@ -1,0 +1,44 @@
+= Session 250 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+:session: 250
+:date: 2026-12-29
+:borough: Détroit — capsule-gradle (N2)
+:type: build / gouvernance
+
+== Livré
+
+* `capsule-plugin/settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` (bootstrap `pluginManagement`
+  `mavenLocal`/`mavenCentral`/`gradlePluginPortal`, `foojay` `1.0.0`,
+  `nmcp.settings` `1.5.0`, `nmcpSettings` tolérant conservé) ; bloc
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136";
+  jitpackConventionsVersion = "0.0.19"; projectName = "capsule-plugin" }`.
+  Supprimés : canal `-Pchannel`, dépôts DRM, catalogue `ws`, shim `useModule`,
+  `rootProject.name` (délégués au plugin).
+* `capsule-plugin/build.gradle.kts` : ids `education.cccp.build.*` déclarés
+  **sans version** (classpath settings) — `gradle-plugin`, `publishing`,
+  `functional-test`, `cucumber`, `lint`, `kover`, `smoke`. Alias tiers conservés
+  versionnés (`codebase`, `youtube-auth`, `plugin-publish`). Plateforme
+  `workspace-bom` projetée par canal : Central `0.0.268`, branche JitPack
+  conservée en donnée (`0.0.268`).
+* Aucune garde locale lisant `settings.gradle.kts` dans `capsule-plugin` (les
+  seuls `settings.gradle` sont des fixtures TestKit) : rien à adapter.
+  `PublishedKotlinStdBoundaryTest` et `OssVocabularyGuardTest` inchangés.
+* `verifyChannel` : `CHANNEL OK: settings.gradle.kts is consistent with channel=central`.
+
+== Preuves locales (Local = Build, aucun test local)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin` — VERT (43 s).
+* `./gradlew ktlintCheck validatePlugins` — VERT (29 s).
+* `./gradlew verifyChannel` — VERT.
+* `verifyPublishedPin` : tâche absente (opt-in `publishingConventions` non configuré
+  sur ce borough) — sans objet.
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+
+== Décisions / dettes
+
+* Aucune rupture d'API rencontrée au bump catalogue `0.0.251 → 0.0.268`
+  (`codebase-plugin 0.0.20`, `video-kernel 0.11.2` compilent en l'état).
+* `workspace-bom` local du catalogue `gradle/libs.versions.toml` non modifié
+  (littéral plateforme aligné dans `build.gradle.kts`).
+* Surface consommateur modifiée ? non (surface publiée du plugin inchangée ;
+  seuls settings/build de build interne évoluent).

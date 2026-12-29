@@ -1,5 +1,18 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 250 — 2026-12-29 — CNV-21-5 adoption conventions 0.0.57
+
+=== Fait
+* Settings plugin `education.cccp.build.workspace` `0.0.57` adopté dans
+  `capsule-plugin/settings.gradle.kts` ; catalogue/BOM `0.0.268` ;
+  ids conventions sans version ; canal/DRM/catalogue `ws`/shim/`rootProject.name`
+  délégués au plugin.
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `verifyChannel` VERTS ; aucun test local, aucune publication.
+
+=== Prochaine session
+* CI manuelle `workflow_dispatch` `test.yml` ; train MEMPHIS (déclaration 0.0.28).
+
 == Session 247 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 
 === Fait

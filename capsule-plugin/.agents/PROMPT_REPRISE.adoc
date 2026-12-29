@@ -1,62 +1,44 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 248 TERMINÉE → 249)
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 250 TERMINÉE → 251)
+:session: 250
+:borough: Détroit
+:date: 2026-12-29
+:etat: ✅ S-250 — **CNV-21-5 TERMINÉ** : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` ; catalogues `0.0.268` ; ids conventions sans version ; compiles/ktlint/validatePlugins/verifyChannel VERTS ; surface consommateur modifiée ? non.
+
+== Session 250 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` (2026-12-29)
+
+* `capsule-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace`
+  `0.0.57` (bootstrap repos + foojay `1.0.0` + nmcp.settings `1.5.0` + `nmcpSettings`
+  tolérant), `workspaceConventions { catalogVersion = "0.0.268";
+  jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19";
+  projectName = "capsule-plugin" }`. Canal/dépôts DRM/catalogue `ws`/shim/`rootProject.name`
+  supprimés (délégués au plugin).
+* `capsule-plugin/build.gradle.kts` : 7 ids `education.cccp.build.*` sans version ;
+  alias tiers (`codebase`, `youtube-auth`, `plugin-publish`) versionnés ; plateforme
+  `workspace-bom` Central `0.0.268` + branche JitPack `0.0.268` conservée.
+* Aucune garde locale lisant `settings.gradle.kts` (fixtures TestKit seulement).
+* Preuves : `compileKotlin compileTestKotlin compileFunctionalTestKotlin` VERT,
+  `ktlintCheck validatePlugins` VERT, `verifyChannel` VERT ; `verifyPublishedPin`
+  absent (opt-in non configuré). Aucun test local, aucune publication, aucun bump.
+* Rapport `.agents/sessions/250-cnv-21-5-conventions-0.0.57.adoc`.
+
 == Session 249 — Clôture CAP-SLD-1 (2026-12-22)
 
 * CI Test + Full vertes ; `CAP-SLD-1` TERMINÉ ; train 0.0.257.
 
-:session: 249
-:borough: Détroit
-:date: 2026-12-22
-:etat: ✅ S-248 — **CAP-SLD-1 IMPLÉMENTÉ** (GBL-035) : `DeckHandoffContract` (deck → capsule, 22 langues, notes, RTL, zéro mutation) + 5 UT ; compiles + ktlint main/test + validatePlugins VERTS ; preuve CI à pousser.
-
 == Session 248 — CAP-SLD-1 : DeckHandoffContract (2026-12-22)
 
-* `capsule.adapter.revealjs.DeckHandoffContract` pur : valide une variante
-  de deck pour la capsule (parse `RevealJsSpeakerNoteParser`, notes
-  présentes/sans drift, direction RTL/LTR via `LanguageCatalog`, digest
-  SHA-256 source inchangé) ; rapport `DeckHandoffReport` (`passed`, `summary`).
-* 5 UT `DeckHandoffContractTest` (boucle 22 langues, notes manquantes, drift
-  de segments, RTL/LTR, langue inconnue/variante vide).
-* Preuves locales : `compileKotlin`, `compileTestKotlin`, `ktlintMainSourceSetCheck`,
-  `ktlintTestSourceSetCheck`, `validatePlugins` VERTS ; `ktlintFunctionalTestSourceSetCheck`
-  échoue sur `CapsuleSmokeTest.kt` **préexistant** hors périmètre ; aucun test
-  local, aucune publication, zéro secret.
-* Rapport `.agents/sessions/248-cap-sld-1-deck-handoff.adoc`.
+* `capsule.adapter.revealjs.DeckHandoffContract` pur (22 langues, notes, RTL,
+  zéro mutation, digest SHA-256) + 5 UT ; compiles + ktlint + validatePlugins VERTS.
 
-== Session 245 — Smoke Remotion (#7) + hygiène (2026-12-18)
+== Prochaine session (251) — props
 
-* **#7** ✅ **fermée** : `CapsuleSmokeTest` rend la composition Remotion réelle
-  (fixture longue légende/figure, sans Manim), extrait une frame et mesure
-  l'étendue verticale du texte — **508 px** (clampé) vs **907 px** (non clampé),
-  seuil 650. CI `50222033989` verte, job `Smoke` 1m43s,
-  `report.json` : `remotion-overflow: PASS`. `render.mjs` appelle `ensureBrowser`
-  (Chrome Headless Shell) si aucun Chromium système. Job CI `smoke` : Node 22.
-* Hygiène : README (master + 9 traductions + guide consommateur) version
-  `0.0.28`, toolchain Kotlin 2.5.0 / Gradle 9.9.4, compteurs réels (22 domaines,
-  64 `CucumberTaskSpec`, 50 features) ; FR `19 sections` ; BACKLOG désencombré ;
-  `TEST_COVERAGE_ANALYSIS` et bandeau historique `CODE_REVIEW`.
-* Rapport `.agents/sessions/245-smoke-remotion-hygiene.adoc`.
-
-== Prochaine session (246) — props
-
-. **Train MEMPHIS** (décision pilote, D12) : `codebase-plugin 0.0.19` (source
-  S-292 prête et CI verte) + déclaration `capsule-plugin 0.0.28` au catalogue.
-  ⚠️ Outillage `workspaceBump`/`workspaceNextVersion` absent de l'arbre ;
-  `conventions 0.0.48/0.0.49` 404. À rétablir avant tout train.
-. **Politique Kotlin vs Gradle** : `.agents/` MEMPHIS
-  `CADRAGE_KOTLIN_GRADLE_ALIGNMENT.adoc` (options A/B/C/D ; reco C+D puis B).
-. **Rollout `compileOnly` stdlib** aux plugins restants (graphify, slider, …).
+. CI manuelle `workflow_dispatch` `test.yml` du commit S-250 (run à consigner).
+. Train MEMPHIS : déclaration `capsule-plugin 0.0.28` / catalogue 0.0.268
+   (décision pilote, D12) — outillage `workspaceBump` à rétablir.
+. Politique Kotlin vs Gradle : `.agents/` MEMPHIS
+   `CADRAGE_KOTLIN_GRADLE_ALIGNMENT.adoc`.
 . Aucune publication ni bump sans décision pilote (GBL-022 / GBL-017 D12).
 
 == Backlog capsule
 
-**Vide** : tous les EPICs terminés, les 4 issues (#4-#7) fermées. Les seuls
-items restants sont transverses (train MEMPHIS, politique Kotlin, rollout).
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `1c3afdb`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-246 — Re-pin catalogue 0.0.250
-
-Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
-Rapport : `.agents/sessions/246-catalog-0.0.250.adoc`.
+**Vide** hors items transverses (train MEMPHIS, politique Kotlin, rollout).

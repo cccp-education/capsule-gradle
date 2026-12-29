@@ -12,14 +12,14 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.33"
-    id("education.cccp.build.publishing") version "0.0.33"
-    id("education.cccp.build.functional-test") version "0.0.33"
-    id("education.cccp.build.cucumber") version "0.0.33"
-    id("education.cccp.build.lint") version "0.0.33"
-    id("education.cccp.build.kover") version "0.0.33"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.functional-test")
+    id("education.cccp.build.cucumber")
+    id("education.cccp.build.lint")
+    id("education.cccp.build.kover")
     // GBL-019 US-3 — deliverable smoke (usable MP4, @Tag("smoke"), never in check).
-    id("education.cccp.build.smoke") version "0.0.33"
+    id("education.cccp.build.smoke")
     alias(libs.plugins.codebase)
     alias(libs.plugins.youtube.auth)
     alias(libs.plugins.plugin.publish)
@@ -645,13 +645,13 @@ dependencies {
     // pinned in the catalog so the published POM stays valid without importing
     // the platform. GBL-014 — channel-projected platform.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.251"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
         // Keep the alignment on the plugin's own test classpath without
         // publishing it (functionalTestImplementation extends testImplementation).
-        testImplementation(platform("education.cccp:workspace-bom:0.0.251"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
     } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.198"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.268"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.268"))
     }
     // Issue #5 — never publish a kotlin-stdlib version into the consumer's
     // buildscript classpath. A Gradle plugin always runs on the Kotlin runtime
