@@ -56,7 +56,8 @@ BUILD SUCCESSFUL in 52s
 Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note` seul)
 déclenché le 2026-12-29 :
 `gh workflow run test.yml --repo cccp-education/capsule-gradle -f note="CNV-21-4 quality adoption"`.
-Run à consigner après exécution.
+Run **`52478247017`** sur `65b61b9` (branche `main`) : ✅ **success**
+(job `Fast Tests (PR Gate)` = `ci/run.sh fast` OK, 4m31s).
 
 == Blocages
 
