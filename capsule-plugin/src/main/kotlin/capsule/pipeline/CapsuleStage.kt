@@ -7,7 +7,7 @@ package capsule.pipeline
  * Pure enum — no Gradle, no LLM, no I/O. Drives the conditional edges of
  * [CapsulePipelineGraph] and the invariants of [CapsuleState].
  */
-enum class CapsuleStage {
+public enum class CapsuleStage {
     /** Fresh state — deck, language, source adoc, augmented context set; no LLM call yet. */
     INITIALIZED,
 

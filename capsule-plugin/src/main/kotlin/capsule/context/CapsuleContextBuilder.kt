@@ -18,12 +18,12 @@ import contracts.context.ContextChannel
  * → GRAPHIFY → DOCS → RESOURCE), the token budgeting from
  * [CompositeContext.channelsWithBudget], and the rendering from [merge].
  */
-object CapsuleContextBuilder {
+public object CapsuleContextBuilder {
     /** The 5 canonical channels of [composite], in contract order. */
-    fun toChannels(composite: CompositeContext): List<ContextChannel> = composite.toChannels()
+    public fun toChannels(composite: CompositeContext): List<ContextChannel> = composite.toChannels()
 
     /** The [composite] channels truncated to their per-channel token budget. */
-    fun channelsWithBudget(
+    public fun channelsWithBudget(
         composite: CompositeContext,
         budget: ChannelBudget,
     ): List<ContextChannel> = composite.channelsWithBudget(budget)
@@ -35,7 +35,7 @@ object CapsuleContextBuilder {
      * content. Blank channels are dropped — an empty or all-blank input yields
      * a blank block.
      */
-    fun merge(channels: List<ContextChannel>): String =
+    public fun merge(channels: List<ContextChannel>): String =
         channels
             .filter { it.isNotEmpty() }
             .joinToString("\n\n") { channel ->
@@ -68,7 +68,7 @@ object CapsuleContextBuilder {
      * owns the source [File] objects). Backward compatible: a null [tracker]
      * (default) performs no tracking.
      */
-    fun build(
+    public fun build(
         composite: CompositeContext,
         budget: ChannelBudget = defaultBudget(),
         scenarioSection: String = "",
@@ -108,5 +108,5 @@ object CapsuleContextBuilder {
     }
 
     /** The N0 default token budget (8000 tokens, 40/30/20/10/0). */
-    fun defaultBudget(): ChannelBudget = ChannelBudget()
+    public fun defaultBudget(): ChannelBudget = ChannelBudget()
 }

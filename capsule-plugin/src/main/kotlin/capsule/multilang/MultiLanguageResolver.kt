@@ -10,7 +10,7 @@ import video.kernel.voice.VoiceMapping
  * Holds the [SupportedLanguage] N0 contract (code, name, nativeName, rtl,
  * localeTag) alongside the resolved Piper model + espeak voice for TTS.
  */
-data class ResolvedLanguage(
+public data class ResolvedLanguage(
     val language: SupportedLanguage,
     val piperModel: String,
     val espeakVoice: String,
@@ -27,21 +27,21 @@ data class ResolvedLanguage(
  * [capsule.i18n.CapsuleMessages] (cross-borough convention with
  * `SliderMessages` and `PlantumlMessages`).
  */
-object MultiLanguageResolver {
-    fun resolve(code: String): ResolvedLanguage? {
+public object MultiLanguageResolver {
+    public fun resolve(code: String): ResolvedLanguage? {
         val language = LanguageCatalog.findByCode(code) ?: return null
         val piperModel = VoiceMapping.piperModel(code) ?: return null
         val espeakVoice = VoiceMapping.espeakVoice(code) ?: return null
         return ResolvedLanguage(language, piperModel, espeakVoice)
     }
 
-    fun resolveByPiperModel(model: String): SupportedLanguage? = VoiceMapping.codeByPiperModel(model)?.let { LanguageCatalog.findByCode(it) }
+    public fun resolveByPiperModel(model: String): SupportedLanguage? = VoiceMapping.codeByPiperModel(model)?.let { LanguageCatalog.findByCode(it) }
 
-    fun resolveByEspeakVoice(voice: String): SupportedLanguage? = VoiceMapping.codeByEspeakVoice(voice)?.let { LanguageCatalog.findByCode(it) }
+    public fun resolveByEspeakVoice(voice: String): SupportedLanguage? = VoiceMapping.codeByEspeakVoice(voice)?.let { LanguageCatalog.findByCode(it) }
 
-    fun piperModel(code: String): String? = VoiceMapping.piperModel(code)
+    public fun piperModel(code: String): String? = VoiceMapping.piperModel(code)
 
-    fun espeakVoice(code: String): String? = VoiceMapping.espeakVoice(code)
+    public fun espeakVoice(code: String): String? = VoiceMapping.espeakVoice(code)
 
-    val supportedCodes: Set<String> get() = LanguageCatalog.supportedCodes()
+    public val supportedCodes: Set<String> get() = LanguageCatalog.supportedCodes()
 }

@@ -22,7 +22,7 @@ package capsule.context
  *                         filename fallback. Non-blank by invariant.
  * @property module         `:module:` document attribute, or empty string.
  */
-data class CapsuleScenario(
+public data class CapsuleScenario(
     val objectives: List<String>,
     val duration: String,
     val prerequisites: List<String>,

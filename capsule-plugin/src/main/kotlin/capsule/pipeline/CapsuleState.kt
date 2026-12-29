@@ -31,7 +31,7 @@ package capsule.pipeline
  * @param error            pipeline error message; null unless [stage] is FAILED.
  * @param stage            current [CapsuleStage] — defaults to [CapsuleStage.INITIALIZED].
  */
-data class CapsuleState(
+public data class CapsuleState(
     val deckName: String,
     val language: String,
     val sourceAdoc: String,

@@ -1,16 +1,41 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) — POINTEUR
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 251 TERMINÉE → 252)
+:session: 251
 :borough: Détroit
+:date: 2026-12-29
+:etat: ✅ S-251 — **CNV-21-4 TERMINÉ** : convention gelée `education.cccp.build.quality` (0.0.57) adoptée ; explicit API + warnings-as-errors + ABI + lockfiles ; gates locales VERTS ; CI à consigner ; surface consommateur modifiée ? non.
 
-== Fichier canonique
+== Session 251 — CNV-21-4 : convention `education.cccp.build.quality` (2026-12-29)
 
-Ce fichier racine est **déprécié** (doublon historique, laissé périmé jusqu'à S-199).
-Le fichier canonique de la mission en cours est :
+* `capsule-plugin/build.gradle.kts` : `id("education.cccp.build.quality")` ajouté
+  (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
+* Explicit API strict : 211 fichiers `capsule.*` (1 076 visibilités `public`
+  + 13 types explicites) ; 4 warnings `test` corrigés
+  (`tasks.create` → `tasks.register(...).get()`).
+* `api/capsule-plugin.api` (4 264 lignes), `gradle.lockfile` (595 lignes),
+  `settings-gradle.lockfile` (5 lignes) commités.
+* Gates locales : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` VERTS. Aucun test local, aucun bump, aucune publication.
+* CI manuelle `test.yml` : run à consigner dans le rapport S-251.
+* Rapport `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`.
 
-  `.agents/PROMPT_REPRISE.adoc`
+== Session 250 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` (2026-12-29)
 
-Ne pas éditer ce pointeur : toute mise à jour de mission se fait dans `.agents/PROMPT_REPRISE.adoc`.
+* `capsule-plugin/settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` ; catalogue/BOM `0.0.268`.
+* CI manuelle `test.yml` run `52465432396` **success** (commit `22adcc6`).
+* Rapport `.agents/sessions/250-cnv-21-5-conventions-0.0.57.adoc`.
 
-== Clôture S-246 — Re-pin catalogue 0.0.250
+== Prochaine session (252) — props
 
-Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
-Rapport : `.agents/sessions/246-catalog-0.0.250.adoc`.
+. Consigner le run CI S-251 (ou le relancer si rouge).
+. Train MEMPHIS : déclaration `capsule-plugin 0.0.28` / catalogue 0.0.268
+   (décision pilote, D12) — outillage `workspaceBump` à rétablir.
+. Politique Kotlin vs Gradle : `.agents/` MEMPHIS
+   `CADRAGE_KOTLIN_GRADLE_ALIGNMENT.adoc`.
+. Aucune publication ni bump sans décision pilote (GBL-022 / GBL-017 D12).
+
+== Backlog capsule
+
+**Vide** hors items transverses (train MEMPHIS, politique Kotlin, rollout).

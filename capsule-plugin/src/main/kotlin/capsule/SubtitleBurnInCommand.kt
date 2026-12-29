@@ -23,7 +23,7 @@ import java.io.File
  *
  * `-c:a copy` preserves the audio stream unchanged.
  */
-object SubtitleBurnInCommand {
+public object SubtitleBurnInCommand {
     /**
      * Builds the full FFmpeg argv for subtitle burn-in.
      *
@@ -36,7 +36,7 @@ object SubtitleBurnInCommand {
      * @param ffmpegPath   the ffmpeg executable path
      * @return the argv list (first element is the ffmpeg path)
      */
-    fun buildArgv(
+    public fun buildArgv(
         videoFile: File,
         subtitleFile: File,
         outputFile: File,

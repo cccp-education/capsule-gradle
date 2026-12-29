@@ -9,9 +9,9 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "Filesystem-bound: reads slider output and produces TTS artifacts")
-open class CapsuleScriptTask : DefaultTask() {
+public open class CapsuleScriptTask : DefaultTask() {
     @get:OutputDirectory
-    val outputDir: DirectoryProperty = project.objects.directoryProperty()
+    public val outputDir: DirectoryProperty = project.objects.directoryProperty()
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -27,7 +27,7 @@ open class CapsuleScriptTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val scriptDir = CapsuleFactory.resolveScriptDir(project, capsuleExtension)
         val scripts = CapsuleFactory.readScriptFiles(scriptDir)
 

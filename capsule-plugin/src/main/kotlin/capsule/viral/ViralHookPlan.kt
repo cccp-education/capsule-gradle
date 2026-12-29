@@ -30,7 +30,7 @@ import capsule.feed.SlideSegment
  * @property augmentedContext      prompt-ready N1 context block (may be blank).
  * @property outputPath            destination path (not blank).
  */
-data class ViralHookPlan(
+public data class ViralHookPlan(
     val deckName: String,
     val segments: List<SlideSegment>,
     val language: String,

@@ -14,13 +14,13 @@ import capsule.feed.CapsuleScriptWriter
  * Pure — no Gradle, no LLM, no I/O. An adoc without any speaker-note block
  * yields a blank script (the parser drops slides that cannot be narrated).
  */
-object TtsScriptDeriver {
+public object TtsScriptDeriver {
     /**
      * Derives the TTS script text for [deckName] from the enriched
      * [speakerNotesAdoc]. Returns a blank string when no `[NOTE.speaker]`
      * block is present in the generated content.
      */
-    fun derive(
+    public fun derive(
         speakerNotesAdoc: String,
         deckName: String,
     ): String {

@@ -60,7 +60,7 @@ class PublishCampaignToTikTokTaskTest {
         credentials: Path?,
     ): PublishCampaignToTikTokTask {
         val project = ProjectBuilder.builder().withProjectDir(dir.toFile()).build()
-        return project.tasks.create("tiktok", PublishCampaignToTikTokTask::class.java).apply {
+        return project.tasks.register("tiktok", PublishCampaignToTikTokTask::class.java).get().apply {
             publishEnabled.set(true)
             strict.set(false)
             language.set("fr")

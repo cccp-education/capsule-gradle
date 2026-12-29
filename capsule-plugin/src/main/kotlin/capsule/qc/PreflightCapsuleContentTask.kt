@@ -24,21 +24,21 @@ import org.gradle.work.DisableCachingByDefault
  * ([CapsuleFactory.resolveScriptDir] + [CapsuleFactory.readScriptFiles]).
  */
 @DisableCachingByDefault(because = "Reads script files; the verdict is a cheap function of their content")
-open class PreflightCapsuleContentTask : DefaultTask() {
+public open class PreflightCapsuleContentTask : DefaultTask() {
     /** Master switch — when false, the task is a no-op (opt-in, backward compat). */
     @get:Input
-    val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     /** Maximum characters per speaker note before a `long-note` warning. */
     @get:Input
-    val maxNoteChars: Property<Int> =
+    public val maxNoteChars: Property<Int> =
         project.objects
             .property(Int::class.java)
             .convention(PreflightRules.DEFAULT_MAX_NOTE_CHARS)
 
     /** When true, warnings fail the build too. */
     @get:Input
-    val strict: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val strict: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -50,7 +50,7 @@ open class PreflightCapsuleContentTask : DefaultTask() {
     private var capsuleExtensionCache: CapsuleExtension? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!enabled.get()) {
             logger.lifecycle("CAPSULE PREFLIGHT → skipped (qc.preflightEnabled=false)")
             return

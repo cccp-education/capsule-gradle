@@ -11,7 +11,7 @@ package capsule
  *
  * Pure — no I/O.
  */
-object SubtitleTextNormalizer {
+public object SubtitleTextNormalizer {
     /** Paired emphasis marker (`**bold**`) that must never reach the screen. */
     private const val EMPHASIS = "**"
 
@@ -34,7 +34,7 @@ object SubtitleTextNormalizer {
      *        Populated once the pronunciation lexicon (PRT-01) exists, so a
      *        phonetic spelling written for the voice is not shown verbatim.
      */
-    fun spokenToDisplay(
+    public fun spokenToDisplay(
         text: String,
         reversals: Map<String, String> = emptyMap(),
     ): String {

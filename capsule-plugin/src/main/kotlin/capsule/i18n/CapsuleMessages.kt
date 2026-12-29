@@ -24,7 +24,7 @@ import java.util.ResourceBundle
  * Pattern aligned on [slider.i18n.SliderMessages] and
  * [plantuml.PlantumlMessages] (cross-borough convention).
  */
-object CapsuleMessages {
+public object CapsuleMessages {
     // Namespaced under `capsule/`: slider (and the other cccp plugins) ship their own
     // bundle at the bare `i18n/Messages` path. Two plugins on the same classpath would
     // shadow each other's bundle — whichever jar comes first wins — and the loser blows
@@ -56,7 +56,7 @@ object CapsuleMessages {
     /**
      * Loads the [ResourceBundle] for a given language code.
      */
-    fun forLanguage(code: String): ResourceBundle {
+    public fun forLanguage(code: String): ResourceBundle {
         val locale = localeFor(code)
         return ResourceBundle.getBundle(baseName, locale, utf8Control)
     }
@@ -64,7 +64,7 @@ object CapsuleMessages {
     /**
      * Retrieves a simple message by key.
      */
-    fun get(
+    public fun get(
         key: String,
         language: String = "en",
     ): String {
@@ -75,7 +75,7 @@ object CapsuleMessages {
     /**
      * Retrieves and formats a parameterized message.
      */
-    fun format(
+    public fun format(
         key: String,
         language: String = "en",
         vararg args: Any,
@@ -103,7 +103,7 @@ object CapsuleMessages {
      * CLI `-Pcapsule.language` > `gradle.properties` > DSL `capsule { language }` >
      * default `"en"`.
      */
-    fun resolveLanguage(project: Project): String {
+    public fun resolveLanguage(project: Project): String {
         val cli = project.findProperty("capsule.language") as? String
         if (!cli.isNullOrBlank()) return cli
 

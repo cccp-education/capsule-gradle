@@ -7,9 +7,9 @@ package capsule.viral
  * and an optional [CampaignBundle.thumbnailFile]. This result states whether every
  * referenced asset actually exists on disk.
  */
-sealed class ViralCampaignGateResult {
+public sealed class ViralCampaignGateResult {
     /** Every referenced asset exists. */
-    object Valid : ViralCampaignGateResult()
+    public object Valid : ViralCampaignGateResult()
 
     /**
      * At least one referenced asset is missing.
@@ -17,7 +17,7 @@ sealed class ViralCampaignGateResult {
      * @property missing human-readable descriptors of the missing assets
      *                   (`<language>/<platform> videoFile: <path>`), in bundle order.
      */
-    data class Invalid(
+    public data class Invalid(
         val missing: List<String>,
     ) : ViralCampaignGateResult() {
         init {
@@ -42,7 +42,7 @@ sealed class ViralCampaignGateResult {
  *
  * Pure — no I/O of its own (the existence predicate is injected), no Gradle.
  */
-object ViralCampaignGate {
+public object ViralCampaignGate {
     /**
      * Computes the verdict for [bundles].
      *
@@ -51,7 +51,7 @@ object ViralCampaignGate {
      * @return [ViralCampaignGateResult.Valid] or [ViralCampaignGateResult.Invalid]
      *         listing every missing asset in bundle order.
      */
-    fun verdict(
+    public fun verdict(
         bundles: List<CampaignBundle>,
         exists: (String) -> Boolean,
     ): ViralCampaignGateResult {

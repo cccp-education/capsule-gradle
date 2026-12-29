@@ -29,7 +29,7 @@ package capsule.publish
  * @param publishAt       optional ISO-8601 instant to schedule the publication.
  * @param strict          promote a validation failure / API refusal to a failure.
  */
-data class PublishConfig(
+public data class PublishConfig(
     val enabled: Boolean = false,
     val platform: String = "youtube",
     val credentialsFile: String = "youtube.yaml",

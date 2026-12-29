@@ -48,26 +48,26 @@ import org.gradle.work.DisableCachingByDefault
  *     -Pcapsule.podcast.outputFile=/out/demo.mp3
  */
 @DisableCachingByDefault(because = "Concatenates external MP3 files via ffmpeg, not a pure function of inputs")
-abstract class GenerateCapsulePodcastTask : DefaultTask() {
+public abstract class GenerateCapsulePodcastTask : DefaultTask() {
     /** Per-slide TTS MP3 files (`slide-XX.mp3`) produced by `generateCapsuleVideo`. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val audioFiles: ConfigurableFileCollection
+    public abstract val audioFiles: ConfigurableFileCollection
 
     /** The capsule deck name (resolves default output path convention). */
     @get:Input
-    abstract val deckName: Property<String>
+    public abstract val deckName: Property<String>
 
     /** Output podcast MP3 file. */
     @get:OutputFile
-    abstract val podcastOutput: RegularFileProperty
+    public abstract val podcastOutput: RegularFileProperty
 
     /** Master switch — when false (default), the task is a no-op skip. */
     @get:Input
-    abstract val podcastEnabled: Property<Boolean>
+    public abstract val podcastEnabled: Property<Boolean>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!podcastEnabled.get()) {
             logger.lifecycle("CAPSULE PODCAST → skipped (podcastEnabled=false)")
             return

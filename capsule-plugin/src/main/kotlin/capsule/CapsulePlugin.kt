@@ -5,7 +5,7 @@ import org.gradle.api.Project
 import org.gradle.api.plugins.UnknownPluginException
 import java.io.File
 
-class CapsulePlugin : Plugin<Project> {
+public class CapsulePlugin : Plugin<Project> {
     override fun apply(project: Project) {
         try {
             project.plugins.apply("education.cccp.slider")

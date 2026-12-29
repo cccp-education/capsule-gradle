@@ -15,7 +15,7 @@ package capsule.viral
  *
  * Pure — no Gradle, no I/O.
  */
-object ViralBatchPlanner {
+public object ViralBatchPlanner {
     /**
      * Builds the campaign variant matrix.
      *
@@ -24,7 +24,7 @@ object ViralBatchPlanner {
      * @param duration   short-form duration in [15, 60].
      * @return the ordered, de-duplicated list of variants.
      */
-    fun plan(
+    public fun plan(
         languages: List<String>,
         platforms: List<ViralPlatform>,
         duration: Int,

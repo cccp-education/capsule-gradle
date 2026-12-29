@@ -16,7 +16,7 @@ import video.kernel.segment.VideoSegment
  *
  * Pure — no I/O, no Gradle, no Playwright. Deterministic string transforms.
  */
-object RevealJsDeckHtml {
+public object RevealJsDeckHtml {
     /**
      * Forces the one extracted slide to be visible whatever the deck's own
      * stylesheet does with `.slides section` (reveal.css hides every slide
@@ -67,7 +67,7 @@ object RevealJsDeckHtml {
 """
 
     /** `true` when the deck carries the `data-capsule-slide` marker. */
-    fun hasDataCapsuleSlide(deckHtml: String): Boolean = deckHtml.contains("data-capsule-slide=")
+    public fun hasDataCapsuleSlide(deckHtml: String): Boolean = deckHtml.contains("data-capsule-slide=")
 
     /**
      * Extracts a single slide from a reveal.js deck HTML and produces a
@@ -79,7 +79,7 @@ object RevealJsDeckHtml {
      * @return standalone HTML with only the requested slide, preserving head,
      *         styles and scripts; [deckHtml] unchanged when no slide matches.
      */
-    fun singleSlideHtml(
+    public fun singleSlideHtml(
         deckHtml: String,
         slideIndex: Int,
     ): String {
@@ -133,7 +133,7 @@ object RevealJsDeckHtml {
      * @param markerSuffix optional suffix appended to the script's HTML comment
      *        marker (used by the sequential fallback for diagnosability).
      */
-    fun injectAudioScript(
+    public fun injectAudioScript(
         deckHtml: String,
         markerSuffix: String = "",
     ): String {
@@ -155,7 +155,7 @@ object RevealJsDeckHtml {
      * [audioPathByIndex]. Lines containing a self-closed `<section>` are left
      * untouched (same rule as the original line scan).
      */
-    fun injectDataSlideAudio(
+    public fun injectDataSlideAudio(
         deckHtml: String,
         audioPathByIndex: Map<Int, String>,
     ): String =
@@ -188,7 +188,7 @@ object RevealJsDeckHtml {
      * audio of the matching segment positionally ([orderedAudioPaths] aligned
      * with the deck's sections).
      */
-    fun injectSequentialAudio(
+    public fun injectSequentialAudio(
         deckHtml: String,
         orderedAudioPaths: List<String>,
     ): String {

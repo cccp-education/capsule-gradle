@@ -19,11 +19,11 @@ import com.fasterxml.jackson.databind.node.ObjectNode
  * Pattern: `capsule.pipeline.ContentPlanValidator` (Jackson) — the writer side.
  * Pure — no Gradle, no I/O.
  */
-object CampaignBundleSerializer {
+public object CampaignBundleSerializer {
     private val mapper = ObjectMapper()
 
     /** Serializes [bundle] to a pretty JSON string (deterministic key order). */
-    fun toJson(bundle: CampaignBundle): String = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(bundleNode(bundle))
+    public fun toJson(bundle: CampaignBundle): String = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(bundleNode(bundle))
 
     /**
      * Serializes a whole campaign (ordered list of bundles) to the stable JSON
@@ -31,7 +31,7 @@ object CampaignBundleSerializer {
      * distribution layer (GBL-002) reads. Deterministic, order-preserving;
      * an empty campaign yields `[]`.
      */
-    fun toManifestJson(bundles: List<CampaignBundle>): String {
+    public fun toManifestJson(bundles: List<CampaignBundle>): String {
         val array: ArrayNode = mapper.createArrayNode()
         bundles.forEach { array.add(bundleNode(it)) }
         return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(array)
@@ -45,7 +45,7 @@ object CampaignBundleSerializer {
      *
      * @throws IllegalArgumentException when [json] is not a JSON array.
      */
-    fun parseManifest(json: String): List<CampaignBundle> {
+    public fun parseManifest(json: String): List<CampaignBundle> {
         val root = mapper.readTree(json)
         require(root.isArray) { "viral-campaign.json must be a JSON array, got: ${root.nodeType}" }
         return root.map { node ->

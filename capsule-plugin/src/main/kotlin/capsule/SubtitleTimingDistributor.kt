@@ -11,14 +11,14 @@ package capsule
  *
  * Pure — no I/O.
  */
-object SubtitleTimingDistributor {
+public object SubtitleTimingDistributor {
     /**
      * @param cartons  the cartons in order (each non-empty).
      * @param start    the take's start time in seconds (>= 0).
      * @param duration the take's duration in seconds (>= 0).
      * @return one closed range per carton, contiguous and covering the take.
      */
-    fun distribute(
+    public fun distribute(
         cartons: List<String>,
         start: Double,
         duration: Double,

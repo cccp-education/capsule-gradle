@@ -12,7 +12,7 @@ import java.security.MessageDigest
  *
  * Pure — no I/O, no Gradle.
  */
-object PronunciationLexicon {
+public object PronunciationLexicon {
     /** Symbol → spoken word, applied to the voice track. */
     private val SYMBOLS: Map<String, String> =
         linkedMapOf(
@@ -35,7 +35,7 @@ object PronunciationLexicon {
      * spelled, whitespace collapsed. When nothing applies, the input is returned
      * trimmed (idempotent on already-spoken text without acronyms).
      */
-    fun spoken(display: String): String {
+    public fun spoken(display: String): String {
         var out = display
         for ((symbol, word) in SYMBOLS) {
             out = out.replace(symbol, " $word ")
@@ -49,14 +49,14 @@ object PronunciationLexicon {
      * `SubtitleTextNormalizer.spokenToDisplay`, so a pronunciation spelling is
      * never shown verbatim. Spelled acronyms are re-collected there already.
      */
-    fun reversals(): Map<String, String> = SYMBOLS.entries.associate { (symbol, word) -> word to symbol }
+    public fun reversals(): Map<String, String> = SYMBOLS.entries.associate { (symbol, word) -> word to symbol }
 
     /**
      * A short, stable content key of [spoken] (first 8 hex chars of its SHA-256).
      * Used to index the TTS cache on the **spoken** text: editing a pronunciation
      * invalidates only the affected takes.
      */
-    fun cacheKey(spoken: String): String {
+    public fun cacheKey(spoken: String): String {
         val digest = MessageDigest.getInstance("SHA-256").digest(spoken.toByteArray(Charsets.UTF_8))
         return digest.take(4).joinToString("") { byte -> "%02x".format(byte) }
     }

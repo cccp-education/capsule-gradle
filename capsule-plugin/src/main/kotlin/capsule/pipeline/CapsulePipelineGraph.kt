@@ -33,20 +33,20 @@ import codebase.koog.pipeline.pipelineGraph
  * @param llm           the LLM provider (production: adapter on codebase's
  *                      `LlmBuildService`; tests: a fake).
  */
-class CapsulePipelineGraph(
+public class CapsulePipelineGraph(
     promptBuilder: CapsulePromptBuilder,
     llm: CapsuleLlm,
 ) {
     private val delegate = pipelineGraph(CapsulePipelineDefinition(promptBuilder, llm))
 
-    val graph: AIAgentGraphStrategy<CapsuleState, CapsuleState> = delegate.graph
+    public val graph: AIAgentGraphStrategy<CapsuleState, CapsuleState> = delegate.graph
 
     /**
      * Runs the pipeline sequentially from [initialState] to a final
      * [CapsuleState]. Each node is wrapped in try/catch; failures surface as
      * [CapsuleStage.FAILED] with a non-null [CapsuleState.error].
      */
-    fun execute(initialState: CapsuleState): CapsuleState = delegate.execute(initialState)
+    public fun execute(initialState: CapsuleState): CapsuleState = delegate.execute(initialState)
 
-    fun asMermaidDiagram(): String = delegate.asMermaidDiagram()
+    public fun asMermaidDiagram(): String = delegate.asMermaidDiagram()
 }

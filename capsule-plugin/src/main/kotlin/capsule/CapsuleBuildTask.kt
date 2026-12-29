@@ -16,9 +16,9 @@ import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicInteger
 
 @DisableCachingByDefault(because = "Filesystem-bound: reads script files and writes TTS placeholder audio")
-open class CapsuleBuildTask : DefaultTask() {
+public open class CapsuleBuildTask : DefaultTask() {
     @get:OutputDirectory
-    val outputDir: DirectoryProperty = project.objects.directoryProperty()
+    public val outputDir: DirectoryProperty = project.objects.directoryProperty()
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -131,7 +131,7 @@ open class CapsuleBuildTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val scriptDir = CapsuleFactory.resolveScriptDir(project, capsuleExtension)
         val scripts = CapsuleFactory.readScriptFiles(scriptDir)
 
@@ -273,8 +273,8 @@ open class CapsuleBuildTask : DefaultTask() {
         File(ttsFile.parentFile, ttsFile.name + CACHE_KEY_SUFFIX).writeText(cacheKey)
     }
 
-    companion object {
+    public companion object {
         /** PRT-01 — sidecar suffix holding the spoken-text cache key. */
-        const val CACHE_KEY_SUFFIX: String = ".key"
+        public const val CACHE_KEY_SUFFIX: String = ".key"
     }
 }

@@ -19,7 +19,7 @@ package capsule.viral
  * - US-2: the video is the rendered vertical (path supplied per variant);
  * - US-10: the output is the [CampaignBundle] contract for GBL-002.
  */
-object ViralCampaignAssembler {
+public object ViralCampaignAssembler {
     /**
      * Assembles the campaign bundles.
      *
@@ -33,7 +33,7 @@ object ViralCampaignAssembler {
      * @param subtitleFor   maps a variant id to the karaoke caption path (may return blank).
      * @return one [CampaignBundle] per variant, in variant order.
      */
-    fun assemble(
+    public fun assemble(
         storyboard: ViralStoryboard,
         variants: List<ViralVariant>,
         hook: ViralHook?,

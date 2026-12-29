@@ -49,7 +49,7 @@ class AggregateCampaignAnalyticsTaskTest {
 
         val project = ProjectBuilder.builder().withProjectDir(dir.toFile()).build()
         val task =
-            project.tasks.create("analytics", AggregateCampaignAnalyticsTask::class.java).apply {
+            project.tasks.register("analytics", AggregateCampaignAnalyticsTask::class.java).get().apply {
                 reportFiles.from(listOf(tiktok.toFile(), batch.toFile(), calendar.toFile()))
                 outputFile.set(dir.resolve("out/campaign-analytics.json").toFile())
             }

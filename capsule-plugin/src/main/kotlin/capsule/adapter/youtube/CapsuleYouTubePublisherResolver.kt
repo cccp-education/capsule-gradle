@@ -21,10 +21,10 @@ import java.io.File
  * 4. credentials incomplete for upload      → [DisabledVideoPublisher]
  * 5. otherwise                              → [YouTubeDataApiPublisher]
  */
-object CapsuleYouTubePublisherResolver {
-    const val YOUTUBE_PLATFORM: String = "youtube"
+public object CapsuleYouTubePublisherResolver {
+    public const val YOUTUBE_PLATFORM: String = "youtube"
 
-    fun resolve(
+    public fun resolve(
         enabled: Boolean,
         platform: String,
         credentialsFile: File,

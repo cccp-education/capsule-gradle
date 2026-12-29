@@ -14,7 +14,7 @@ import java.io.File
  * - NoOpSubtitleBurnInService produces placeholder for testing
  * - Factory: CapsuleFactory.resolveSubtitleBurnInService(ffmpegPath)
  */
-interface SubtitleBurnInService {
+public interface SubtitleBurnInService {
     /**
      * Burns [subtitleFile] (SRT or VTT) into [videoFile] (WebM) and writes
      * the result to [outputFile].
@@ -22,20 +22,20 @@ interface SubtitleBurnInService {
      * @return the output [File] with hard-burned subtitles
      * @throws BurnInException if burn-in fails
      */
-    fun burnIn(
+    public fun burnIn(
         videoFile: File,
         subtitleFile: File,
         outputFile: File,
     ): File
 
     /** Returns true if the service is available (e.g. ffmpeg found) */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Returns the service name for logging */
-    fun name(): String
+    public fun name(): String
 }
 
-class SubtitleBurnInServiceImpl(
+public class SubtitleBurnInServiceImpl(
     private val ffmpegPath: String = "ffmpeg",
     private val style: SubtitleBurnInStyle = SubtitleBurnInStyle(),
 ) : SubtitleBurnInService {
@@ -88,7 +88,7 @@ class SubtitleBurnInServiceImpl(
     }
 }
 
-class NoOpSubtitleBurnInService : SubtitleBurnInService {
+public class NoOpSubtitleBurnInService : SubtitleBurnInService {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-burnin"
@@ -110,6 +110,6 @@ class NoOpSubtitleBurnInService : SubtitleBurnInService {
     }
 }
 
-class BurnInException(
+public class BurnInException(
     message: String,
 ) : RuntimeException(message)

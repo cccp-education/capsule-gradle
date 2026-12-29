@@ -17,7 +17,7 @@ import java.io.File
  * ([FormatConversion.convertIfNeeded]) decides whether to call [convertToMp4]
  * based on the existing MP4's probed duration.
  */
-interface VideoFormatConverter {
+public interface VideoFormatConverter {
     /**
      * Transcodes [webmFile] (WebM) to [mp4File] (MP4/H.264).
      *
@@ -25,23 +25,23 @@ interface VideoFormatConverter {
      *         (NoOp fallback, ffmpeg failure, missing input). On `false`, the
      *         caller keeps the WebM intermediate (degraded mode).
      */
-    fun convertToMp4(
+    public fun convertToMp4(
         webmFile: File,
         mp4File: File,
     ): Boolean
 
     /** Returns true if ffmpeg is available at the configured path. */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Returns the converter name for logging. */
-    fun name(): String
+    public fun name(): String
 }
 
 /**
  * FFmpeg-backed implementation. Uses libx264 + AAC + faststart for
  * LMS/YouTube/OF compatibility.
  */
-class VideoFormatConverterImpl(
+public class VideoFormatConverterImpl(
     private val ffmpegPath: String = "ffmpeg",
     private val bt709: Boolean = false,
 ) : VideoFormatConverter {
@@ -82,7 +82,7 @@ class VideoFormatConverterImpl(
  * No-op fallback. Returns `false` from [convertToMp4] so the caller keeps
  * the WebM intermediate (degraded mode, backward compatibility).
  */
-class NoOpVideoFormatConverter : VideoFormatConverter {
+public class NoOpVideoFormatConverter : VideoFormatConverter {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-format"

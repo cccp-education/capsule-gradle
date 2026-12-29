@@ -17,7 +17,7 @@ import java.io.File
  * - Throws [AudioPostException] only on unrecoverable ffmpeg failures
  *   (non-zero exit with an existing input — pattern [capsule.BurnInException]).
  */
-class AudioPostProcessorImpl(
+public class AudioPostProcessorImpl(
     private val ffmpegPath: String = "ffmpeg",
 ) : AudioPostProcessor {
     private val logger = Logging.getLogger(AudioPostProcessorImpl::class.java)
@@ -120,7 +120,7 @@ class AudioPostProcessorImpl(
  * `process()` returns `false` so the caller keeps the original video
  * (degraded mode, backward compatibility — no real audio post in tests).
  */
-class NoOpAudioPostProcessor : AudioPostProcessor {
+public class NoOpAudioPostProcessor : AudioPostProcessor {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-audio-post"

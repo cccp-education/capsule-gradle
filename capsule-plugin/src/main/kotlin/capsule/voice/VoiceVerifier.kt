@@ -14,7 +14,7 @@ import java.io.File
  * @param expectedText the narration that was meant to be spoken.
  * @param audioFile    the synthesised `slide-NN.mp3` to transcribe.
  */
-data class VoiceTake(
+public data class VoiceTake(
     val deckName: String,
     val slideIndex: Int,
     val expectedText: String,
@@ -30,7 +30,7 @@ data class VoiceTake(
  * @param snrDb         background headroom in dB, or `null` when not measured.
  * @param verdict       the take verdict ([VoiceVerdict]).
  */
-data class TakeVerification(
+public data class TakeVerification(
     val deckName: String,
     val slideIndex: Int,
     val audioFile: String,
@@ -50,7 +50,7 @@ data class TakeVerification(
  * @param takes    per-slide verifications, in input order.
  * @param thresholds the thresholds the report was produced against.
  */
-data class VoiceReport(
+public data class VoiceReport(
     val degraded: Boolean,
     val takes: List<TakeVerification>,
     val thresholds: VoiceThresholds,
@@ -74,12 +74,12 @@ data class VoiceReport(
  * caller decides whether an ASR-less run is a degraded report
  * ([degraded]) or, under `strictMode`, a build failure.
  */
-object VoiceVerifier {
+public object VoiceVerifier {
     /** Whole-report reason: the ASR binary is not available. */
-    const val REASON_ASR_UNAVAILABLE: String = "asr-unavailable"
+    public const val REASON_ASR_UNAVAILABLE: String = "asr-unavailable"
 
     /** Per-take reason: recognition failed on this audio. */
-    const val REASON_ASR_ERROR: String = "asr-error"
+    public const val REASON_ASR_ERROR: String = "asr-error"
 
     /**
      * Verifies every [take] against [thresholds].
@@ -91,7 +91,7 @@ object VoiceVerifier {
      * @param envelopeProvider per-frame RMS provider, or a provider returning
      *        `null` when the envelope cannot be extracted (SNR then skipped).
      */
-    fun verify(
+    public fun verify(
         takes: List<VoiceTake>,
         recognizer: SpeechRecognizer,
         thresholds: VoiceThresholds,
@@ -150,7 +150,7 @@ object VoiceVerifier {
      * @param envelopeProvider per-frame RMS provider, or `null` when the
      *        envelope cannot be extracted (the silence check is then skipped).
      */
-    fun degraded(
+    public fun degraded(
         takes: List<VoiceTake>,
         thresholds: VoiceThresholds,
         reason: String = REASON_ASR_UNAVAILABLE,

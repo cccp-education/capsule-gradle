@@ -1,0 +1,63 @@
+= Cadrage CNV-21-4 — Adoption de la convention gelée `education.cccp.build.quality`
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (S-251)
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: capsule-gradle (Détroit)
+:plugin: capsule-plugin
+:pilotes: bureau-gradle (session 009), document-gradle (session 347), slider-gradle (session 174)
+
+== Contexte
+
+Le borough `capsule-gradle` a adopté en session 250 le settings plugin
+`education.cccp.build.workspace` (conventions `0.0.57`, catalogue `0.0.268`) et
+déclare ses plugins conventions sans version. La convention gelée
+`education.cccp.build.quality` (CNV-21-4, conventions `0.0.57`) n'est pas encore
+appliquée : le build ne porte ni `allWarningsAsErrors`, ni explicit API strict,
+ni validation ABI, ni dependency locking.
+
+Les pilotes `bureau-gradle` (session 009), `document-gradle` (session 347) et
+`slider-gradle` (session 174) ont livré le patron : ajout de
+`id("education.cccp.build.quality")` dans `plugins {}`, correction de l'explicit
+API, génération de `api/*.api` (`updateKotlinAbi`) et des lockfiles
+(`dependencies --write-locks` + `settings-gradle.lockfile`).
+
+`capsule-plugin` est un borough volumineux (221 fichiers `src/main/kotlin`,
+paquet `capsule.*`) : le travail explicit API est mécanique (visibilité `public`
+et types explicites sur les déclarations publiques) et sans changement de
+comportement.
+
+== Objectif
+
+. Ajouter `id("education.cccp.build.quality")` dans
+  `capsule-plugin/build.gradle.kts` (`plugins {}`) — la convention active
+  `allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()` et `dependencyLocking.lockAllConfigurations()`.
+. Corriger l'explicit API strict sur `src/main/kotlin` (221 fichiers `capsule.*`) :
+  visibilité `public` explicite et types de retour / types de propriété
+  explicites. Comportement identique.
+. Corriger tous les warnings (`allWarningsAsErrors` sur toutes les compilations
+  Kotlin : `main`, `test`, `functionalTest`).
+. Générer `api/capsule-plugin.api` via `./gradlew updateKotlinAbi` et le
+  commiter.
+. Générer `gradle.lockfile` et `settings-gradle.lockfile` via
+  `./gradlew dependencies --write-locks` (et `help --write-locks` si nécessaire).
+. Préserver les gardes locales existantes (aucune modification de surface).
+. Vérifs locales (Local = Build, AUCUN test local) : `compileKotlin`,
+  `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` VERTS.
+. Déclencher la CI manuelle `test.yml` (`workflow_dispatch`, input `note`) et
+  consigner le run.
+. Clôture session 251 (8 étapes) : rapport
+  `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`, `PROMPT_REPRISE.adoc`,
+  `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/TEST_COVERAGE_ANALYSIS.adoc`, archive mensuelle, backlog synchronisé,
+  ligne « surface consommateur modifiée ? non ».
+. Commit/push conventionnel autorisé (repo public) ; aucun bump/publication/tag.
+
+== Critères d'acceptation
+
+* `education.cccp.build.quality` appliquée, compiles + ktlint + `validatePlugins`
+  + `checkKotlinAbi` VERTS.
+* `api/capsule-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
+* Aucun test local exécuté ; zéro secret ; aucun bump/publication/tag.
+* CI manuelle verte, arbre propre.

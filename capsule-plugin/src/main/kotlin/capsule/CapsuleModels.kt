@@ -6,13 +6,13 @@ import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import javax.inject.Inject
 
-open class CapsuleExtension
+public open class CapsuleExtension
     @Inject
     constructor(
         objects: ObjectFactory,
     ) {
         /** Path to the capsule-context.yml configuration file. Defaults to "capsule-context.yml" in the project root. */
-        val configPath: Property<String> =
+        public val configPath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("capsule-context.yml")
@@ -23,260 +23,260 @@ open class CapsuleExtension
          * `fish-audio` member of [CapsuleConfig]. Defaults to "fish.yaml" in the
          * project root; absent → the `fish` engine is unavailable (degraded).
          */
-        val fishAudioConfigPath: Property<String> =
+        public val fishAudioConfigPath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("fish.yaml")
 
         /** Active UI language for task descriptions and log messages. Defaults to "en". */
-        val language: Property<String> =
+        public val language: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("en")
 
         /** CAP-CR3-2 — strict mode: fail build instead of NoOp fallback when a tool is missing. Defaults to false. */
-        val strictMode: Property<Boolean> =
+        public val strictMode: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-DOCCONTEXT-1 — glob patterns for documentary corpus feeding the Docs channel. Defaults to empty. */
-        val docsGlobs: ListProperty<String> =
+        public val docsGlobs: ListProperty<String> =
             objects
                 .listProperty(String::class.java)
                 .convention(emptyList())
 
         /** CAP-SCENARIO-3 — path to a pedagogical scenario directory (metadata.json + .adoc) or direct .adoc. Defaults to empty. */
-        val scenarioFile: Property<String> =
+        public val scenarioFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-GLOSSARY-2 — path to a glossary AsciiDoc file (`== Glossary` section + `- term: definition` bullets). Defaults to empty. */
-        val glossaryFile: Property<String> =
+        public val glossaryFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
-        val ttsEngine: Property<String> =
+        public val ttsEngine: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("piper")
 
-        val ttsVoice: Property<String> =
+        public val ttsVoice: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("fr_FR-siwis-medium")
 
-        val piperExecutablePath: Property<String> =
+        public val piperExecutablePath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("piper")
 
-        val ttsFallbackEnabled: Property<Boolean> =
+        public val ttsFallbackEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(true)
 
-        val outputDir: Property<String> =
+        public val outputDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("capsule")
 
-        val sliderScriptDir: Property<String> =
+        public val sliderScriptDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("capsule")
 
-        val viewportWidth: Property<Int> =
+        public val viewportWidth: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(1408)
 
-        val viewportHeight: Property<Int> =
+        public val viewportHeight: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(792)
 
-        val playwrightTimeout: Property<Double> =
+        public val playwrightTimeout: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(120_000.0)
 
-        val chromiumExecutablePath: Property<String> =
+        public val chromiumExecutablePath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
-        val deckSourceDir: Property<String> =
+        public val deckSourceDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("docs/asciidocRevealJs")
 
         /** CAP-CR3-4 — path to slider's build output directory (fallback for script/deck resolution). */
-        val sliderBuildDir: Property<String> =
+        public val sliderBuildDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
-        val ffmpegExecutablePath: Property<String> =
+        public val ffmpegExecutablePath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("ffmpeg")
 
-        val distribOutputWidth: Property<Int> =
+        public val distribOutputWidth: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(1080)
 
-        val distribOutputHeight: Property<Int> =
+        public val distribOutputHeight: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(1920)
 
-        val compositeContextOutputFile: Property<String> =
+        public val compositeContextOutputFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("capsule/capsule-context.json")
 
-        val slideDurationSeconds: Property<Double> =
+        public val slideDurationSeconds: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(5.0)
 
-        val espeakVoice: Property<String> =
+        public val espeakVoice: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("fr")
 
-        val espeakSpeed: Property<Int> =
+        public val espeakSpeed: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(150)
 
-        val ttsLanguage: Property<String> =
+        public val ttsLanguage: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("fr")
 
         /** PRT-01 — `true` to speak the "dit/lu" pronunciation form and key the TTS cache on the spoken text. Defaults to false. */
-        val ttsPronunciationEnabled: Property<Boolean> =
+        public val ttsPronunciationEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-FISH-AUDIO — cloned voice id (`reference_id`) for the `fish` engine. Defaults to empty (required by fish). */
-        val ttsFishVoice: Property<String> =
+        public val ttsFishVoice: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-FISH-AUDIO — the Fish model header. Defaults to `speech-1.6`. */
-        val ttsFishModel: Property<String> =
+        public val ttsFishModel: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("speech-1.6")
 
         /** CAP-FISH-AUDIO — the requested container. Defaults to `wav`. */
-        val ttsFishFormat: Property<String> =
+        public val ttsFishFormat: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("wav")
 
         /** CAP-FISH-AUDIO — sampling temperature. Defaults to 0.85. */
-        val ttsFishTemperature: Property<Double> =
+        public val ttsFishTemperature: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(0.85)
 
         /** CAP-FISH-AUDIO — nucleus sampling (`top_p`). Defaults to 0.88. */
-        val ttsFishTopP: Property<Double> =
+        public val ttsFishTopP: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(0.88)
 
         /** CAP-FISH-AUDIO — the Fish Audio TTS endpoint. Defaults to `https://api.fish.audio/v1/tts`. */
-        val ttsFishEndpoint: Property<String> =
+        public val ttsFishEndpoint: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("https://api.fish.audio/v1/tts")
 
-        val manimExecutablePath: Property<String> =
+        public val manimExecutablePath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("manim")
 
-        val manimQuality: Property<String> =
+        public val manimQuality: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("l")
 
-        val manimScriptsDir: Property<String> =
+        public val manimScriptsDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("src/manim")
 
-        val manimOutputDir: Property<String> =
+        public val manimOutputDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("build/capsule/manim")
 
-        val manimParallelRender: Property<Boolean> =
+        public val manimParallelRender: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
-        val manimParallelRenderThreads: Property<Int> =
+        public val manimParallelRenderThreads: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(4)
 
-        val parallelCaptureEnabled: Property<Boolean> =
+        public val parallelCaptureEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
-        val parallelCaptureThreads: Property<Int> =
+        public val parallelCaptureThreads: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(4)
 
-        val captureTimeoutMinutes: Property<Int> =
+        public val captureTimeoutMinutes: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(5)
 
-        val subtitleEnabled: Property<Boolean> =
+        public val subtitleEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
-        val subtitleFormat: Property<String> =
+        public val subtitleFormat: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("srt")
 
-        val subtitleBurnIn: Property<Boolean> =
+        public val subtitleBurnIn: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
-        val subtitleBurnInFontSize: Property<Int> =
+        public val subtitleBurnInFontSize: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(24)
 
-        val subtitleBurnInFontColor: Property<String> =
+        public val subtitleBurnInFontColor: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("&H00FFFFFF")
 
-        val subtitleBurnInOutlineColor: Property<String> =
+        public val subtitleBurnInOutlineColor: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("&H00000000")
 
-        val subtitleBurnInPosition: Property<String> =
+        public val subtitleBurnInPosition: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("bottom")
@@ -286,13 +286,13 @@ open class CapsuleExtension
          * (cues) instead of one cue per slide, with the slide duration distributed
          * across them proportionally. Defaults to false (backward compat).
          */
-        val subtitleCartonsEnabled: Property<Boolean> =
+        public val subtitleCartonsEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** PRT-03 — maximum characters per subtitle carton. Defaults to 42. */
-        val subtitleMaxChars: Property<Int> =
+        public val subtitleMaxChars: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(42)
@@ -302,54 +302,54 @@ open class CapsuleExtension
          * signature is unchanged AND the file still decodes. Defaults to false
          * (opt-in — a re-capture always happens unless explicitly enabled).
          */
-        val reuseCapturedVideoEnabled: Property<Boolean> =
+        public val reuseCapturedVideoEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-CR3-3 — capture strategy: PLAYWRIGHT (real-time recording) or SCREENSHOT (PNG+FFmpeg per slide). Defaults to PLAYWRIGHT. */
-        val captureStrategy: Property<CaptureStrategy> =
+        public val captureStrategy: Property<CaptureStrategy> =
             objects
                 .property(CaptureStrategy::class.java)
                 .convention(CaptureStrategy.PLAYWRIGHT)
 
         /** Groovy DSL helper: accepts a case-insensitive string ("playwright" / "screenshot" / "remotion"). */
-        fun captureStrategy(value: String) {
+        public fun captureStrategy(value: String) {
             captureStrategy.set(CaptureStrategy.fromString(value))
         }
 
         /** CAP-ANIM — where the bundled Remotion composition is materialised, under the build dir. */
-        val remotionProjectDir: Property<String> =
+        public val remotionProjectDir: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("capsule/remotion")
 
         /** CAP-ANIM — the `node` binary driving the Remotion render. */
-        val remotionNodeExecutablePath: Property<String> =
+        public val remotionNodeExecutablePath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("node")
 
         /** CAP-ANIM — how many frames Remotion renders in parallel (its multi-core knob). */
-        val remotionConcurrency: Property<Int> =
+        public val remotionConcurrency: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(4)
 
         /** CAP-ANIM — frame rate of the animated render. */
-        val remotionFps: Property<Int> =
+        public val remotionFps: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(30)
 
         /** CAP-MP4 — output format: WEBM (default), MP4 (H.264 transcode), or BOTH. Defaults to WEBM. */
-        val outputFormat: Property<OutputFormat> =
+        public val outputFormat: Property<OutputFormat> =
             objects
                 .property(OutputFormat::class.java)
                 .convention(OutputFormat.WEBM)
 
         /** Groovy DSL helper: accepts a case-insensitive string ("webm" / "mp4" / "both"). */
-        fun outputFormat(value: String) {
+        public fun outputFormat(value: String) {
             outputFormat.set(OutputFormat.fromString(value))
         }
 
@@ -358,19 +358,19 @@ open class CapsuleExtension
          * `-color_primaries bt709 -color_trc bt709 -colorspace bt709`). Opt-in,
          * defaults to false (backward compat — argv unchanged when disabled).
          */
-        val outputBt709: Property<Boolean> =
+        public val outputBt709: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-CR3-1 — duration validation: probe video duration and compare to audio sum. Defaults to false. */
-        val durationValidationEnabled: Property<Boolean> =
+        public val durationValidationEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-CR3-1 — tolerance in seconds for duration validation. Defaults to 2.0. */
-        val durationValidationToleranceSecs: Property<Double> =
+        public val durationValidationToleranceSecs: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(2.0)
@@ -380,7 +380,7 @@ open class CapsuleExtension
          * merely exist with a plausible duration. Defaults to false (opt-in, backward
          * compat). See `.agents` / the prepa code-review PRT-04.
          */
-        val integrityValidationEnabled: Property<Boolean> =
+        public val integrityValidationEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
@@ -389,43 +389,43 @@ open class CapsuleExtension
          * PRT-05 — `true` to run the content pre-flight (`preflightCapsuleContent`)
          * before any metered TTS synthesis. Defaults to false (opt-in).
          */
-        val qcPreflightEnabled: Property<Boolean> =
+        public val qcPreflightEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** PRT-05 — maximum characters per speaker note before a `long-note` warning. Defaults to 500. */
-        val qcMaxNoteChars: Property<Int> =
+        public val qcMaxNoteChars: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(500)
 
         /** PRT-08 — `true` to render the visual QC boards (`renderQcBoards`). Defaults to false (opt-in). */
-        val qcBoardsEnabled: Property<Boolean> =
+        public val qcBoardsEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-AUDIO — `true` to mix background music under the voice track. Defaults to false (opt-in). */
-        val audioPostBgmEnabled: Property<Boolean> =
+        public val audioPostBgmEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-AUDIO — path to the BGM audio file. Defaults to empty (no BGM). */
-        val audioPostBgmFile: Property<String> =
+        public val audioPostBgmFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-AUDIO — BGM level in dB. Defaults to -18.0 (music bed under voice). */
-        val audioPostBgmLevel: Property<Double> =
+        public val audioPostBgmLevel: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(-18.0)
 
         /** CAP-AUDIO — target loudness in LUFS (EBU R128). Defaults to -16.0 (streaming web). */
-        val audioPostLoudnessTarget: Property<Double> =
+        public val audioPostLoudnessTarget: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(-16.0)
@@ -435,13 +435,13 @@ open class CapsuleExtension
          * Defaults to `true`: a capsule without normalization sounds quiet. Set
          * `false` to opt out (e.g. a downstream chain that normalizes itself).
          */
-        val audioPostLoudnessNormalizationEnabled: Property<Boolean> =
+        public val audioPostLoudnessNormalizationEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(true)
 
         /** CAP-AUDIO — `true` to lower BGM when voice speaks (sidechain compression). Defaults to false. */
-        val audioPostDuckingEnabled: Property<Boolean> =
+        public val audioPostDuckingEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
@@ -451,192 +451,192 @@ open class CapsuleExtension
          * exact) instead of a single approximate pass. Single-input (no BGM) only.
          * Defaults to false (backward compat).
          */
-        val audioPostTwoPassLoudnessEnabled: Property<Boolean> =
+        public val audioPostTwoPassLoudnessEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** HF-MUSIC-LIBRARY US-6 — path to a `music-library.json` manifest (BGM resolved from the library). Defaults to empty (disabled). */
-        val audioPostBgmLibraryFile: Property<String> =
+        public val audioPostBgmLibraryFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** HF-MUSIC-LIBRARY US-6 — library track id to resolve as BGM. Defaults to empty. */
-        val audioPostBgmTrack: Property<String> =
+        public val audioPostBgmTrack: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** HF-MUSIC-LIBRARY US-6 — library mood to resolve when no track id is set. Defaults to empty. */
-        val audioPostBgmMood: Property<String> =
+        public val audioPostBgmMood: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-AUDIODESC — `true` to mix an audio description under the narration. Defaults to false (opt-in). */
-        val a11yAudioDescriptionEnabled: Property<Boolean> =
+        public val a11yAudioDescriptionEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-AUDIODESC — explicit description script (`durée | texte`). Defaults to empty. */
-        val a11yAudioDescriptionFile: Property<String> =
+        public val a11yAudioDescriptionFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-AUDIODESC — description level in dB under the narration. Defaults to -6.0. */
-        val a11yAudioDescriptionLevelDb: Property<Double> =
+        public val a11yAudioDescriptionLevelDb: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(-6.0)
 
         /** CAP-TRANSCRIPT — `true` to generate an AsciiDoc transcript article from the capsule. Defaults to false (opt-in). */
-        val transcriptEnabled: Property<Boolean> =
+        public val transcriptEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-TRANSCRIPT — generation strategy: TEMPLATE (default, deterministic, no LLM) or LLM (enrichment via LlmBuildService). */
-        val transcriptStrategy: Property<TranscriptStrategy> =
+        public val transcriptStrategy: Property<TranscriptStrategy> =
             objects
                 .property(TranscriptStrategy::class.java)
                 .convention(TranscriptStrategy.TEMPLATE)
 
         /** Groovy DSL helper: accepts a case-insensitive string ("template" / "llm"). */
-        fun transcriptStrategy(value: String) {
+        public fun transcriptStrategy(value: String) {
             transcriptStrategy.set(TranscriptStrategy.fromString(value))
         }
 
         /** CAP-PODCAST — `true` to concatenate per-slide MP3s into a podcast MP3. Defaults to false (opt-in). */
-        val podcastEnabled: Property<Boolean> =
+        public val podcastEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-PODCAST — output path for the podcast MP3. Defaults to empty (task resolves a default under build/capsule/). */
-        val podcastOutputFile: Property<String> =
+        public val podcastOutputFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-PREVIEW — dry-run mode: capture PNG screenshots only, skip FFmpeg encode/concat/video/audio. Defaults to false. */
-        val previewOnly: Property<Boolean> =
+        public val previewOnly: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-CHAPITRE — `true` to generate Matroska chapter metadata and optional intro/outro cards. Defaults to false (opt-in). */
-        val chaptersEnabled: Property<Boolean> =
+        public val chaptersEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-CHAPITRE — custom text for the intro card title (default `""` — uses deck name). */
-        val chaptersIntroText: Property<String> =
+        public val chaptersIntroText: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-CHAPITRE — custom text for the outro card title (default `""` — uses "Thank you"). */
-        val chaptersOutroText: Property<String> =
+        public val chaptersOutroText: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-VIRAL — `true` to enable viral campaign generation (short-form vertical). Defaults to false (opt-in). */
-        val viralEnabled: Property<Boolean> =
+        public val viralEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-VIRAL — target platform preset (`YOUTUBE_SHORT`/`TIKTOK`/`REELS`). Defaults to `TIKTOK`. */
-        val viralPlatform: Property<String> =
+        public val viralPlatform: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("TIKTOK")
 
         /** CAP-VIRAL — target video duration in seconds (coerced to 15-60 s). Defaults to 30. */
-        val viralTargetDurationSeconds: Property<Int> =
+        public val viralTargetDurationSeconds: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(30)
 
         /** CAP-VIRAL — opening 3-second hook / message angle. Defaults to empty. */
-        val viralHook: Property<String> =
+        public val viralHook: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-VIRAL — closing call-to-action. Defaults to empty. */
-        val viralCta: Property<String> =
+        public val viralCta: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-VIRAL — when `true`, no video is rendered before a validated storyboard exists. Defaults to true (editorial gate). */
-        val viralStoryboardRequired: Property<Boolean> =
+        public val viralStoryboardRequired: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(true)
 
         /** CAP-VIRAL — path to the storyboard AsciiDoc. Defaults to empty (resolved per campaign). */
-        val viralStoryboardFile: Property<String> =
+        public val viralStoryboardFile: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-VIRAL — batch languages (CSV via `-Pcapsule.viral.languages`; default = deck language). */
-        val viralLanguages: ListProperty<String> = objects.listProperty(String::class.java)
+        public val viralLanguages: ListProperty<String> = objects.listProperty(String::class.java)
 
         /** CAP-VIRAL — batch platforms (CSV via `-Pcapsule.viral.platforms`; default = configured preset). */
-        val viralPlatforms: ListProperty<String> = objects.listProperty(String::class.java)
+        public val viralPlatforms: ListProperty<String> = objects.listProperty(String::class.java)
 
         /** CAP-QC-VOICE US-2 — `true` to run the voice-quality QC (`verifyCapsuleVoice`). Defaults to false (opt-in). */
-        val voiceVerifyEnabled: Property<Boolean> =
+        public val voiceVerifyEnabled: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
 
         /** CAP-QC-VOICE US-2 — word error rate ceiling accepted before a take fails. Defaults to 0.15. */
-        val voiceMaxWordErrorRate: Property<Double> =
+        public val voiceMaxWordErrorRate: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(0.15)
 
         /** CAP-QC-VOICE US-2 — background headroom floor (dB) before a take fails. Defaults to 66.0. */
-        val voiceMinSnrDb: Property<Double> =
+        public val voiceMinSnrDb: Property<Double> =
             objects
                 .property(Double::class.java)
                 .convention(66.0)
 
         /** CAP-QC-VOICE US-2 — extra transcribed words signalling a hallucination. Defaults to 3. */
-        val voiceSurplusThreshold: Property<Int> =
+        public val voiceSurplusThreshold: Property<Int> =
             objects
                 .property(Int::class.java)
                 .convention(3)
 
         /** CAP-QC-VOICE US-2 — the ASR binary (`whisper`, `faster-whisper`…). Defaults to `whisper`. */
-        val voiceAsrExecutablePath: Property<String> =
+        public val voiceAsrExecutablePath: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("whisper")
 
         /** CAP-QC-VOICE US-2 — ASR model name (blank = CLI default). Defaults to empty. */
-        val voiceAsrModel: Property<String> =
+        public val voiceAsrModel: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("")
 
         /** CAP-QC-VOICE US-2 — ASR language hint (ISO-639-1). Defaults to `fr`. */
-        val voiceLanguage: Property<String> =
+        public val voiceLanguage: Property<String> =
             objects
                 .property(String::class.java)
                 .convention("fr")
 
         /** CAP-QC-VOICE US-3 — `true` to select the best take among candidates (`selectBestVoiceTake`). Defaults to false. */
-        val voiceSelectBestTake: Property<Boolean> =
+        public val voiceSelectBestTake: Property<Boolean> =
             objects
                 .property(Boolean::class.java)
                 .convention(false)
@@ -740,7 +740,7 @@ open class CapsuleExtension
             )
     }
 
-data class CapsuleConventions(
+public data class CapsuleConventions(
     val outputDir: String,
     val sliderScriptDir: String,
     val deckSourceDir: String,

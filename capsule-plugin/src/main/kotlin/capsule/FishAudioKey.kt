@@ -17,7 +17,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * @property key the Fish Audio API key (must not be blank).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class FishAudioKey(
+public data class FishAudioKey(
     val key: String,
 ) {
     init {

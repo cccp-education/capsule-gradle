@@ -12,7 +12,7 @@ package capsule.viral
  * so the domain is unit-testable with a plain fake. The file adapter that reads
  * bakery's `CopyPiece` JSON lives in [FileMarketCopySource].
  */
-interface MarketCopySource {
+public interface MarketCopySource {
     /**
      * Reads the market copy for [language] × [platform].
      *
@@ -20,11 +20,11 @@ interface MarketCopySource {
      * @param platform target platform preset.
      * @return the [MarketCopy], or `null` when unavailable (degraded).
      */
-    fun read(
+    public fun read(
         language: String,
         platform: ViralPlatform,
     ): MarketCopy?
 
     /** `true` when the source can serve at least one copy. */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 }

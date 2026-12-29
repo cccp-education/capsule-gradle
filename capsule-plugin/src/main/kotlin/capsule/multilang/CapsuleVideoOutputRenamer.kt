@@ -13,8 +13,8 @@ import java.io.File
  * also the path [CapsuleVideoAllLanguagesRunner] probes to decide whether the
  * Economy of Ink skip applies, so the produced artifact MUST match it.
  */
-object CapsuleVideoOutputRenamer {
-    fun rename(
+public object CapsuleVideoOutputRenamer {
+    public fun rename(
         rendered: File,
         target: File,
     ): File {

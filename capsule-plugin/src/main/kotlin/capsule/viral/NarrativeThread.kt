@@ -18,7 +18,7 @@ package capsule.viral
  * @property register       the register (instructional | promotional | testimonial).
  * @property voice          the voice / tone (optional).
  */
-data class NarrativeThread(
+public data class NarrativeThread(
     val thesis: String,
     val recurringMotif: String,
     val arc: String,

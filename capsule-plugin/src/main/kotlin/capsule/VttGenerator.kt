@@ -1,6 +1,6 @@
 package capsule
 
-class VttGenerator : SubtitleGenerator {
+public class VttGenerator : SubtitleGenerator {
     override fun format(): SubtitleFormat = SubtitleFormat.VTT
 
     override fun generate(entries: List<SubtitleEntry>): String {
@@ -26,8 +26,8 @@ class VttGenerator : SubtitleGenerator {
         }
     }
 
-    companion object {
-        fun formatVttTimestamp(totalSeconds: Double): String {
+    public companion object {
+        public fun formatVttTimestamp(totalSeconds: Double): String {
             val hours = (totalSeconds / 3600).toInt()
             val minutes = ((totalSeconds % 3600) / 60).toInt()
             val seconds = (totalSeconds % 60).toInt()

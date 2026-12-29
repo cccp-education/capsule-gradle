@@ -26,7 +26,7 @@ package capsule.viral
  * @property subtitleFile  path to the karaoke caption file (may be blank).
  * @property metadata      the platform metadata (title/caption/hashtags).
  */
-data class CampaignBundle(
+public data class CampaignBundle(
     val language: String,
     val platform: ViralPlatform,
     val videoFile: String,

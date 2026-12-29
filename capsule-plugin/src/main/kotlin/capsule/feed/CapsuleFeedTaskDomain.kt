@@ -10,7 +10,7 @@ import java.io.File
  * uses this value object to resolve the directory and list the `.adoc` files
  * without re-hardcoding the path.
  */
-data class CapsuleAdocDir(
+public data class CapsuleAdocDir(
     val projectDir: File,
 ) {
     init {
@@ -20,14 +20,14 @@ data class CapsuleAdocDir(
     /**
      * Resolves the concrete `<projectDir>/slides/misc` directory file.
      */
-    fun asFile(): File = projectDir.resolve("slides").resolve("misc")
+    public fun asFile(): File = projectDir.resolve("slides").resolve("misc")
 
     /**
      * Lists the `.adoc` files directly contained in this directory, sorted by
      * name. Returns an empty list when the directory does not exist or holds
      * no `.adoc` file. Subdirectories are not traversed.
      */
-    fun adocFiles(): List<File> {
+    public fun adocFiles(): List<File> {
         val dir = asFile()
         if (!dir.exists() || !dir.isDirectory) return emptyList()
         return dir
@@ -45,7 +45,7 @@ data class CapsuleAdocDir(
  * calls [ensureCreated] before writing each script file resolved by
  * [scriptFileFor].
  */
-data class CapsuleScriptDir(
+public data class CapsuleScriptDir(
     val buildDir: File,
 ) {
     init {
@@ -55,35 +55,35 @@ data class CapsuleScriptDir(
     /**
      * Resolves the concrete `<buildDir>/capsule` directory file.
      */
-    fun asFile(): File = buildDir.resolve("capsule")
+    public fun asFile(): File = buildDir.resolve("capsule")
 
     /**
      * Creates the capsule directory if it does not exist yet, idempotently.
      */
-    fun ensureCreated(): File = asFile().apply { mkdirs() }
+    public fun ensureCreated(): File = asFile().apply { mkdirs() }
 
     /**
      * Resolves the script output file for the given [deckName] (without
      * extension): `<buildDir>/capsule/<deckName>-script.txt`.
      */
-    fun scriptFileFor(deckName: String): File = ensureCreated().resolve("$deckName-script.txt")
+    public fun scriptFileFor(deckName: String): File = ensureCreated().resolve("$deckName-script.txt")
 }
 
 /**
  * Stable task identifiers and metadata owned by the `capsule.feed` domain.
  */
-object CapsuleFeedTaskNames {
-    const val EXTRACT_SPEAKER_NOTES = "extractSpeakerNotes"
-    const val TRANSLATE_AND_EXTRACT_SPEAKER_NOTES = "translateAndExtractSpeakerNotes"
-    const val TRANSLATE_AND_GENERATE_CAPSULE_VIDEOS = "translateAndGenerateCapsuleVideos"
-    const val GENERATE_CAPSULE_CONTENT_AND_VIDEOS = "generateCapsuleContentAndVideos"
-    const val GROUP = "capsule"
-    const val DESCRIPTION =
+public object CapsuleFeedTaskNames {
+    public const val EXTRACT_SPEAKER_NOTES: String = "extractSpeakerNotes"
+    public const val TRANSLATE_AND_EXTRACT_SPEAKER_NOTES: String = "translateAndExtractSpeakerNotes"
+    public const val TRANSLATE_AND_GENERATE_CAPSULE_VIDEOS: String = "translateAndGenerateCapsuleVideos"
+    public const val GENERATE_CAPSULE_CONTENT_AND_VIDEOS: String = "generateCapsuleContentAndVideos"
+    public const val GROUP: String = "capsule"
+    public const val DESCRIPTION: String =
         "Extract speaker notes from AsciiDoc decks and generate a capsule script (replaces slider-gradle generateCapsule)."
-    const val TRANSLATE_AND_EXTRACT_DESCRIPTION =
+    public const val TRANSLATE_AND_EXTRACT_DESCRIPTION: String =
         "Translate a deck into multiple languages then extract speaker notes for all translated decks. Depends on translateDeck and extractSpeakerNotes."
-    const val TRANSLATE_AND_GENERATE_VIDEOS_DESCRIPTION =
+    public const val TRANSLATE_AND_GENERATE_VIDEOS_DESCRIPTION: String =
         "Translate a deck, extract speaker notes for all translated decks, then generate one localized capsule WebM per language. Depends on translateAndExtractSpeakerNotes and generateCapsuleVideoAllLanguages."
-    const val CONTENT_AND_VIDEOS_DESCRIPTION =
+    public const val CONTENT_AND_VIDEOS_DESCRIPTION: String =
         "Orchestrates LLM content generation then the full multi-language video pipeline. Depends on generateCapsuleContent and translateAndGenerateCapsuleVideos."
 }

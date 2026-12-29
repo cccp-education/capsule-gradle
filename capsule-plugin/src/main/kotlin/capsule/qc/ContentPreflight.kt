@@ -3,7 +3,7 @@ package capsule.qc
 import capsule.feed.SlideSegment
 
 /** Severity of a pre-flight finding. */
-enum class Severity { ERROR, WARNING }
+public enum class Severity { ERROR, WARNING }
 
 /**
  * One pre-flight finding on a slide segment (PRT-05).
@@ -15,7 +15,7 @@ enum class Severity { ERROR, WARNING }
  *        `forbidden-form`).
  * @param message    a human-readable explanation.
  */
-data class PreflightFinding(
+public data class PreflightFinding(
     val severity: Severity,
     val slideIndex: Int,
     val code: String,
@@ -27,7 +27,7 @@ data class PreflightFinding(
  * Ported from `prepa_electricite_complet/qc_script.py` (`INTERDIT`), where a
  * curated list of phrasings is rejected before any metered TTS call.
  */
-data class ForbiddenForm(
+public data class ForbiddenForm(
     val pattern: Regex,
     val reason: String,
 )
@@ -38,15 +38,15 @@ data class ForbiddenForm(
  * @param maxNoteChars a note longer than this earns a warning.
  * @param forbidden    forms that must not appear in a narrated note.
  */
-data class PreflightRules(
+public data class PreflightRules(
     val maxNoteChars: Int = DEFAULT_MAX_NOTE_CHARS,
     val forbidden: List<ForbiddenForm> = DEFAULT_FORBIDDEN,
 ) {
-    companion object {
-        const val DEFAULT_MAX_NOTE_CHARS: Int = 500
+    public companion object {
+        public const val DEFAULT_MAX_NOTE_CHARS: Int = 500
 
         /** Generic default: markdown emphasis left in the text that is spoken. */
-        val DEFAULT_FORBIDDEN: List<ForbiddenForm> =
+        public val DEFAULT_FORBIDDEN: List<ForbiddenForm> =
             listOf(
                 ForbiddenForm(Regex("""\*\*"""), "markdown emphasis in the narrated text"),
             )
@@ -65,12 +65,12 @@ data class PreflightRules(
  *
  * Pure — no I/O, no Gradle.
  */
-object ContentPreflight {
+public object ContentPreflight {
     /**
      * Checks [slides] against [rules] and returns every finding, in slide order.
      * An empty list means the scripts are clean.
      */
-    fun check(
+    public fun check(
         slides: List<SlideSegment>,
         rules: PreflightRules = PreflightRules(),
     ): List<PreflightFinding> {

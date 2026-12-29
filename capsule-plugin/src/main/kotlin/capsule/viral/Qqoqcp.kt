@@ -24,7 +24,7 @@ package capsule.viral
  * @property modality  how it is shown (Comment / modalité).
  * @property purpose   the benefit / objective (Pourquoi / but).
  */
-data class Qqoqcp(
+public data class Qqoqcp(
     val audience: String,
     val subject: String,
     val context: String,

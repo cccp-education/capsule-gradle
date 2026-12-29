@@ -28,32 +28,32 @@ import java.time.LocalDate
  * orders publications, it does not create them.
  */
 @DisableCachingByDefault(because = "Orchestration: reads distribution reports")
-abstract class PlanCampaignCalendarTask : DefaultTask() {
+public abstract class PlanCampaignCalendarTask : DefaultTask() {
     /** `viral-campaign.json` produced by capsule (`CampaignBundle` array). */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val manifestFile: RegularFileProperty
+    public abstract val manifestFile: RegularFileProperty
 
     /** Publication reports (`tiktok-publication.json`, …) carrying published keys. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val publishedReports: ConfigurableFileCollection
+    public abstract val publishedReports: ConfigurableFileCollection
 
     /** First day of the plan (ISO-8601). */
     @get:Input
-    abstract val start: Property<String>
+    public abstract val start: Property<String>
 
     /** Slots per week (2 or 3). */
     @get:Input
-    abstract val perWeek: Property<Int>
+    public abstract val perWeek: Property<Int>
 
     /** Planned calendar (read-only JSON). */
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun planCalendar() {
+    public fun planCalendar() {
         val manifest = manifestFile.orNull?.asFile
         val candidates =
             if (manifest != null && manifest.isFile) {

@@ -16,7 +16,7 @@ package capsule.viral
  * fake. The langchain4j `ChatModel` bridge lives in the adapter
  * [ChatModelViralHookGenerator].
  */
-interface ViralHookGenerator {
+public interface ViralHookGenerator {
     /**
      * Generate the hook/message/CTA for [plan].
      *
@@ -25,5 +25,5 @@ interface ViralHookGenerator {
      * @return the parsed [ViralHook], or `null` when the LLM response carries
      *         no usable content (degraded mode).
      */
-    fun generate(plan: ViralHookPlan): ViralHook?
+    public fun generate(plan: ViralHookPlan): ViralHook?
 }

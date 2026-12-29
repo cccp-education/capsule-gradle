@@ -14,34 +14,34 @@ package capsule.anim
  * Nothing in this object touches React, Node or FFmpeg: it is the domain kernel
  * of the animation timing, kept free of any runtime so it can run anywhere.
  */
-object RemotionTiming {
+public object RemotionTiming {
     /** Pose duration of a block, in seconds (see Capsule.jsx `REVEAL_SECS`). */
-    const val REVEAL_SECS: Double = 0.55
+    public const val REVEAL_SECS: Double = 0.55
 
     /** Cross-fade from one slide to the next, in frames (`CROSSFADE_FRAMES`). */
-    const val CROSSFADE_FRAMES: Int = 20
+    public const val CROSSFADE_FRAMES: Int = 20
 
     /**
      * Fraction of the cross-fade elapsed before the incoming slide's text
      * appears. The background has already covered the outgoing text by then
      * (`CONTENT_GATE`).
      */
-    const val CONTENT_GATE: Double = 0.72
+    public const val CONTENT_GATE: Double = 0.72
 
     /** Upper bound of a Manim clip speed-up (`MAX_SPEEDUP`). */
-    const val MAX_SPEEDUP: Double = 1.25
+    public const val MAX_SPEEDUP: Double = 1.25
 
     /** Lower bound of a Manim clip slow-down (`MIN_SLOWDOWN`). */
-    const val MIN_SLOWDOWN: Double = 0.8
+    public const val MIN_SLOWDOWN: Double = 0.8
 
     /**
      * Default beat (seconds) when a block has neither `data-at` nor a known
      * selector. Mirrors the `--d: 1.6` default in `REVEAL_CSS`.
      */
-    const val DEFAULT_BEAT_SECS: Double = 1.6
+    public const val DEFAULT_BEAT_SECS: Double = 1.6
 
     /** Beats (seconds since slide start) for the named block selectors. */
-    val BEATS_SECS: Map<String, Double> =
+    public val BEATS_SECS: Map<String, Double> =
         mapOf(
             "rule" to 0.5,
             "lede" to 1.0,
@@ -53,7 +53,7 @@ object RemotionTiming {
      * Blocks carried by the cross-fade itself (no own beat): they appear with
      * the slide background, never on their own fade.
      */
-    val CARRIED_BY_TRANSITION: List<String> =
+    public val CARRIED_BY_TRANSITION: List<String> =
         listOf(
             "brand",
             "num",
@@ -64,16 +64,16 @@ object RemotionTiming {
         )
 
     /** Last beat of the scale, used to compress shorter slides. */
-    val LAST_BEAT_SECS: Double = BEATS_SECS.values.max() + REVEAL_SECS
+    public val LAST_BEAT_SECS: Double = BEATS_SECS.values.max() + REVEAL_SECS
 
     /** Cubic ease-out, identical to the JSX `EASE_OUT`. */
-    fun easeOut(t: Double): Double {
+    public fun easeOut(t: Double): Double {
         val c = t.coerceIn(0.0, 1.0)
         return 1.0 - (1.0 - c) * (1.0 - c) * (1.0 - c)
     }
 
     /** Linear interpolation with clamping, mirroring Remotion `interpolate`. */
-    fun interpolate(
+    public fun interpolate(
         value: Double,
         x0: Double,
         x1: Double,
@@ -93,7 +93,7 @@ object RemotionTiming {
      * - Known selectors resolve through [BEATS_SECS].
      * - Anything else falls back to [DEFAULT_BEAT_SECS].
      */
-    fun beatSeconds(blockClass: String): Double =
+    public fun beatSeconds(blockClass: String): Double =
         when {
             blockClass in CARRIED_BY_TRANSITION -> 0.0
             BEATS_SECS.containsKey(blockClass) -> BEATS_SECS.getValue(blockClass)
@@ -108,7 +108,7 @@ object RemotionTiming {
      * markup before injection. The original `style` attribute, if present, is
      * preserved and the declaration is merged in.
      */
-    fun applyCues(html: String): String {
+    public fun applyCues(html: String): String {
         val pattern = Regex("""<([a-zA-Z][\w-]*)([^>]*?)\sdata-at="([\d.]+)"([^>]*)>""")
         return html.replace(pattern) { match ->
             val (tag, before, at, after) = match.destructured
@@ -130,7 +130,7 @@ object RemotionTiming {
      * Bounded by [MAX_SPEEDUP]/[MIN_SLOWDOWN]; a missing clip (<= 0 frames)
      * plays at natural speed (1.0). Mirrors `Animation.playbackRate`.
      */
-    fun clipPlaybackRate(
+    public fun clipPlaybackRate(
         clipDurationInFrames: Int,
         durationInFrames: Int,
     ): Double {
@@ -143,7 +143,7 @@ object RemotionTiming {
      * Compression factor for a slide shorter than the beat scale: its cues are
      * pulled in instead of never posing. Mirrors `Slide.compress`.
      */
-    fun compress(slideSecs: Double): Double = if (slideSecs >= LAST_BEAT_SECS) 1.0 else slideSecs / LAST_BEAT_SECS
+    public fun compress(slideSecs: Double): Double = if (slideSecs >= LAST_BEAT_SECS) 1.0 else slideSecs / LAST_BEAT_SECS
 
     /**
      * Background opacity fraction of a slide at [frame] within its sequence.
@@ -151,7 +151,7 @@ object RemotionTiming {
      * First slide is fully shown; others fade in over [CROSSFADE_FRAMES].
      * Mirrors `Slide.appear` fed through `EASE_OUT`.
      */
-    fun backgroundAppear(
+    public fun backgroundAppear(
         frame: Int,
         crossfadeFrames: Int = CROSSFADE_FRAMES,
         first: Boolean,
@@ -168,7 +168,7 @@ object RemotionTiming {
      * (past [CONTENT_GATE]), so two titles never overlap mid-fade. Mirrors
      * `Slide.contentAppear`.
      */
-    fun contentAppear(
+    public fun contentAppear(
         frame: Int,
         crossfadeFrames: Int = CROSSFADE_FRAMES,
         contentGate: Double = CONTENT_GATE,
@@ -185,7 +185,7 @@ object RemotionTiming {
      * with the next slide (except for the last one). Mirrors the `Sequence`
      * `durationInFrames` in `Capsule`.
      */
-    fun sequenceDurationInFrames(
+    public fun sequenceDurationInFrames(
         durationInFrames: Int,
         isLast: Boolean,
         crossfadeFrames: Int = CROSSFADE_FRAMES,
@@ -196,7 +196,7 @@ object RemotionTiming {
      * [frame]. Used by the integration test to prove the screen is never black
      * during a transition.
      */
-    fun backgroundOpacityAt(
+    public fun backgroundOpacityAt(
         frame: Int,
         start: Int,
         durationInFrames: Int,

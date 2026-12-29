@@ -20,7 +20,7 @@ import java.nio.file.StandardCopyOption
  * restée strictement identique, et le `.tmp` était effacé juste après dans le
  * `finally` : le travail était perdu **et** signalé comme fait.
  */
-object FileReplace {
+public object FileReplace {
     /**
      * Test seam: when non-null, [moveOver] delegates to it instead of touching
      * the filesystem. Lets caller tests assert delegation (a caller must call
@@ -38,7 +38,7 @@ object FileReplace {
      *
      * @return vrai si [target] porte bien le contenu de [source] à la sortie.
      */
-    fun moveOver(
+    public fun moveOver(
         source: File,
         target: File,
     ): Boolean {

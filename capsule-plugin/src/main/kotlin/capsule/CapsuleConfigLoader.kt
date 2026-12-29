@@ -13,7 +13,7 @@ import java.util.regex.Pattern
  * Supports environment variable substitution using `${VAR_NAME}` syntax.
  * Pattern aligné sur plantuml-gradle ConfigLoader.
  */
-object CapsuleConfigLoader {
+public object CapsuleConfigLoader {
     private val logger = Logging.getLogger(CapsuleConfigLoader::class.java)
 
     private val ENV_VAR_PATTERN = Pattern.compile("\\$\\{([^}]+)\\}")
@@ -26,7 +26,7 @@ object CapsuleConfigLoader {
      * @param configFile The YAML configuration file
      * @return The loaded CapsuleConfig with resolved environment variables
      */
-    fun load(configFile: File): CapsuleConfig {
+    public fun load(configFile: File): CapsuleConfig {
         if (!configFile.exists() || configFile.length() == 0L) {
             return CapsuleConfig()
         }
@@ -52,7 +52,7 @@ object CapsuleConfigLoader {
      * The returned keys are secrets — never log or serialise them in clear
      * ([FishAudioKey.toString] is redacted).
      */
-    fun loadFishAudio(configFile: File): List<FishAudioKey> {
+    public fun loadFishAudio(configFile: File): List<FishAudioKey> {
         if (!configFile.exists() || configFile.length() == 0L) return emptyList()
         return load(configFile).fishAudio
     }
@@ -67,7 +67,7 @@ object CapsuleConfigLoader {
      * @param yamlContent The raw YAML content
      * @return The YAML content with resolved environment variables
      */
-    fun resolveEnvironmentVariables(yamlContent: String): String {
+    public fun resolveEnvironmentVariables(yamlContent: String): String {
         val matcher = ENV_VAR_PATTERN.matcher(yamlContent)
         val result = StringBuffer()
 

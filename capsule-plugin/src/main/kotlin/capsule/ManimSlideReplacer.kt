@@ -16,7 +16,7 @@ import org.gradle.api.logging.Logging
  * - NoOpManimSlideReplacer returns the deck unchanged (for testing)
  * - Factory: CapsuleFactory.resolveManimSlideReplacer()
  */
-interface ManimSlideReplacer {
+public interface ManimSlideReplacer {
     /**
      * Replaces the <section> element at [slideIndex] in [deckHtml]
      * with a <section> containing a <video> tag pointing to [videoPath].
@@ -26,20 +26,20 @@ interface ManimSlideReplacer {
      * @param videoPath Path to the Manim MP4 video (muxed with TTS audio)
      * @return Modified deck HTML with the slide replaced
      */
-    fun replaceSlideAt(
+    public fun replaceSlideAt(
         deckHtml: String,
         slideIndex: Int,
         videoPath: String,
     ): String
 
     /** Returns true if the replacer is available */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Returns the replacer name for logging */
-    fun name(): String
+    public fun name(): String
 }
 
-class ManimSlideReplacerImpl : ManimSlideReplacer {
+public class ManimSlideReplacerImpl : ManimSlideReplacer {
     private val logger = Logging.getLogger(ManimSlideReplacerImpl::class.java)
 
     override fun isAvailable(): Boolean = true
@@ -113,7 +113,7 @@ class ManimSlideReplacerImpl : ManimSlideReplacer {
     }
 }
 
-class NoOpManimSlideReplacer : ManimSlideReplacer {
+public class NoOpManimSlideReplacer : ManimSlideReplacer {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-replacer"

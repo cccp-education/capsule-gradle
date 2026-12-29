@@ -4,7 +4,7 @@ package capsule.distribution
  * GBL-002-3 — one read-only publication metric, correlated on the
  * `CampaignBundle` identity (`platform|language|videoFile`).
  */
-data class PublicationMetric(
+public data class PublicationMetric(
     val campaignKey: String,
     val platform: String,
     val language: String,
@@ -19,7 +19,7 @@ data class PublicationMetric(
  * A dashboard never decides: it displays. No content decision, no write, no
  * re-publication — only counts and the ordered publication list.
  */
-data class CampaignAnalyticsSummary(
+public data class CampaignAnalyticsSummary(
     val total: Int,
     val published: Int,
     val degraded: Int,
@@ -30,8 +30,8 @@ data class CampaignAnalyticsSummary(
 )
 
 /** Pure aggregation of publication reports (deterministic order). */
-object CampaignAnalytics {
-    fun aggregate(metrics: List<PublicationMetric>): CampaignAnalyticsSummary {
+public object CampaignAnalytics {
+    public fun aggregate(metrics: List<PublicationMetric>): CampaignAnalyticsSummary {
         val ordered =
             metrics.sortedWith(
                 compareBy({ it.platform.uppercase() }, { it.language.lowercase() }, { it.campaignKey }),

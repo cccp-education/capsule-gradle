@@ -31,7 +31,7 @@ package capsule.chapters
  * @param outputDir  output directory for the chapter metadata file
  *        (default `""` — resolves under `build/capsule/` when blank).
  */
-data class ChaptersConfig(
+public data class ChaptersConfig(
     val enabled: Boolean = false,
     val introText: String = "",
     val outroText: String = "",

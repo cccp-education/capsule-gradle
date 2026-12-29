@@ -16,15 +16,15 @@ import capsule.HtmlEscape
  *
  * Pure — no I/O, no browser, no FFmpeg. Deterministic.
  */
-object ViralThumbnailBuilder {
+public object ViralThumbnailBuilder {
     /** Suffix of the per-variant cover file (`<variant.id>-thumb`). */
-    const val THUMBNAIL_SUFFIX: String = "-thumb"
+    public const val THUMBNAIL_SUFFIX: String = "-thumb"
 
     /** Container of the per-variant cover. */
-    const val THUMBNAIL_EXTENSION: String = "png"
+    public const val THUMBNAIL_EXTENSION: String = "png"
 
     /** Names the per-variant cover file, e.g. `fr-tiktok-30-thumb.png`. */
-    fun fileNameFor(variantId: String): String = "$variantId$THUMBNAIL_SUFFIX.$THUMBNAIL_EXTENSION"
+    public fun fileNameFor(variantId: String): String = "$variantId$THUMBNAIL_SUFFIX.$THUMBNAIL_EXTENSION"
 
     /** Cover typeface fallback (no visual identity is carried by the plan). */
     private const val DEFAULT_TYPOGRAPHY = "Sora, Inter, system-ui, sans-serif"
@@ -42,7 +42,7 @@ object ViralThumbnailBuilder {
      *             overlay text, the language, the platform and the dimensions.
      * @return a deterministic, self-contained HTML document string.
      */
-    fun build(plan: ThumbnailPlan): String {
+    public fun build(plan: ThumbnailPlan): String {
         val width = plan.width
         val height = plan.height
         return buildString {

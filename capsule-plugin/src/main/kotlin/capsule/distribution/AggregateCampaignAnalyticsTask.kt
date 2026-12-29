@@ -22,18 +22,18 @@ import java.io.File
  * calendar) are ignored.
  */
 @DisableCachingByDefault(because = "Orchestration: reads distribution reports")
-abstract class AggregateCampaignAnalyticsTask : DefaultTask() {
+public abstract class AggregateCampaignAnalyticsTask : DefaultTask() {
     /** Publication reports (`tiktok-publication.json`, …). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val reportFiles: ConfigurableFileCollection
+    public abstract val reportFiles: ConfigurableFileCollection
 
     /** Read-only aggregate (`campaign-analytics.json`). */
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun aggregateAnalytics() {
+    public fun aggregateAnalytics() {
         val metrics = reportFiles.files.filter { it.isFile }.flatMap(::metricsOf)
         val summary = CampaignAnalytics.aggregate(metrics)
         writeSummary(summary)

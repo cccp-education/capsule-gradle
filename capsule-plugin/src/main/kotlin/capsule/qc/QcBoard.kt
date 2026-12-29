@@ -7,7 +7,7 @@ import java.io.File
  * One cell of a visual QC board (PRT-08): a label, an optional picture and a
  * caption (the spoken text, an annotation…).
  */
-data class QcCell(
+public data class QcCell(
     val label: String,
     val image: File?,
     val caption: String,
@@ -18,7 +18,7 @@ data class QcCell(
  * human reviews before shipping a capsule. Ported from the review boards of
  * `prepa_electricite_complet`.
  */
-data class QcBoard(
+public data class QcBoard(
     val title: String,
     val cells: List<QcCell>,
 )
@@ -27,7 +27,7 @@ data class QcBoard(
  * The "dit vs montré" review input (PRT-08): what the slide showed ([frame]) and
  * what the voice was meant to say ([spoken]).
  */
-data class DitMontre(
+public data class DitMontre(
     val slideIndex: Int,
     val title: String,
     val frame: File?,
@@ -40,8 +40,8 @@ data class DitMontre(
  * Pure — no I/O. The slide pictures are passed in (the caller resolves the
  * capture PNGs); a missing picture renders as a placeholder.
  */
-object BeatsBoardPlanner {
-    fun plan(
+public object BeatsBoardPlanner {
+    public fun plan(
         deckName: String,
         slides: List<SlideSegment>,
         imagesByIndex: Map<Int, File>,
@@ -66,8 +66,8 @@ object BeatsBoardPlanner {
  * Pure — no I/O. The frames are passed in (the caller extracts them); a missing
  * frame renders as a placeholder.
  */
-object DitMontreBoardPlanner {
-    fun plan(
+public object DitMontreBoardPlanner {
+    public fun plan(
         deckName: String,
         takes: List<DitMontre>,
     ): QcBoard =

@@ -21,9 +21,9 @@ import java.io.File
  * The planner ([AudioDescriptionPlanner]) only needs the text and an estimated
  * duration; the real voice length is measured by the TTS step (US-3).
  */
-object AudioDescriptionScriptParser {
+public object AudioDescriptionScriptParser {
     /** Field separator between the duration and the text. */
-    const val SEPARATOR: Char = '|'
+    public const val SEPARATOR: Char = '|'
 
     /**
      * Parses [source] into cues, in document order.
@@ -31,7 +31,7 @@ object AudioDescriptionScriptParser {
      * Blank lines and lines starting with `#` are ignored; a line without a
      * separator, a non-numeric duration, or a non-positive duration is skipped.
      */
-    fun parse(source: String): List<AudioDescriptionCue> =
+    public fun parse(source: String): List<AudioDescriptionCue> =
         source
             .lineSequence()
             .map { it.trim() }
@@ -43,7 +43,7 @@ object AudioDescriptionScriptParser {
      * Reads [file] and parses it; a missing or unreadable file yields an **empty**
      * list (silent degradation — the video keeps its narration only).
      */
-    fun load(file: File): List<AudioDescriptionCue> {
+    public fun load(file: File): List<AudioDescriptionCue> {
         if (!file.isFile) return emptyList()
         val text = runCatching { file.readText() }.getOrNull() ?: return emptyList()
         return parse(text)

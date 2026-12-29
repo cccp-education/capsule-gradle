@@ -12,7 +12,7 @@ import java.io.File
  * engine-neutral source port; a second engine (HyperFrames) would provide its
  * own [SegmentSource].
  */
-object RevealJsSpeakerNoteSource : SegmentSource {
+public object RevealJsSpeakerNoteSource : SegmentSource {
     override fun name(): String = "revealjs-speaker-notes"
 
     override fun segments(source: File): List<VideoSegment> = RevealJsSpeakerNoteParser.parse(source.readText(), source.nameWithoutExtension).segments

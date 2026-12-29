@@ -15,7 +15,7 @@ package capsule.context
  * @property term       the referential term (non-blank by invariant).
  * @property definition the term definition (non-blank by invariant).
  */
-data class GlossaryEntry(
+public data class GlossaryEntry(
     val term: String,
     val definition: String,
 ) {

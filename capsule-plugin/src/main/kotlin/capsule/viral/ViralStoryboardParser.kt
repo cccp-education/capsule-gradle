@@ -22,7 +22,7 @@ import capsule.feed.SlideType
  *
  * Pure — no Gradle, no I/O. Pattern: [ViralHookParser] (tolerant, returns null).
  */
-object ViralStoryboardParser {
+public object ViralStoryboardParser {
     private const val HEADER_PREFIX = "= Storyboard — "
     private const val ANGLE_MARKER = "== Angle"
     private const val BEATS_MARKER = "== Beats"
@@ -45,7 +45,7 @@ object ViralStoryboardParser {
      * @return the [ViralStoryboard], or `null` when the document is not a
      *         well-formed validable storyboard.
      */
-    fun parse(document: String): ViralStoryboard? {
+    public fun parse(document: String): ViralStoryboard? {
         val lines = document.lines()
         val header = lines.firstOrNull { it.startsWith(HEADER_PREFIX) } ?: return null
         val message = header.removePrefix(HEADER_PREFIX).trim()

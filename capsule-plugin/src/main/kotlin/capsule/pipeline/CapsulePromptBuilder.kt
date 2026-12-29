@@ -8,17 +8,17 @@ package capsule.pipeline
  * [CapsulePipelineGraph] can be unit-tested with a deterministic stub,
  * without depending on Gradle or the production prompt engineering.
  */
-interface CapsulePromptBuilder {
+public interface CapsulePromptBuilder {
     /**
      * Prompt for the `propose-context` node — asks the LLM to propose a
      * content plan JSON blob from the deck name, language, source adoc and
      * augmented context.
      */
-    fun buildProposePrompt(state: CapsuleState): String
+    public fun buildProposePrompt(state: CapsuleState): String
 
     /**
      * Prompt for the `generate-speaker-notes` node — asks the LLM to generate
      * the enriched speaker notes AsciiDoc from the validated content plan.
      */
-    fun buildGeneratePrompt(state: CapsuleState): String
+    public fun buildGeneratePrompt(state: CapsuleState): String
 }

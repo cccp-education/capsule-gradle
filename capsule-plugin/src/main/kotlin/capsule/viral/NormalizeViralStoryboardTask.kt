@@ -34,19 +34,19 @@ import org.gradle.work.DisableCachingByDefault
  *   ./gradlew normalizeViralStoryboard -Pcapsule.viral.storyboardFile=storyboard.adoc
  */
 @DisableCachingByDefault(because = "Storyboard normalization — pure text transform of an input document")
-abstract class NormalizeViralStoryboardTask : DefaultTask() {
+public abstract class NormalizeViralStoryboardTask : DefaultTask() {
     /** Hand-authored storyboard AsciiDoc to normalize. */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val storyboardFile: RegularFileProperty
+    public abstract val storyboardFile: RegularFileProperty
 
     /** Normalized storyboard output (every beat carries a transition). */
     @get:OutputFile
-    abstract val normalizedOutput: RegularFileProperty
+    public abstract val normalizedOutput: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val input = storyboardFile.orNull?.asFile
         if (input == null || !input.exists()) {
             logger.warn(

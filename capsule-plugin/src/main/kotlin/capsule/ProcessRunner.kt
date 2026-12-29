@@ -37,12 +37,12 @@ import java.util.concurrent.TimeUnit
  * Un délai de garde borne l'attente : une commande qui ne rend jamais la main
  * est tuée au lieu d'immobiliser le démon Gradle.
  */
-object ProcessRunner {
+public object ProcessRunner {
     /** Délai de garde par défaut. Un rendu Manim 4K peut durer longtemps. */
-    const val DEFAULT_TIMEOUT_MINUTES: Long = 60L
+    public const val DEFAULT_TIMEOUT_MINUTES: Long = 60L
 
     /** Délai de garde des sondes `--version` / `--help` : elles rendent la main tout de suite. */
-    const val PROBE_TIMEOUT_MINUTES: Long = 1L
+    public const val PROBE_TIMEOUT_MINUTES: Long = 1L
 
     /**
      * Taille maximale relue depuis le journal. Un rendu bavard produit des
@@ -55,7 +55,7 @@ object ProcessRunner {
      * @param output fin de la sortie fusionnée (stdout + stderr), au plus
      *        [MAX_CAPTURED_BYTES] octets.
      */
-    data class Result(
+    public data class Result(
         val exitCode: Int,
         val output: String,
     ) {
@@ -63,7 +63,7 @@ object ProcessRunner {
         val timedOut: Boolean get() = exitCode == TIMED_OUT
 
         /** Les [lines] dernières lignes, pour un message d'exception lisible. */
-        fun tail(lines: Int = 20): String =
+        public fun tail(lines: Int = 20): String =
             output
                 .lineSequence()
                 .filter { it.isNotBlank() }
@@ -73,7 +73,7 @@ object ProcessRunner {
     }
 
     /** Code de sortie conventionnel d'une commande tuée par le délai de garde. */
-    const val TIMED_OUT: Int = -1
+    public const val TIMED_OUT: Int = -1
 
     /**
      * Lance [command] et attend sa fin.
@@ -91,7 +91,7 @@ object ProcessRunner {
      *         (binaire absent) — le motif historique laissait fuiter la même
      *         exception, les appelants la traitent déjà.
      */
-    fun run(
+    public fun run(
         command: List<String>,
         workingDir: File? = null,
         stdin: String? = null,
@@ -153,13 +153,13 @@ object ProcessRunner {
     }
 
     /** Variante commode : `command` en varargs, réglages par défaut. */
-    fun run(vararg command: String): Result = run(command.toList())
+    public fun run(vararg command: String): Result = run(command.toList())
 
     /**
      * Sonde de disponibilité d'un binaire : vrai si la commande se lance et
      * sort en 0. Toute erreur de lancement (binaire absent) donne faux.
      */
-    fun probe(command: List<String>): Boolean =
+    public fun probe(command: List<String>): Boolean =
         try {
             run(command, timeoutMinutes = PROBE_TIMEOUT_MINUTES).isSuccess
         } catch (_: Exception) {
@@ -167,7 +167,7 @@ object ProcessRunner {
         }
 
     /** Sonde `<executable> <args…>`, cf. [probe]. */
-    fun probe(
+    public fun probe(
         executable: String,
         vararg args: String,
     ): Boolean = probe(listOf(executable) + args)

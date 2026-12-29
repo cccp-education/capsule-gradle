@@ -14,6 +14,6 @@ package capsule
  * @param enabled `true` to fail-fast on missing tools, `false` (default)
  *        to fall back to NoOp engines with a warning.
  */
-data class StrictModeConfig(
+public data class StrictModeConfig(
     val enabled: Boolean = false,
 )

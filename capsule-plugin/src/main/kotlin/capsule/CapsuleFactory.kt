@@ -20,14 +20,14 @@ import java.io.File
  * Naming mirrors the `resolve*` convention used across the capsule domains
  * (`resolveFormatConverter`, `resolveAudioPostProcessor`, …).
  */
-object CapsuleFactory {
+public object CapsuleFactory {
     /**
      * Resolves the appropriate ManimVideoMixer based on ffmpeg availability.
      * - If ffmpeg is not available, returns NoOpManimVideoMixer
      * - Otherwise, returns ManimVideoMixerImpl
      */
     @JvmStatic
-    fun resolveManimVideoMixer(
+    public fun resolveManimVideoMixer(
         ffmpegPath: String = "ffmpeg",
         strict: Boolean = false,
     ): ManimVideoMixer {
@@ -46,7 +46,7 @@ object CapsuleFactory {
      * Always returns ManimSlideReplacerImpl (always available, pure HTML manipulation).
      */
     @JvmStatic
-    fun resolveManimSlideReplacer(): ManimSlideReplacer = ManimSlideReplacerImpl()
+    public fun resolveManimSlideReplacer(): ManimSlideReplacer = ManimSlideReplacerImpl()
 
     /**
      * Resolves the appropriate ManimEngine based on configuration.
@@ -54,7 +54,7 @@ object CapsuleFactory {
      * - Otherwise, creates ManimEngineImpl(config) and falls back to NoOpManimEngine if unavailable
      */
     @JvmStatic
-    fun resolveManimEngine(
+    public fun resolveManimEngine(
         config: ManimConfig,
         strict: Boolean = false,
     ): ManimEngine {
@@ -76,7 +76,7 @@ object CapsuleFactory {
      * - parallelism > 1: ManimParallelRendererImpl with thread pool
      */
     @JvmStatic
-    fun resolveManimParallelRenderer(parallelism: Int = 4): ManimParallelRenderer =
+    public fun resolveManimParallelRenderer(parallelism: Int = 4): ManimParallelRenderer =
         if (parallelism <= 1) {
             NoOpManimParallelRenderer()
         } else {
@@ -89,7 +89,7 @@ object CapsuleFactory {
      * - Otherwise, returns SubtitleBurnInServiceImpl if ffmpeg is available
      */
     @JvmStatic
-    fun resolveSubtitleBurnInService(
+    public fun resolveSubtitleBurnInService(
         ffmpegPath: String = "ffmpeg",
         style: SubtitleBurnInStyle = SubtitleBurnInStyle(),
         strict: Boolean = false,
@@ -115,7 +115,7 @@ object CapsuleFactory {
      *   (degraded mode — WebM kept, backward compat)
      */
     @JvmStatic
-    fun resolveFormatConverter(
+    public fun resolveFormatConverter(
         ffmpegPath: String = "ffmpeg",
         strict: Boolean = false,
         bt709: Boolean = false,
@@ -141,7 +141,7 @@ object CapsuleFactory {
      *   (degraded mode — original video kept, backward compat)
      */
     @JvmStatic
-    fun resolveAudioPostProcessor(
+    public fun resolveAudioPostProcessor(
         ffmpegPath: String = "ffmpeg",
         strict: Boolean = false,
     ): capsule.audio.AudioPostProcessor {
@@ -166,7 +166,7 @@ object CapsuleFactory {
      *   (degraded mode — no podcast produced, backward compat)
      */
     @JvmStatic
-    fun resolvePodcastConcatenator(
+    public fun resolvePodcastConcatenator(
         ffmpegPath: String = "ffmpeg",
         strict: Boolean = false,
     ): capsule.podcast.PodcastConcatenator {
@@ -188,7 +188,7 @@ object CapsuleFactory {
      * - strict has no effect here (disk write always succeeds)
      */
     @JvmStatic
-    fun resolveChapterMarker(
+    public fun resolveChapterMarker(
         ffmpegPath: String = "ffmpeg",
         strict: Boolean = false,
     ): ChapterMarker {
@@ -203,7 +203,7 @@ object CapsuleFactory {
      * - otherwise → [CardRendererImpl] (always available — disk write + HTML generation, no external deps)
      */
     @JvmStatic
-    fun resolveCardRenderer(
+    public fun resolveCardRenderer(
         ffmpegPath: String = "ffmpeg",
         strict: Boolean = false,
     ): CardRenderer {
@@ -211,7 +211,7 @@ object CapsuleFactory {
         return CardRendererImpl()
     }
 
-    fun readScriptFiles(dir: File): List<File> =
+    public fun readScriptFiles(dir: File): List<File> =
         dir
             .listFiles { f ->
                 f.name.endsWith("-script.txt") &&
@@ -219,7 +219,7 @@ object CapsuleFactory {
                     !f.name.contains("-context-")
             }?.toList() ?: emptyList()
 
-    fun resolveScriptDir(
+    public fun resolveScriptDir(
         project: Project,
         capsuleExt: CapsuleExtension,
     ): File {
@@ -250,7 +250,7 @@ object CapsuleFactory {
         return candidate
     }
 
-    fun resolveDeckDir(
+    public fun resolveDeckDir(
         project: Project,
         capsuleExt: CapsuleExtension,
     ): File {

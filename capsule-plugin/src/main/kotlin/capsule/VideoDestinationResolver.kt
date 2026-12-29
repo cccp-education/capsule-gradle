@@ -18,7 +18,7 @@ import java.time.format.DateTimeFormatter
  * - [VersioningStrategy.INCREMENTAL] — incrementing integer (`v1`, `v2`, ...).
  *   Reads existing versioned siblings to determine the next number.
  */
-object VideoDestinationResolver {
+public object VideoDestinationResolver {
     private val TIMESTAMP_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMddHHmm")
 
     /**
@@ -29,7 +29,7 @@ object VideoDestinationResolver {
      * - [VersioningStrategy.INCREMENTAL] — highest existing `<prefix><n>` + 1,
      *   starting at 1 when no existing versions.
      */
-    fun resolveVersionLabel(
+    public fun resolveVersionLabel(
         config: OutputConfig,
         existingVersions: List<String>,
     ): String =
@@ -53,7 +53,7 @@ object VideoDestinationResolver {
      * Resolves the versioned destination directory for the next copy, creating
      * the parent [OutputConfig.videoDestinationDir] if missing.
      */
-    fun resolveDestinationDir(
+    public fun resolveDestinationDir(
         config: OutputConfig,
         existingVersions: List<String> = emptyList(),
     ): File {
@@ -66,7 +66,7 @@ object VideoDestinationResolver {
     /**
      * Resolves the final destination file (video inside the versioned dir).
      */
-    fun resolveDestinationFile(
+    public fun resolveDestinationFile(
         config: OutputConfig,
         videoFileName: String,
         existingVersions: List<String> = emptyList(),
@@ -81,7 +81,7 @@ object VideoDestinationResolver {
      * whose suffix is not numeric for incremental) are ignored. Returns an
      * empty list when [destinationRoot] does not exist.
      */
-    fun collectExistingVersions(
+    public fun collectExistingVersions(
         destinationRoot: File,
         prefix: String,
     ): List<String> {

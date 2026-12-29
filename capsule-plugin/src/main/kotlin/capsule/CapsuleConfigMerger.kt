@@ -18,7 +18,7 @@ import java.io.File
  * Pattern aligné sur plantuml-gradle ConfigMerger.
  * Each higher-priority source overrides the same key from lower-priority sources.
  */
-object CapsuleConfigMerger {
+public object CapsuleConfigMerger {
     /**
      * Merges configuration from all four sources.
      *
@@ -29,7 +29,7 @@ object CapsuleConfigMerger {
      *                   When false, YAML values are ignored and props/ENV take precedence.
      * @return The merged CapsuleConfig with all sources resolved
      */
-    fun merge(
+    public fun merge(
         projectDir: File,
         yamlConfig: CapsuleConfig,
         cliParams: Map<String, Any?>,

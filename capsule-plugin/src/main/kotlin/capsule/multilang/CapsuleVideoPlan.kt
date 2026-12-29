@@ -10,14 +10,14 @@ import java.io.File
  * `deckFile: File` is now the neutral [video.kernel.VisualSource]. Prefer the
  * neutral type in new code.
  */
-typealias CapsuleVideoEntry = VideoProductionEntry
+public typealias CapsuleVideoEntry = VideoProductionEntry
 
 /**
  * Backward-compatible alias — a `CapsuleVideoPlan` **is** a
  * [VideoProductionPlan] (CAP-ENGINE-DECOUPLING US-1). Prefer the neutral type in
  * new code.
  */
-typealias CapsuleVideoPlan = VideoProductionPlan
+public typealias CapsuleVideoPlan = VideoProductionPlan
 
 /**
  * Legacy deck-file accessor — the neutral field is
@@ -27,4 +27,4 @@ typealias CapsuleVideoPlan = VideoProductionPlan
     "Neutralized vocabulary: use VideoProductionEntry.visual",
     ReplaceWith("visual.file"),
 )
-val VideoProductionEntry.deckFile: File get() = visual.file
+public val VideoProductionEntry.deckFile: File get() = visual.file

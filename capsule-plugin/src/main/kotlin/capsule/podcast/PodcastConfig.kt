@@ -27,7 +27,7 @@ package capsule.podcast
  *        MP3 file (default `""` — the task resolves a default under
  *        `build/capsule/<deckName>-podcast.mp3` when blank).
  */
-data class PodcastConfig(
+public data class PodcastConfig(
     val enabled: Boolean = false,
     val outputFile: String = "",
 )

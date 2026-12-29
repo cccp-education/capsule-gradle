@@ -8,7 +8,7 @@ import java.io.File
  * @property variant   the target of the render.
  * @property videoFile  `<variant.id>.mp4` under the rendered video directory.
  */
-data class ViralVariantRenderEntry(
+public data class ViralVariantRenderEntry(
     val variant: ViralVariant,
     val videoFile: File,
 )
@@ -17,7 +17,7 @@ data class ViralVariantRenderEntry(
  * Ordered render plan for a viral campaign (CAP-SHORT US-1b): one MP4 per
  * variant, in the batch matrix order.
  */
-data class ViralVariantRenderPlan(
+public data class ViralVariantRenderPlan(
     val entries: List<ViralVariantRenderEntry>,
 ) {
     val size: Int get() = entries.size
@@ -31,7 +31,7 @@ data class ViralVariantRenderPlan(
  * Outcome of a render pass: which variants were produced, skipped (economy of
  * ink) or failed.
  */
-data class ViralRenderResult(
+public data class ViralRenderResult(
     val rendered: List<String>,
     val skipped: List<String>,
     val failed: List<String>,
@@ -58,14 +58,14 @@ data class ViralRenderResult(
  * Pure — no Gradle, no I/O of its own (the seams do the work; the validity
  * predicate is injected).
  */
-object ViralVariantRenderer {
+public object ViralVariantRenderer {
     /** Container of the per-variant short-form video. */
-    const val VIDEO_EXTENSION: String = "mp4"
+    public const val VIDEO_EXTENSION: String = "mp4"
 
     /**
      * Names the per-variant output file `<variant.id>.mp4` under [renderedVideoDir].
      */
-    fun plan(
+    public fun plan(
         variants: List<ViralVariant>,
         renderedVideoDir: File,
     ): ViralVariantRenderPlan =
@@ -83,7 +83,7 @@ object ViralVariantRenderer {
      * (economy of ink). [isRenderable] decides whether an existing file is a
      * valid result to reuse.
      */
-    fun pending(
+    public fun pending(
         plan: ViralVariantRenderPlan,
         isRenderable: (File) -> Boolean,
     ): List<ViralVariantRenderEntry> = plan.entries.filterNot { isRenderable(it.videoFile) }
@@ -98,7 +98,7 @@ object ViralVariantRenderer {
      * @param capture   renders the source into [target] (`true` on success).
      * @param replicate copies a produced video to another variant (`true` on success).
      */
-    fun render(
+    public fun render(
         plan: ViralVariantRenderPlan,
         isRenderable: (File) -> Boolean,
         capture: (target: File) -> Boolean,

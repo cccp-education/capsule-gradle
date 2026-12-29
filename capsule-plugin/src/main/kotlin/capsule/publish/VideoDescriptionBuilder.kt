@@ -16,15 +16,15 @@ import video.kernel.publish.VideoPublicationLimits
  *
  * Pure — no I/O.
  */
-object VideoDescriptionBuilder {
+public object VideoDescriptionBuilder {
     /** Characters YouTube rejects in a description (neutral kernel source of truth). */
-    val FORBIDDEN_CHARS: Set<Char> = VideoPublicationLimits.FORBIDDEN_CHARS
+    public val FORBIDDEN_CHARS: Set<Char> = VideoPublicationLimits.FORBIDDEN_CHARS
 
     /**
      * @param text                   the description, free of [FORBIDDEN_CHARS].
      * @param strippedForbiddenChars how many forbidden characters were removed.
      */
-    data class Result(
+    public data class Result(
         val text: String,
         val strippedForbiddenChars: Int,
     )
@@ -34,7 +34,7 @@ object VideoDescriptionBuilder {
      * [chapterLines] and [tags] (each prefixed with `#` when needed), then strips
      * every [FORBIDDEN_CHARS].
      */
-    fun build(
+    public fun build(
         title: String,
         chapterLines: List<String> = emptyList(),
         tags: List<String> = emptyList(),

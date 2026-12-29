@@ -2,8 +2,8 @@ package capsule
 
 import capsule.feed.SlideSegment
 
-object SubtitleTimingCalculator {
-    fun calculate(
+public object SubtitleTimingCalculator {
+    public fun calculate(
         slides: List<SlideSegment>,
         durations: List<Double>,
     ): List<SubtitleEntry> {
@@ -45,7 +45,7 @@ object SubtitleTimingCalculator {
      * @param reversals pronunciation→display substitutions (see
      *        [SubtitleTextNormalizer]).
      */
-    fun calculateFromCartons(
+    public fun calculateFromCartons(
         slides: List<SlideSegment>,
         durations: List<Double>,
         maxChars: Int = SubtitleCartoner.DEFAULT_MAX_CHARS,

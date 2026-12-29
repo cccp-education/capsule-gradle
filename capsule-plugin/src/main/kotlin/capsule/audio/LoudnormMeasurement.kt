@@ -10,7 +10,7 @@ package capsule.audio
  *
  * Pure — no I/O.
  */
-data class LoudnormMeasurement(
+public data class LoudnormMeasurement(
     val inputI: Double,
     val inputTp: Double,
     val inputLra: Double,

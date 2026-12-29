@@ -10,15 +10,15 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "Filesystem-bound: reads capsule context JSON and writes parsed results")
-open class CapsuleParseContextTask : DefaultTask() {
+public open class CapsuleParseContextTask : DefaultTask() {
     @get:Internal
-    val contextFile: RegularFileProperty = project.objects.fileProperty()
+    public val contextFile: RegularFileProperty = project.objects.fileProperty()
 
     @get:OutputFile
-    val outputFile: RegularFileProperty = project.objects.fileProperty()
+    public val outputFile: RegularFileProperty = project.objects.fileProperty()
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val input = contextFile.asFile.get()
         val output = outputFile.asFile.get()
         output.parentFile.mkdirs()

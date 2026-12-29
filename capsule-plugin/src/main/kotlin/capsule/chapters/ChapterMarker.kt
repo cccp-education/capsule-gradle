@@ -10,21 +10,21 @@ import java.io.File
  * - available → [ChapterMarkerImpl]
  * - unavailable + strict → throw
  */
-interface ChapterMarker {
-    fun format(
+public interface ChapterMarker {
+    public fun format(
         chapters: List<ChapterEntry>,
         outputFile: File,
     ): Boolean
 
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
-    fun name(): String
+    public fun name(): String
 }
 
 /**
  * One chapter segment with title, start and end timestamps in milliseconds.
  */
-data class ChapterEntry(
+public data class ChapterEntry(
     val title: String,
     val startMs: Long,
     val endMs: Long,
@@ -34,8 +34,8 @@ data class ChapterEntry(
  * Pure command object — builds JSON content from chapter entries.
  * No I/O, no Gradle dependencies, fully unit-testable.
  */
-object ChapterMetadataCommand {
-    fun buildJson(chapters: List<ChapterEntry>): String {
+public object ChapterMetadataCommand {
+    public fun buildJson(chapters: List<ChapterEntry>): String {
         val sb = StringBuilder()
         sb.appendLine("[")
         chapters.forEachIndexed { index, entry ->
@@ -63,7 +63,7 @@ object ChapterMetadataCommand {
 /**
  * Real implementation — writes chapter metadata JSON to disk.
  */
-class ChapterMarkerImpl(
+public class ChapterMarkerImpl(
     private val ffmpegPath: String,
 ) : ChapterMarker {
     override fun format(
@@ -85,7 +85,7 @@ class ChapterMarkerImpl(
  * No-op implementation — writes empty JSON array.
  * Used when chapters are disabled or ffmpeg is unavailable.
  */
-class NoOpChapterMarker : ChapterMarker {
+public class NoOpChapterMarker : ChapterMarker {
     override fun format(
         chapters: List<ChapterEntry>,
         outputFile: File,

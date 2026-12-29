@@ -16,20 +16,20 @@ package capsule
  * factories ([PlaywrightFactory]/[ScreenshotFactory]) so that tests can
  * inject fakes without touching Playwright/FFmpeg.
  */
-object CaptureResolver {
+public object CaptureResolver {
     /** Factory for [PlaywrightCaptureImpl] (real Playwright recording). */
-    fun interface PlaywrightFactory {
-        fun create(): PlaywrightCapture
+    public fun interface PlaywrightFactory {
+        public fun create(): PlaywrightCapture
     }
 
     /** Factory for [ScreenshotCaptureImpl] (PNG + FFmpeg per slide). */
-    fun interface ScreenshotFactory {
-        fun create(): PlaywrightCapture
+    public fun interface ScreenshotFactory {
+        public fun create(): PlaywrightCapture
     }
 
     /** Factory for [RemotionCaptureImpl] (frame-by-frame animated render). */
-    fun interface RemotionFactory {
-        fun create(): PlaywrightCapture
+    public fun interface RemotionFactory {
+        public fun create(): PlaywrightCapture
     }
 
     /**
@@ -47,7 +47,7 @@ object CaptureResolver {
      * @throws IllegalStateException if strict mode is enabled and the
      *         selected engine is not available
      */
-    fun resolve(
+    public fun resolve(
         strategy: CaptureStrategy,
         strict: Boolean,
         playwrightFactory: PlaywrightFactory,

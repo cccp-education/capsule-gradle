@@ -9,6 +9,6 @@ package capsule.audio
  * *not* throw — they return `false` so the caller keeps the original
  * video (backward compatibility, pattern [capsule.VideoFormatConverter]).
  */
-class AudioPostException(
+public class AudioPostException(
     message: String,
 ) : RuntimeException(message)

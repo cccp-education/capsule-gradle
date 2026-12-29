@@ -21,7 +21,7 @@ import java.io.File
  * Pure object — no I/O except via the injected [VideoFormatConverter] and
  * `probeDuration` lambda. Fully testable.
  */
-object FormatConversion {
+public object FormatConversion {
     /**
      * @param finalVideo    the WebM produced by the capture+burn-in step
      * @param format        the resolved output format
@@ -31,7 +31,7 @@ object FormatConversion {
      * @return the final video file (WebM for WEBM/BOTH, MP4 for MP4 success,
      *         WebM on MP4 failure)
      */
-    fun convertIfNeeded(
+    public fun convertIfNeeded(
         finalVideo: File,
         format: OutputFormat,
         converter: VideoFormatConverter,

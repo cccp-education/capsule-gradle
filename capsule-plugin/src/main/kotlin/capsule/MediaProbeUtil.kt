@@ -14,11 +14,11 @@ import java.io.File
  * the kernel's pure [video.kernel.FfprobeDurationParser]. This makes capsule and
  * hyperframes parse ffprobe output identically instead of each carrying its own.
  */
-object MediaProbeUtil {
+public object MediaProbeUtil {
     /**
      * Probes the duration of a media file with ffprobe (default binary).
      */
-    fun probeDuration(file: File): Double = probeDuration(file, "ffprobe")
+    public fun probeDuration(file: File): Double = probeDuration(file, "ffprobe")
 
     /**
      * Probes the duration of a media file with the ffprobe binary at [ffprobePath].
@@ -26,7 +26,7 @@ object MediaProbeUtil {
      * @return duration in seconds, or 0.0 when ffprobe is missing, fails, or
      *         prints something that is not a number.
      */
-    fun probeDuration(
+    public fun probeDuration(
         file: File,
         ffprobePath: String,
     ): Double = FfprobeDurationProbe(ffprobePath).probeSeconds(file)
@@ -34,12 +34,12 @@ object MediaProbeUtil {
     /**
      * Returns true if ffprobe is available in the system PATH.
      */
-    fun isFfprobeAvailable(): Boolean = isFfprobeAvailable("ffprobe")
+    public fun isFfprobeAvailable(): Boolean = isFfprobeAvailable("ffprobe")
 
     /**
      * Returns true if the ffprobe binary at [ffprobePath] is available and executable.
      */
-    fun isFfprobeAvailable(ffprobePath: String): Boolean = ProcessRunner.probe(ffprobePath, "-version")
+    public fun isFfprobeAvailable(ffprobePath: String): Boolean = ProcessRunner.probe(ffprobePath, "-version")
 
     /**
      * Returns true when [file] carries at least one audio stream.
@@ -50,7 +50,7 @@ object MediaProbeUtil {
      * fails, the answer is `true` (let the caller attempt and degrade) — the
      * probe must never turn a cosmetic optimisation into a hard failure.
      */
-    fun hasAudioStream(
+    public fun hasAudioStream(
         file: File,
         ffprobePath: String = "ffprobe",
     ): Boolean =

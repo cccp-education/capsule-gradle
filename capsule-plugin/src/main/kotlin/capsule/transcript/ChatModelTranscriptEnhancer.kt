@@ -21,7 +21,7 @@ import dev.langchain4j.model.chat.ChatModel
  * answer is not a failure, it is a no-op). A **transient** LLM error
  * (transport, 429/503, timeout) also degrades to [template] via [LlmResilience].
  */
-class ChatModelTranscriptEnhancer(
+public class ChatModelTranscriptEnhancer(
     private val model: ChatModel,
 ) : TranscriptLlmEnhancer {
     override fun enhance(

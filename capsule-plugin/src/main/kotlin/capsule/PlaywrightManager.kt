@@ -11,8 +11,8 @@ import java.nio.file.Paths
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 
-interface PlaywrightCapture {
-    fun capture(
+public interface PlaywrightCapture {
+    public fun capture(
         deckHtmlPath: String,
         outputDir: File,
         viewportWidth: Int,
@@ -20,11 +20,11 @@ interface PlaywrightCapture {
         slideDurations: List<Double>,
     )
 
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
-    fun name(): String
+    public fun name(): String
 
-    fun close()
+    public fun close()
 
     /**
      * Container the engine writes, without the dot.
@@ -35,7 +35,7 @@ interface PlaywrightCapture {
      * The downstream steps derive their file names and audio codec from this
      * rather than assuming WebM.
      */
-    fun outputExtension(): String = "webm"
+    public fun outputExtension(): String = "webm"
 }
 
 /**
@@ -55,7 +55,7 @@ internal fun headlessChromiumOptions(): BrowserType.LaunchOptions =
         .setHeadless(true)
         .setArgs(listOf("--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"))
 
-class PlaywrightCaptureImpl(
+public class PlaywrightCaptureImpl(
     private val timeout: Double = 120_000.0,
     private val transitionPause: Double = 500.0,
     private val endMargin: Double = 2000.0,
@@ -149,7 +149,7 @@ class PlaywrightCaptureImpl(
     }
 }
 
-class NoOpPlaywrightCapture : PlaywrightCapture {
+public class NoOpPlaywrightCapture : PlaywrightCapture {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-playwright"
@@ -167,7 +167,7 @@ class NoOpPlaywrightCapture : PlaywrightCapture {
 
     override fun close() {}
 
-    companion object {
+    public companion object {
         private val MINIMAL_WEBM: ByteArray =
             "1a45dfa301000000000000001f4286810142f7810142f2810442f381084282847765626d42878104428581021853806701000000000000001e1549a96601000000000000000d2ad7b1830f4240448984000000000000000000"
                 .chunked(2)
@@ -176,7 +176,7 @@ class NoOpPlaywrightCapture : PlaywrightCapture {
     }
 }
 
-class CapturingException(
+public class CapturingException(
     message: String,
 ) : RuntimeException(message)
 
@@ -191,7 +191,7 @@ class CapturingException(
  * converts each PNG to a `slide-N.webm` of the exact slide duration, and finally
  * concatenates all per-slide WebMs via the FFmpeg concat demuxer.
  */
-class ScreenshotCaptureImpl(
+public class ScreenshotCaptureImpl(
     private val timeout: Double = 120_000.0,
     private val ffmpegPath: String = "ffmpeg",
     private val encodeParallelism: Int = 4,

@@ -24,12 +24,12 @@ import java.io.File
  *
  * Pure string transforms plus file I/O for [read]; no Gradle, no Playwright.
  */
-object RevealJsScriptContract {
+public object RevealJsScriptContract {
     private val manimMarkerRegex = Regex("""\[manim:(\w+)]""")
     private const val HTML_MARKER = "[html]"
 
     /** Serializes [script] into the plain-text `-script.txt` contract. */
-    fun write(script: VideoScript): String {
+    public fun write(script: VideoScript): String {
         require(script.segments.isNotEmpty()) { "VideoScript.segments must not be empty" }
         val sb = StringBuilder()
         sb.append("=== CAPSULE SCRIPT : ${script.name} ===")
@@ -55,7 +55,7 @@ object RevealJsScriptContract {
     }
 
     /** Parses a `-script.txt` file back into a [VideoScript]. */
-    fun read(file: File): VideoScript {
+    public fun read(file: File): VideoScript {
         val lines = file.readLines()
         val header = lines.firstOrNull()?.trim().orEmpty()
         val declaredName =

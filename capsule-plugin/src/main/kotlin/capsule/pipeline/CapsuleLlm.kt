@@ -14,10 +14,10 @@ package capsule.pipeline
  *  - [propose]  → the `propose-context` node (returns a content plan JSON blob).
  *  - [generate] → the `generate-speaker-notes` node (returns enriched AsciiDoc).
  */
-interface CapsuleLlm {
+public interface CapsuleLlm {
     /** Calls the LLM with the propose-context prompt; returns a content plan JSON blob. */
-    fun propose(prompt: String): String
+    public fun propose(prompt: String): String
 
     /** Calls the LLM with the generate-speaker-notes prompt; returns enriched speaker notes AsciiDoc. */
-    fun generate(prompt: String): String
+    public fun generate(prompt: String): String
 }

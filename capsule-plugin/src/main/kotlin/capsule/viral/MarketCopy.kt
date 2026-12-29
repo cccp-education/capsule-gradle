@@ -17,7 +17,7 @@ package capsule.viral
  * @property caption  platform caption (may be blank).
  * @property hashtags platform hashtags (may be empty).
  */
-data class MarketCopy(
+public data class MarketCopy(
     val language: String,
     val platform: ViralPlatform,
     val hook: String,

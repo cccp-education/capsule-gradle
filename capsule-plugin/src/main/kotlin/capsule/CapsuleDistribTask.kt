@@ -9,9 +9,9 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "Filesystem-bound: invokes FFmpeg process for video cropping")
-open class CapsuleDistribTask : DefaultTask() {
+public open class CapsuleDistribTask : DefaultTask() {
     @get:OutputDirectory
-    val outputDir: DirectoryProperty = project.objects.directoryProperty()
+    public val outputDir: DirectoryProperty = project.objects.directoryProperty()
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -27,7 +27,7 @@ open class CapsuleDistribTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val capDir =
             project.layout.buildDirectory
                 .dir(

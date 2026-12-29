@@ -824,3 +824,10 @@ Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`
 _Dette N1_ : porter les tests de comportement QC au noyau `video-kernel` (le noyau ne teste que la surface API).
 
 _Session 238_ : **GBL-002-DIST-EXTRACT US-2** — tests migrés du runner vers `capsule.distribution` (publisher/calendar/analytics/tâches, transport mocké) ; CI `49522849608` verte.
+
+== Session 251 (2026-12-29) — CNV-21-4 : convention `quality`
+
+Aucun test ajouté/supprimé. 4 tests `test` migrés (avertissement de dépréciation
+`Project.tasks.create` → `tasks.register(...).get()`) :
+`AggregateCampaignAnalyticsTaskTest`, `PlanCampaignCalendarTaskTest` ×2,
+`PublishCampaignToTikTokTaskTest`. Comportement identique. Preuve = CI `test.yml`.

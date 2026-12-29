@@ -13,11 +13,11 @@ import video.kernel.publish.TikTokPublishCommand
  * touching the network. It is **never** the default: the task exposes it only
  * behind `-PtiktokMock=true`, and the publication report is marked `mock=true`.
  */
-class MockHttpTransport(
+public class MockHttpTransport(
     private val publishIdPrefix: String = "mock",
     private val remoteStatus: String = "PUBLISH_COMPLETE",
 ) : HttpTransport {
-    val requests: MutableList<PublishHttpRequest> = mutableListOf()
+    public val requests: MutableList<PublishHttpRequest> = mutableListOf()
     private var sequence: Int = 0
 
     override fun send(request: PublishHttpRequest): PublishHttpResponse {

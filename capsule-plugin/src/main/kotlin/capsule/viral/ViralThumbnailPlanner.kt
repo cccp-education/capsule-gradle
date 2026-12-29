@@ -15,12 +15,12 @@ package capsule.viral
  *
  * Pure — no Gradle, no I/O.
  */
-object ViralThumbnailPlanner {
+public object ViralThumbnailPlanner {
     /** YouTube thumbnail landscape width (px). */
-    const val LANDSCAPE_WIDTH: Int = 1280
+    public const val LANDSCAPE_WIDTH: Int = 1280
 
     /** YouTube thumbnail landscape height (px). */
-    const val LANDSCAPE_HEIGHT: Int = 720
+    public const val LANDSCAPE_HEIGHT: Int = 720
 
     /**
      * Plans the thumbnail for [storyboard].
@@ -28,7 +28,7 @@ object ViralThumbnailPlanner {
      * @param storyboard the validated storyboard.
      * @return the thumbnail plan (overlay text + dimensions + source beat role).
      */
-    fun plan(storyboard: ViralStoryboard): ThumbnailPlan {
+    public fun plan(storyboard: ViralStoryboard): ThumbnailPlan {
         val overlay =
             storyboard.hookBeat
                 ?.intent
@@ -60,7 +60,7 @@ object ViralThumbnailPlanner {
  * @property width       cover width (px).
  * @property height      cover height (px).
  */
-data class ThumbnailPlan(
+public data class ThumbnailPlan(
     val overlayText: String,
     val language: String,
     val platform: ViralPlatform,

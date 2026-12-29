@@ -26,7 +26,7 @@ import java.io.File
  * `- term: definition`) are skipped. Non-`Glossary` sections are ignored.
  * Glossary absent → video not blocked (fallback no-op, backward compat strict).
  */
-object GlossaryLoader {
+public object GlossaryLoader {
     /**
      * Loads the glossary section from [glossaryFile], truncated to
      * [maxTokens].
@@ -38,7 +38,7 @@ object GlossaryLoader {
      * @return the `==== Official Glossary (glossary)\n...` section, truncated
      *         to [maxTokens]. Blank when no usable payload or zero budget.
      */
-    fun load(
+    public fun load(
         glossaryFile: File,
         maxTokens: Int,
     ): String {

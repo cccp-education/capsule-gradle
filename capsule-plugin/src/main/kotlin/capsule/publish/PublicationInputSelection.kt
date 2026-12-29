@@ -10,7 +10,7 @@ import java.io.File
  * @property ambiguous `true` when several videos were possible and no explicit
  *                      language picked one — the caller must warn.
  */
-data class VideoSelection(
+public data class VideoSelection(
     val file: File?,
     val candidates: Int,
     val ambiguous: Boolean,
@@ -23,7 +23,7 @@ data class VideoSelection(
  * `files.first()` silently uploaded an arbitrary one; this object makes the
  * choice deterministic and testable without a Gradle build.
  */
-object PublicationInputSelection {
+public object PublicationInputSelection {
     /**
      * Deterministic video choice:
      * 1. a single MP4 → that file;
@@ -31,7 +31,7 @@ object PublicationInputSelection {
      *    `<deck>_<lang>.mp4` convention);
      * 3. otherwise the lexicographically first MP4, flagged [VideoSelection.ambiguous].
      */
-    fun selectVideo(
+    public fun selectVideo(
         videos: Collection<File>,
         languageCode: String,
     ): VideoSelection {
@@ -52,7 +52,7 @@ object PublicationInputSelection {
      * Chapter lines from the generated `chapters.txt` when it has content, else
      * the configured lines. Never invents a chapter.
      */
-    fun chapterLines(
+    public fun chapterLines(
         chaptersFile: File?,
         configured: List<String>,
     ): List<String> {

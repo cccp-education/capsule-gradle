@@ -14,7 +14,7 @@ import dev.langchain4j.model.chat.ChatModel
  * identically to a split system+user pair, and keeping a single string
  * contract keeps [CapsulePipelineGraph] free from langchain4j message types.
  */
-class ChatModelCapsuleLlm(
+public class ChatModelCapsuleLlm(
     private val model: ChatModel,
 ) : CapsuleLlm {
     override fun propose(prompt: String): String = chat(prompt)

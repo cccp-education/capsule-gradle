@@ -14,7 +14,7 @@ import java.io.File
  * Pattern: [capsule.SubtitleBurnInCommand] / `capsule.audio.AudioPostCommand`.
  * Pure — no I/O.
  */
-object SpeechRecognizerCommand {
+public object SpeechRecognizerCommand {
     /**
      * Builds the argv that transcribes [audio] into [outputDir].
      *
@@ -24,7 +24,7 @@ object SpeechRecognizerCommand {
      * @param language       the language hint, blank to let the CLI auto-detect.
      * @param outputDir      directory the CLI writes `<audio>.txt` into.
      */
-    fun args(
+    public fun args(
         executablePath: String,
         audio: File,
         model: String,

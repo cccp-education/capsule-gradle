@@ -18,7 +18,7 @@ package capsule.timeline
  * @param avanceSeconds how far the visual leads the voice within a slide
  *        (applied to every slide but the first, whose voice starts the timeline).
  */
-data class TimelineConfig(
+public data class TimelineConfig(
     val fps: Int = 30,
     val leadSeconds: Double = 0.0,
     val tailSeconds: Double = 0.0,
@@ -40,7 +40,7 @@ data class TimelineConfig(
  * @param frameCount      integer number of frames the slide is displayed (>= 1).
  * @param voiceStartFrame frame at which the slide's voice begins (>= [startFrame]).
  */
-data class TimelineEntry(
+public data class TimelineEntry(
     val slideIndex: Int,
     val startFrame: Long,
     val frameCount: Long,
@@ -56,7 +56,7 @@ data class TimelineEntry(
 }
 
 /** A full capsule timeline at a fixed [fps]. */
-data class Timeline(
+public data class Timeline(
     val fps: Int,
     val entries: List<TimelineEntry>,
 ) {
@@ -67,15 +67,15 @@ data class Timeline(
 /**
  * Pure builder of a [Timeline] from per-slide audio durations.
  */
-object TimelineBuilder {
+public object TimelineBuilder {
     /** Rounds [seconds] to whole frames at [fps], never below zero. */
-    fun framesFor(
+    public fun framesFor(
         seconds: Double,
         fps: Int,
     ): Long = kotlin.math.max(0L, kotlin.math.round(seconds * fps).toLong())
 
     /** Converts [frames] at [fps] back to an exact duration in seconds. */
-    fun secondsFor(
+    public fun secondsFor(
         frames: Long,
         fps: Int,
     ): Double = if (fps > 0) frames.toDouble() / fps else 0.0
@@ -87,7 +87,7 @@ object TimelineBuilder {
      * the first starts after the `lead`, the last also carries the `tail`, and a
      * non-first slide's voice starts `avance` frames after its visual start.
      */
-    fun build(
+    public fun build(
         durations: List<Double>,
         config: TimelineConfig = TimelineConfig(),
     ): Timeline {

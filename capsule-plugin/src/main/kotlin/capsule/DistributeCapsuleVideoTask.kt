@@ -29,19 +29,19 @@ import java.io.File
  * the copy is skipped (idempotent re-distribution).
  */
 @DisableCachingByDefault(because = "Filesystem copy to versioned destination")
-abstract class DistributeCapsuleVideoTask : DefaultTask() {
+public abstract class DistributeCapsuleVideoTask : DefaultTask() {
     @get:Input
-    abstract val videoDestinationDir: Property<String>
+    public abstract val videoDestinationDir: Property<String>
 
     @get:Input
-    abstract val versioning: Property<String>
+    public abstract val versioning: Property<String>
 
     @get:Input
-    abstract val versionPrefix: Property<String>
+    public abstract val versionPrefix: Property<String>
 
     /** CAP-MP4 — output format filter (WEBM only, MP4 only, or both). */
     @get:Input
-    abstract val format: Property<String>
+    public abstract val format: Property<String>
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -53,7 +53,7 @@ abstract class DistributeCapsuleVideoTask : DefaultTask() {
     private var capsuleExtensionCache: CapsuleExtension? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val capDir =
             project.layout.buildDirectory
                 .dir(

@@ -21,11 +21,11 @@ import video.kernel.segment.VideoSegment
  *
  * Pure — no I/O, no Gradle, no Playwright.
  */
-object RevealJsSpeakerNoteParser {
+public object RevealJsSpeakerNoteParser {
     /** Level-2 heading (`== Title`) starts a reveal.js slide. */
     private const val SLIDE_HEADING_LEVEL: Int = 2
 
-    fun parse(
+    public fun parse(
         adocContent: String,
         deckName: String,
     ): VideoScript {

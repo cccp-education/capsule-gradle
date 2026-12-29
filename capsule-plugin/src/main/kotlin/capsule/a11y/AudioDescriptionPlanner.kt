@@ -11,7 +11,7 @@ package capsule.a11y
  * - [startSeconds] must be `>= 0`.
  * - [endSeconds] must be strictly greater than [startSeconds].
  */
-data class NarrationWindow(
+public data class NarrationWindow(
     val startSeconds: Double,
     val endSeconds: Double,
 ) {
@@ -37,7 +37,7 @@ data class NarrationWindow(
  * - [text] must not be blank.
  * - [durationSeconds] must be strictly positive.
  */
-data class AudioDescriptionCue(
+public data class AudioDescriptionCue(
     val text: String,
     val durationSeconds: Double,
 ) {
@@ -55,7 +55,7 @@ data class AudioDescriptionCue(
  * By construction a segment lies entirely inside a silence: it never overlaps
  * the narration.
  */
-data class AudioDescriptionSegment(
+public data class AudioDescriptionSegment(
     val text: String,
     val startSeconds: Double,
     val endSeconds: Double,
@@ -77,7 +77,7 @@ data class AudioDescriptionSegment(
  * for every cue: nothing is silently dropped, and nothing is squeezed over the
  * narration.
  */
-data class AudioDescriptionScript(
+public data class AudioDescriptionScript(
     val segments: List<AudioDescriptionSegment>,
     val unplaced: List<AudioDescriptionCue> = emptyList(),
 ) {
@@ -103,9 +103,9 @@ data class AudioDescriptionScript(
  * No I/O, no TTS, no FFmpeg: US-3 consumes this plan to synthesize and mix the
  * description.
  */
-object AudioDescriptionPlanner {
+public object AudioDescriptionPlanner {
     /** Default minimum silence length accepted for placing a cue. */
-    const val DEFAULT_MIN_GAP_SECONDS: Double = 0.5
+    public const val DEFAULT_MIN_GAP_SECONDS: Double = 0.5
 
     /**
      * Places [cues] into the silences of [narration].
@@ -116,7 +116,7 @@ object AudioDescriptionPlanner {
      * @param totalDurationSeconds optional clip length; when provided, the silence
      *                             after the last narration window is usable too.
      */
-    fun plan(
+    public fun plan(
         cues: List<AudioDescriptionCue>,
         narration: List<NarrationWindow>,
         minGapSeconds: Double = DEFAULT_MIN_GAP_SECONDS,

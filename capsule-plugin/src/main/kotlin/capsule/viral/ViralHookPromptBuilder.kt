@@ -12,7 +12,7 @@ package capsule.viral
  * Pattern: [capsule.transcript.TranscriptPromptBuilder] (pure prompt builder,
  * no I/O, no LLM call).
  */
-object ViralHookPromptBuilder {
+public object ViralHookPromptBuilder {
     /**
      * Build the hook generation prompt for [plan].
      *
@@ -20,7 +20,7 @@ object ViralHookPromptBuilder {
      *        duration, augmented context).
      * @return the prompt string sent to the LLM.
      */
-    fun buildHookPrompt(plan: ViralHookPlan): String =
+    public fun buildHookPrompt(plan: ViralHookPlan): String =
         buildString {
             appendLine("You write short-form viral hooks for a training product.")
             appendLine()

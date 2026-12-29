@@ -14,7 +14,7 @@ import java.io.File
  * with sensible defaults and inline comments.
  */
 @DisableCachingByDefault(because = "Filesystem-bound: creates a scaffold YAML file")
-open class CapsuleScaffoldTask : DefaultTask() {
+public open class CapsuleScaffoldTask : DefaultTask() {
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
         get() = capsuleExtensionCache ?: project.extensions.getByType(CapsuleExtension::class.java).also { capsuleExtensionCache = it }
@@ -25,7 +25,7 @@ open class CapsuleScaffoldTask : DefaultTask() {
     private var capsuleExtensionCache: CapsuleExtension? = null
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val configFile = File(project.projectDir, capsuleExtension.configPath.get())
 
         if (configFile.exists()) {
@@ -40,7 +40,7 @@ open class CapsuleScaffoldTask : DefaultTask() {
         logger.lifecycle("Scaffolded capsule-context.yml → {}", configFile.absolutePath)
     }
 
-    companion object {
+    public companion object {
         internal val DEFAULT_CAPSULE_CONTEXT_YML =
             """
 # capsule-context.yml — Capsule Gradle configuration

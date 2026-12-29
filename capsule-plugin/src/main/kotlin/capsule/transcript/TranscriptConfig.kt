@@ -25,7 +25,7 @@ package capsule.transcript
  * @param strategy the generation strategy (default [TranscriptStrategy.TEMPLATE]
  *        — deterministic, no LLM required).
  */
-data class TranscriptConfig(
+public data class TranscriptConfig(
     val enabled: Boolean = false,
     val strategy: TranscriptStrategy = TranscriptStrategy.TEMPLATE,
 )
@@ -43,18 +43,18 @@ data class TranscriptConfig(
  *   Requires `LlmBuildService` (codebase LLM hub). Falls back to the
  *   template if the LLM returns blank/invalide (degraded mode).
  */
-enum class TranscriptStrategy {
+public enum class TranscriptStrategy {
     TEMPLATE,
     LLM,
     ;
 
-    companion object {
+    public companion object {
         /**
          * Case-insensitive parse. Falls back to [TEMPLATE] for
          * null/blank/unknown values (backward compat — existing
          * configs without `transcript.strategy` keep the template
          * behavior).
          */
-        fun fromString(value: String?): TranscriptStrategy = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: TEMPLATE
+        public fun fromString(value: String?): TranscriptStrategy = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: TEMPLATE
     }
 }

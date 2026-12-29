@@ -16,15 +16,15 @@ package capsule.ci
  * Tests that use NoOp engines (NoOpPlaywrightCapture, noop TTS) do NOT need
  * this guard — only tests that launch a real Chromium browser.
  */
-data class PlaywrightTestGuard(
+public data class PlaywrightTestGuard(
     val hasRunPlaywrightTestsProperty: Boolean,
     val isCi: Boolean,
 ) {
-    fun shouldRun(): Boolean = hasRunPlaywrightTestsProperty || isCi
+    public fun shouldRun(): Boolean = hasRunPlaywrightTestsProperty || isCi
 
-    fun shouldSkip(): Boolean = !shouldRun()
+    public fun shouldSkip(): Boolean = !shouldRun()
 
-    fun skipReason(): String =
+    public fun skipReason(): String =
         if (shouldRun()) {
             ""
         } else {

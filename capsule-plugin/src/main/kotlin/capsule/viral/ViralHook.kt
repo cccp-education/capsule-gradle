@@ -15,7 +15,7 @@ package capsule.viral
  * @property message the campaign message / point of view.
  * @property cta     closing call to action (may be blank).
  */
-data class ViralHook(
+public data class ViralHook(
     val hook: String,
     val message: String,
     val cta: String,

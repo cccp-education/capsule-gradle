@@ -13,14 +13,14 @@ package capsule.transcript
  * Pattern: [capsule.pipeline.DefaultCapsulePromptBuilder] (pure prompt builder,
  * no I/O, no LLM call).
  */
-object TranscriptPromptBuilder {
+public object TranscriptPromptBuilder {
     /**
      * Build the enrichment prompt for [plan].
      *
      * @param plan the transcript plan (deck name, segments, language).
      * @return the prompt string sent to the LLM for enrichment.
      */
-    fun buildEnhancePrompt(plan: TranscriptPlan): String =
+    public fun buildEnhancePrompt(plan: TranscriptPlan): String =
         buildString {
             appendLine("You are a pedagogical editor for a training capsule transcript.")
             appendLine()

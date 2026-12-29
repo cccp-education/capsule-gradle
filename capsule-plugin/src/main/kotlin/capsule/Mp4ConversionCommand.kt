@@ -15,9 +15,9 @@ import java.io.File
  * convention a video course master should declare. When disabled the argv is
  * byte-identical to the historical one (backward compatibility).
  */
-object Mp4ConversionCommand {
+public object Mp4ConversionCommand {
     /** Builds the ffmpeg argument list transcoding [input] (WebM) to [output] (MP4/H.264). */
-    fun buildArgv(
+    public fun buildArgv(
         ffmpegPath: String,
         input: File,
         output: File,

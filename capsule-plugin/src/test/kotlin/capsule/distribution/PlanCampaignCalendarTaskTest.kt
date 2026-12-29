@@ -38,7 +38,7 @@ class PlanCampaignCalendarTaskTest {
     fun `plans the pending cells and skips the published one`() {
         val project = ProjectBuilder.builder().withProjectDir(dir.toFile()).build()
         val task =
-            project.tasks.create("calendar", PlanCampaignCalendarTask::class.java).apply {
+            project.tasks.register("calendar", PlanCampaignCalendarTask::class.java).get().apply {
                 manifestFile.set(manifest().toFile())
                 publishedReports.from(publishedReport().toFile())
                 start.set("2026-01-05")
@@ -60,7 +60,7 @@ class PlanCampaignCalendarTaskTest {
     fun `a missing manifest yields an empty plan`() {
         val project = ProjectBuilder.builder().withProjectDir(dir.toFile()).build()
         val task =
-            project.tasks.create("calendar", PlanCampaignCalendarTask::class.java).apply {
+            project.tasks.register("calendar", PlanCampaignCalendarTask::class.java).get().apply {
                 start.set("2026-01-05")
                 perWeek.set(3)
                 outputFile.set(dir.resolve("out/campaign-calendar.json").toFile())

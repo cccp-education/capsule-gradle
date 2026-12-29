@@ -29,7 +29,7 @@ import java.io.File
  * [CapsuleVideoTask] pipeline (CR-1 refactor).
  */
 @DisableCachingByDefault(because = "Filesystem-bound: captures one WebM per language via TTS + Playwright")
-open class GenerateCapsuleVideoAllLanguagesTask : CapsuleVideoTask() {
+public open class GenerateCapsuleVideoAllLanguagesTask : CapsuleVideoTask() {
     @TaskAction
     override fun execute() {
         val deckDir = CapsuleFactory.resolveDeckDir(project, capsuleExtension)

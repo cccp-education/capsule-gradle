@@ -22,7 +22,7 @@ import java.io.File
  * @param runner      process seam (test-injectable); returns the captured
  *                    stdout, or an empty string on failure.
  */
-class FfprobeDurationProbe(
+public class FfprobeDurationProbe(
     private val ffprobePath: String = "ffprobe",
     private val runner: (List<String>) -> String = { argv ->
         ProcessRunner.run(argv, timeoutMinutes = ProcessRunner.PROBE_TIMEOUT_MINUTES).output

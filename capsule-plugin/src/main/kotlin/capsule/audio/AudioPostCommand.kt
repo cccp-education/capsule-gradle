@@ -22,7 +22,7 @@ import java.io.File
  * enabled, the BGM file is a second `-i` input and `filter_complex` is
  * used. When BGM is disabled, only `-af` is used (single input).
  */
-object AudioPostCommand {
+public object AudioPostCommand {
     /**
      * Builds the FFmpeg filter graph string for [config].
      *
@@ -32,7 +32,7 @@ object AudioPostCommand {
      *        skipped — degraded mode is the caller's responsibility)
      * @return the filter graph string (for `-filter_complex` or `-af`)
      */
-    fun buildFilterGraph(
+    public fun buildFilterGraph(
         config: AudioPostConfig,
         hasBgmInput: Boolean,
     ): String {
@@ -90,7 +90,7 @@ object AudioPostCommand {
      * @param ffmpegPath the ffmpeg executable path
      * @return the argv list (first element is the ffmpeg path)
      */
-    fun buildArgv(
+    public fun buildArgv(
         videoFile: File,
         bgmFile: File?,
         outputFile: File,
@@ -135,7 +135,7 @@ object AudioPostCommand {
      * Ported from `prepa_electricite_complet/assemble.py`, which measures once
      * then normalises with the measured values plus a make-up gain and a limiter.
      */
-    fun loudnormMeasureArgs(
+    public fun loudnormMeasureArgs(
         videoFile: File,
         config: AudioPostConfig,
         ffmpegPath: String,
@@ -162,7 +162,7 @@ object AudioPostCommand {
      *        caps below the target, so a fixed gain finishes the rise.
      * @param limit  the limiter ceiling (linear, 0..1); `0.63` ≈ -4 dBFS.
      */
-    fun buildTwoPassLoudnorm(
+    public fun buildTwoPassLoudnorm(
         config: AudioPostConfig,
         measured: LoudnormMeasurement,
         gainDb: Double = DEFAULT_MAKEUP_GAIN_DB,
@@ -182,7 +182,7 @@ object AudioPostCommand {
      * ([buildArgv]) already covers. The caller must therefore only route to this
      * path when BGM is disabled.
      */
-    fun buildTwoPassArgv(
+    public fun buildTwoPassArgv(
         videoFile: File,
         outputFile: File,
         config: AudioPostConfig,
@@ -207,11 +207,11 @@ object AudioPostCommand {
     private fun fmt(value: Double): String = String.format(java.util.Locale.US, "%.2f", value)
 
     /** True-peak target used by the two-pass chain (reference value). */
-    const val TWO_PASS_TP: String = "-2"
+    public const val TWO_PASS_TP: String = "-2"
 
     /** Make-up gain applied after loudnorm (reference value, dB). */
-    const val DEFAULT_MAKEUP_GAIN_DB: Double = 1.7
+    public const val DEFAULT_MAKEUP_GAIN_DB: Double = 1.7
 
     /** Limiter ceiling before the encoder (reference value, linear). */
-    const val DEFAULT_LIMITER_LIMIT: Double = 0.63
+    public const val DEFAULT_LIMITER_LIMIT: Double = 0.63
 }

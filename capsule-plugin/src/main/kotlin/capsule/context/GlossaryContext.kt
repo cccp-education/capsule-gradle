@@ -14,6 +14,6 @@ package capsule.context
  *
  * @property terms the ordered glossary entries (may be empty).
  */
-data class GlossaryContext(
+public data class GlossaryContext(
     val terms: List<GlossaryEntry>,
 )

@@ -31,7 +31,7 @@ package capsule.viral
  * @param storyboardFile         path to the storyboard AsciiDoc
  *        (default empty — resolved per campaign).
  */
-data class ViralConfig(
+public data class ViralConfig(
     val enabled: Boolean = false,
     val platform: ViralPlatform = ViralPlatform.TIKTOK,
     val targetDurationSeconds: Int = DEFAULT_DURATION_SECONDS,
@@ -44,15 +44,15 @@ data class ViralConfig(
     val effectiveDurationSeconds: Int
         get() = targetDurationSeconds.coerceIn(MIN_DURATION_SECONDS, MAX_DURATION_SECONDS)
 
-    companion object {
+    public companion object {
         /** Shortest accepted short-form duration (seconds). */
-        const val MIN_DURATION_SECONDS: Int = 15
+        public const val MIN_DURATION_SECONDS: Int = 15
 
         /** Longest accepted short-form duration (seconds). */
-        const val MAX_DURATION_SECONDS: Int = 60
+        public const val MAX_DURATION_SECONDS: Int = 60
 
         /** Default target duration (seconds). */
-        const val DEFAULT_DURATION_SECONDS: Int = 30
+        public const val DEFAULT_DURATION_SECONDS: Int = 30
     }
 }
 
@@ -67,18 +67,18 @@ data class ViralConfig(
  * - [TIKTOK] — TikTok (15-60 s, 9:16). Default.
  * - [REELS] — Instagram Reels (≤ 90 s, 9:16; viral preset capped at 60 s).
  */
-enum class ViralPlatform {
+public enum class ViralPlatform {
     YOUTUBE_SHORT,
     TIKTOK,
     REELS,
     ;
 
-    companion object {
+    public companion object {
         /**
          * Case-insensitive parse. Falls back to [TIKTOK] for
          * null/blank/unknown values (backward compat — existing configs
          * without `viral.platform` keep the TikTok default).
          */
-        fun fromString(value: String?): ViralPlatform = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: TIKTOK
+        public fun fromString(value: String?): ViralPlatform = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: TIKTOK
     }
 }

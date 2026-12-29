@@ -8,8 +8,8 @@ package capsule
  * (`engine=`, `quality=`, `subtitle=`, `subtitleFormat=`, `burnIn=`, `scriptsDir=`)
  * are preserved verbatim so BDD assertions stay green.
  */
-object CapsuleConfigLogger {
-    fun formatConfigLog(config: CapsuleConfig): List<String> =
+public object CapsuleConfigLogger {
+    public fun formatConfigLog(config: CapsuleConfig): List<String> =
         listOf(
             formatTtsLine(config.tts),
             formatCaptureLine(config.capture),

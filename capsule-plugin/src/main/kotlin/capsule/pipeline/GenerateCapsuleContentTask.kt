@@ -42,35 +42,35 @@ import org.gradle.work.DisableCachingByDefault
  *   ./gradlew generateCapsuleContent -Pdeck.file=slides/misc/my-deck.adoc
  */
 @DisableCachingByDefault(because = "LLM content generation")
-abstract class GenerateCapsuleContentTask : DefaultTask() {
+public abstract class GenerateCapsuleContentTask : DefaultTask() {
     /** Source AsciiDoc deck to enrich. */
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val deckFile: RegularFileProperty
+    public abstract val deckFile: RegularFileProperty
 
     /** Rendered augmented context artefact from `collectCapsuleAugmentedContext`. */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val augmentedContextFile: RegularFileProperty
+    public abstract val augmentedContextFile: RegularFileProperty
 
     /** ISO 639-1 target language code. */
     @get:Input
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     /** Enriched speaker notes AsciiDoc output. */
     @get:OutputFile
-    abstract val speakerNotesOutput: RegularFileProperty
+    public abstract val speakerNotesOutput: RegularFileProperty
 
     /** Derived TTS script output. */
     @get:OutputFile
-    abstract val ttsScriptOutput: RegularFileProperty
+    public abstract val ttsScriptOutput: RegularFileProperty
 
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val deck = deckFile.get().asFile
         check(deck.exists()) { "Deck file does not exist: ${deck.path} (set -Pdeck.file=<path> or add a .adoc in slides/misc)" }
         val deckName = deck.nameWithoutExtension

@@ -15,7 +15,7 @@ import java.io.File
  * Distinct from `MediaProbeUtil.probeDuration`, which only reads metadata and
  * therefore cannot see a container whose stream is broken.
  */
-object VideoIntegrityProbe {
+public object VideoIntegrityProbe {
     /**
      * The ffmpeg argv that decodes [file] without producing an output file.
      * Exposed for tests — the decoder command is part of the contract.
@@ -38,7 +38,7 @@ object VideoIntegrityProbe {
      *                       instantaneous, so it defaults to the process-wide
      *                       default rather than the short probe bound.
      */
-    fun probe(
+    public fun probe(
         file: File,
         ffmpegPath: String = "ffmpeg",
         timeoutMinutes: Long = ProcessRunner.DEFAULT_TIMEOUT_MINUTES,

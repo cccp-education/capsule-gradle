@@ -37,9 +37,9 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 @DisableCachingByDefault(because = "Filesystem-bound: injects audio into HTML deck and captures video via Playwright")
-open class CapsuleVideoTask : DefaultTask() {
+public open class CapsuleVideoTask : DefaultTask() {
     @get:OutputDirectory
-    val outputDir: DirectoryProperty = project.objects.directoryProperty()
+    public val outputDir: DirectoryProperty = project.objects.directoryProperty()
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -50,13 +50,13 @@ open class CapsuleVideoTask : DefaultTask() {
 
     private var capsuleExtensionCache: CapsuleExtension? = null
 
-    companion object {
+    public companion object {
         /**
          * Default per-slide capture timeout (5 minutes). A capture that exceeds
          * this bound aborts the parallel run and shuts the executor down.
          * Configurable via the [CapsuleExtension.captureTimeoutMinutes] DSL (CR-2.3).
          */
-        const val DEFAULT_CAPTURE_TIMEOUT_MILLIS: Long = 5 * 60 * 1000L
+        public const val DEFAULT_CAPTURE_TIMEOUT_MILLIS: Long = 5 * 60 * 1000L
 
         /** PRT-06 — sidecar suffix holding the render signature next to a video. */
         internal const val SIGNATURE_SUFFIX: String = ".sig"
@@ -450,7 +450,7 @@ open class CapsuleVideoTask : DefaultTask() {
     }
 
     @TaskAction
-    open fun execute() {
+    public open fun execute() {
         val deckDir = CapsuleFactory.resolveDeckDir(project, capsuleExtension)
         val scriptDir = CapsuleFactory.resolveScriptDir(project, capsuleExtension)
 

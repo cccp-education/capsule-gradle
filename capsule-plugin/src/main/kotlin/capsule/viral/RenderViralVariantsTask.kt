@@ -46,54 +46,54 @@ import java.io.File
  *     -Pcapsule.viral.storyboardFile=storyboard.adoc
  */
 @DisableCachingByDefault(because = "Viral render — Playwright + FFmpeg capture, may call the LLM upstream")
-abstract class RenderViralVariantsTask : DefaultTask() {
+public abstract class RenderViralVariantsTask : DefaultTask() {
     /** Master switch — when false (default), the task is a no-op skip. */
     @get:Input
-    abstract val viralEnabled: Property<Boolean>
+    public abstract val viralEnabled: Property<Boolean>
 
     /** Target languages of the batch matrix. */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     /** Target platforms of the batch matrix (names). */
     @get:Input
-    abstract val platforms: ListProperty<String>
+    public abstract val platforms: ListProperty<String>
 
     /** Short-form duration in [15, 60]. */
     @get:Input
-    abstract val targetDurationSeconds: Property<Int>
+    public abstract val targetDurationSeconds: Property<Int>
 
     /** Directory (relative to the project) holding `<variant.id>.mp4`. */
     @get:Input
-    abstract val renderedVideoDir: Property<String>
+    public abstract val renderedVideoDir: Property<String>
 
     /** FFmpeg executable path (or `noop` for the degraded test path). */
     @get:Input
-    abstract val ffmpegPath: Property<String>
+    public abstract val ffmpegPath: Property<String>
 
     /** When true, an unavailable engine / a failed variant fails the build. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** Capture timeout (milliseconds). */
     @get:Input
-    abstract val captureTimeoutMs: Property<Double>
+    public abstract val captureTimeoutMs: Property<Double>
 
     /** Tolerance (seconds) of the produced duration against the target short-form duration. */
     @get:Input
-    abstract val toleranceSecs: Property<Double>
+    public abstract val toleranceSecs: Property<Double>
 
     /** Validated storyboard AsciiDoc — the beat durations drive the capture. */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val storyboardFile: RegularFileProperty
+    public abstract val storyboardFile: RegularFileProperty
 
     /** Capturable portrait deck (US-1a). */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val deckFile: RegularFileProperty
+    public abstract val deckFile: RegularFileProperty
 
     /** Test seam — the capture engine (defaults to the FFmpeg screenshot socle). */
     @get:Internal
@@ -104,7 +104,7 @@ abstract class RenderViralVariantsTask : DefaultTask() {
     internal var formatConverter: VideoFormatConverter? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!viralEnabled.get()) {
             logger.lifecycle("CAPSULE VIRAL RENDER → skipped (viralEnabled=false)")
             return

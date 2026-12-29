@@ -38,43 +38,43 @@ import java.io.File
  * let the selection be exercised without a real ASR or ffmpeg.
  */
 @DisableCachingByDefault(because = "Runs the external ASR engine; the verdict is a function of the audio content")
-abstract class SelectBestVoiceTakeTask : DefaultTask() {
+public abstract class SelectBestVoiceTakeTask : DefaultTask() {
     /** Master switch — when false, the task is a no-op (opt-in, backward compat). */
     @get:Input
-    val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     @get:Input
-    val maxWordErrorRate: Property<Double> = project.objects.property(Double::class.java).convention(0.15)
+    public val maxWordErrorRate: Property<Double> = project.objects.property(Double::class.java).convention(0.15)
 
     @get:Input
-    val minSnrDb: Property<Double> = project.objects.property(Double::class.java).convention(66.0)
+    public val minSnrDb: Property<Double> = project.objects.property(Double::class.java).convention(66.0)
 
     @get:Input
-    val surplusThreshold: Property<Int> = project.objects.property(Int::class.java).convention(3)
+    public val surplusThreshold: Property<Int> = project.objects.property(Int::class.java).convention(3)
 
     @get:Input
-    val asrExecutablePath: Property<String> = project.objects.property(String::class.java).convention("whisper")
+    public val asrExecutablePath: Property<String> = project.objects.property(String::class.java).convention("whisper")
 
     @get:Input
-    val asrModel: Property<String> = project.objects.property(String::class.java).convention("")
+    public val asrModel: Property<String> = project.objects.property(String::class.java).convention("")
 
     @get:Input
-    val language: Property<String> = project.objects.property(String::class.java).convention("fr")
+    public val language: Property<String> = project.objects.property(String::class.java).convention("fr")
 
     @get:Input
-    val strict: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val strict: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     @get:Input
-    val ffmpegPath: Property<String> = project.objects.property(String::class.java).convention("ffmpeg")
+    public val ffmpegPath: Property<String> = project.objects.property(String::class.java).convention("ffmpeg")
 
     /** Every candidate audio file (`slide-NN.mp3` and `slide-NN-<take>.mp3`). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val audioFiles: ConfigurableFileCollection
+    public abstract val audioFiles: ConfigurableFileCollection
 
     /** The JSON selection report. */
     @get:OutputFile
-    abstract val selectionFile: RegularFileProperty
+    public abstract val selectionFile: RegularFileProperty
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -95,7 +95,7 @@ abstract class SelectBestVoiceTakeTask : DefaultTask() {
     internal var scriptDirOverride: File? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!enabled.get()) {
             logger.lifecycle("CAPSULE VOICE SELECT → skipped (voice.selectBestTake=false)")
             return

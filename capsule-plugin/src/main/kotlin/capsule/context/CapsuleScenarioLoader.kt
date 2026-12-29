@@ -31,7 +31,7 @@ import java.io.File
  * AsciiDoc yields an empty string (backward compatible, no error). A
  * metadata.json whose `type` is not `"content"` is also skipped (graceful no-op).
  */
-object CapsuleScenarioLoader {
+public object CapsuleScenarioLoader {
     private val mapper: ObjectMapper = ObjectMapper()
 
     /**
@@ -49,7 +49,7 @@ object CapsuleScenarioLoader {
      * @return the `==== Pedagogical Scenario (scenario)\n...` section,
      *         truncated to [maxTokens]. Blank when no usable payload or zero budget.
      */
-    fun load(
+    public fun load(
         metadataFile: File?,
         adocFile: File,
         maxTokens: Int,

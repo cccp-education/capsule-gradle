@@ -10,7 +10,7 @@ import capsule.SubtitleTextNormalizer
  * @property startTime line start in seconds (>= 0).
  * @property endTime   line end in seconds (>= [startTime]).
  */
-data class KaraokeLine(
+public data class KaraokeLine(
     val words: List<KaraokeWord>,
     val startTime: Double,
     val endTime: Double,
@@ -35,7 +35,7 @@ data class KaraokeLine(
  *
  * Pure — no I/O, no LLM. The spoken text is the beat intent (never invented).
  */
-object KaraokeWordPlanner {
+public object KaraokeWordPlanner {
     /**
      * Plans the karaoke timeline for [beats], timing words proportionally to
      * their length within each beat window (the default, ASR-free behaviour).
@@ -43,7 +43,7 @@ object KaraokeWordPlanner {
      * @param beats the storyboard beats, in order (intents are the spoken text).
      * @return one [KaraokeLine] per beat, in order, each spanning the beat window.
      */
-    fun plan(beats: List<StoryboardBeat>): List<KaraokeLine> = plan(beats, emptyList(), emptyMap())
+    public fun plan(beats: List<StoryboardBeat>): List<KaraokeLine> = plan(beats, emptyList(), emptyMap())
 
     /**
      * Plans the karaoke timeline for [beats], using real ASR word [timings] where
@@ -59,7 +59,7 @@ object KaraokeWordPlanner {
      * @param reversals PRT-01 dit/lu display substitutions applied to each beat intent
      *        (empty → the intent is shown verbatim).
      */
-    fun plan(
+    public fun plan(
         beats: List<StoryboardBeat>,
         timings: List<TimedWord>,
         reversals: Map<String, String> = emptyMap(),

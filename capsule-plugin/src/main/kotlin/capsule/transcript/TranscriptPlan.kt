@@ -23,7 +23,7 @@ import capsule.feed.SlideSegment
  * @property language    target language code (ISO 639-1), must not be blank.
  * @property outputPath  destination `.adoc` file path, must not be blank.
  */
-data class TranscriptPlan(
+public data class TranscriptPlan(
     val deckName: String,
     val segments: List<SlideSegment>,
     val language: String,

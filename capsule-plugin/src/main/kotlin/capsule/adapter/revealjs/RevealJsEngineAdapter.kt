@@ -29,7 +29,7 @@ import java.util.concurrent.TimeoutException
  * Configuration snapshot the reveal.js engine adapter needs, decoupled from the
  * Gradle extension so the adapter stays testable and the kernel stays neutral.
  */
-data class RevealJsCaptureSettings(
+public data class RevealJsCaptureSettings(
     val playwrightTimeout: Double,
     val defaultSlideDuration: Double,
     val configuredStrategy: CaptureStrategy,
@@ -63,7 +63,7 @@ data class RevealJsCaptureSettings(
  *                                (a standalone visual per segment) and concat.
  * @property captureTimeoutMillis per-segment capture timeout.
  */
-data class RevealJsRenderPlan(
+public data class RevealJsRenderPlan(
     val segments: List<VideoSegment>,
     val segmentDurations: List<Double>,
     val viewportWidth: Int,
@@ -86,7 +86,7 @@ data class RevealJsRenderPlan(
  * A [captureProvider] can be supplied for tests to inject a fake
  * [PlaywrightCapture] (never a real browser); it is invoked once per engine.
  */
-class RevealJsEngineAdapter(
+public class RevealJsEngineAdapter(
     private val settings: RevealJsCaptureSettings,
     private val plan: RevealJsRenderPlan,
     private val logger: Logger = Logging.getLogger(RevealJsEngineAdapter::class.java),
@@ -104,10 +104,10 @@ class RevealJsEngineAdapter(
     }
 
     /** A fresh capture engine — one per parallel worker thread. */
-    fun newCapture(): PlaywrightCapture = captureProvider?.invoke() ?: resolveFromSettings()
+    public fun newCapture(): PlaywrightCapture = captureProvider?.invoke() ?: resolveFromSettings()
 
     /** A single engine reused across a whole-source render. */
-    fun resolveCapture(): PlaywrightCapture = captureProvider?.invoke() ?: (cachedCapture ?: resolveFromSettings().also { cachedCapture = it })
+    public fun resolveCapture(): PlaywrightCapture = captureProvider?.invoke() ?: (cachedCapture ?: resolveFromSettings().also { cachedCapture = it })
 
     /**
      * Resolves the capture engine for the configured strategy, applying the
@@ -328,14 +328,14 @@ class RevealJsEngineAdapter(
             else -> null
         }
 
-    companion object {
+    public companion object {
         /**
          * Concatenates per-slide video files into [outputFile] via the FFmpeg
          * concat demuxer (`-c copy`, no re-encode), then deletes the inputs when
          * the concat succeeds (Economy of Ink).
          */
         @JvmStatic
-        fun concat(
+        public fun concat(
             slideVideos: List<File>,
             outputFile: File,
             ffmpegPath: String = "ffmpeg",

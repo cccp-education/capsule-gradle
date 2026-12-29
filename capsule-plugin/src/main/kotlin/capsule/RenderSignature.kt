@@ -13,9 +13,9 @@ import java.security.MessageDigest
  *
  * Pure — no I/O. The caller supplies the three fingerprints as strings.
  */
-object RenderSignature {
+public object RenderSignature {
     /** Length of the returned hexadecimal signature. */
-    const val LENGTH: Int = 16
+    public const val LENGTH: Int = 16
 
     /**
      * @param engineFingerprint   the capture engine (e.g. `screenshot`, `remotion`).
@@ -23,7 +23,7 @@ object RenderSignature {
      * @param timelineFingerprint the timing that shapes the clip.
      * @return a stable, truncated SHA-256 hex signature (lowercase hex).
      */
-    fun of(
+    public fun of(
         engineFingerprint: String,
         contentFingerprint: String,
         timelineFingerprint: String,

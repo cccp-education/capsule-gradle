@@ -13,18 +13,18 @@ import java.io.File
  * Pattern mirrors [ScreenshotPlanner] (plan + argv builders) and
  * [capsule.audio.AudioPostCommand] (pure argv builder).
  */
-object RemotionPlanner {
+public object RemotionPlanner {
     /** Composition id declared by the bundled template. */
-    const val COMPOSITION_ID: String = "Capsule"
+    public const val COMPOSITION_ID: String = "Capsule"
 
     /** Entry point of the bundled template, relative to the Remotion project. */
-    const val RENDER_SCRIPT: String = "render.mjs"
+    public const val RENDER_SCRIPT: String = "render.mjs"
 
     /** File the plan is serialised to, read back by the render script. */
-    const val PROPS_FILE: String = "capsule-props.json"
+    public const val PROPS_FILE: String = "capsule-props.json"
 
     /** Base name of the rendered video; the container decides the extension. */
-    const val FINAL_VIDEO_BASENAME: String = "capsule"
+    public const val FINAL_VIDEO_BASENAME: String = "capsule"
 
     /**
      * Builds the plan for a deck.
@@ -36,7 +36,7 @@ object RemotionPlanner {
      * @param outputDir  where the rendered WebM is written.
      * @param fps        frame rate of the produced video.
      */
-    fun plan(
+    public fun plan(
         sections: List<String>,
         headHtml: String,
         slideDurations: List<Double>,
@@ -77,7 +77,7 @@ object RemotionPlanner {
      * Converts a duration in seconds into whole frames, never returning zero:
      * a slide with no measurable audio still has to be on screen.
      */
-    fun framesFor(
+    public fun framesFor(
         durationSecs: Double,
         fps: Int,
     ): Int = Math.round(durationSecs * fps).toInt().coerceAtLeast(1)
@@ -88,7 +88,7 @@ object RemotionPlanner {
      * Kept here rather than in the adapter because it is a pure transformation:
      * a plan in, a string out, verifiable without Node or a browser.
      */
-    fun toPropsJson(
+    public fun toPropsJson(
         plan: RemotionPlan,
         manimAssets: Map<Int, ManimAsset> = emptyMap(),
     ): String {
@@ -126,7 +126,7 @@ object RemotionPlanner {
      * Concurrency is Remotion's own multi-core knob: it renders that many frames
      * in parallel, each in its own browser tab.
      */
-    fun renderArgs(
+    public fun renderArgs(
         plan: RemotionPlan,
         projectDir: File,
         nodeExecutablePath: String,
@@ -150,7 +150,7 @@ object RemotionPlanner {
 /**
  * Immutable description of a Remotion render.
  */
-data class RemotionPlan(
+public data class RemotionPlan(
     val slides: List<RemotionSlide>,
     val headHtml: String,
     val width: Int,
@@ -172,13 +172,13 @@ data class RemotionPlan(
  * @param durationSecs measured length of the clip; 0.0 when it could not be
  *        probed, in which case the composition plays it at natural speed.
  */
-data class ManimAsset(
+public data class ManimAsset(
     val fileName: String,
     val durationSecs: Double = 0.0,
 )
 
 /** One slide handed to the composition. */
-data class RemotionSlide(
+public data class RemotionSlide(
     val index: Int,
     val html: String,
     val durationInFrames: Int,

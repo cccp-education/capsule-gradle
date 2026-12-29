@@ -20,7 +20,7 @@ import java.io.File
  * Consumers do not author React: [RemotionTemplate] materialises the
  * composition into the project directory on first use.
  */
-class RemotionCaptureImpl(
+public class RemotionCaptureImpl(
     private val projectDir: File,
     private val nodeExecutablePath: String = "node",
     private val concurrency: Int = 4,
@@ -173,7 +173,7 @@ class RemotionCaptureImpl(
         return staged
     }
 
-    companion object {
+    public companion object {
         /** Video codec handed to the render script. */
         internal const val CODEC: String = "h264"
 

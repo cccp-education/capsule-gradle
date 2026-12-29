@@ -15,7 +15,7 @@ import video.kernel.music.MusicTrackSelector
  * @property requiresAttribution `true` when the licence obliges a credit line.
  * @property attribution credit line supplied by the manifest (may be blank).
  */
-data class ResolvedMusicAsset(
+public data class ResolvedMusicAsset(
     val trackId: String,
     val sourcePath: String,
     val targetName: String,
@@ -28,14 +28,14 @@ data class ResolvedMusicAsset(
  * Outcome of resolving a library selection to a usable BGM asset
  * (HF-MUSIC-LIBRARY US-6).
  */
-sealed interface MusicResolution {
+public sealed interface MusicResolution {
     /** A usable asset was resolved. */
-    data class Resolved(
+    public data class Resolved(
         val asset: ResolvedMusicAsset,
     ) : MusicResolution
 
     /** Nothing can be used; [reason] is actionable and secret-free. */
-    data class Rejected(
+    public data class Rejected(
         val reason: String,
     ) : MusicResolution
 }
@@ -47,14 +47,14 @@ sealed interface MusicResolution {
  * Pure: the manifest is injected, the file system is not touched. The same
  * configuration resolves to the same asset (deterministic selector).
  */
-object MusicAssetResolver {
+public object MusicAssetResolver {
     /**
      * Resolves the selection [trackId]/[mood] against [library].
      *
      * @param audioRoot directory the manifest `file` paths are relative to
      *   (the manifest directory, in practice).
      */
-    fun resolve(
+    public fun resolve(
         library: MusicLibrary,
         audioRoot: String,
         trackId: String = "",
@@ -86,7 +86,7 @@ object MusicAssetResolver {
      * `true` when the target must be (re)copied: expected hash unknown, target
      * absent, or content differs — economy of ink when `sha256` matches.
      */
-    fun needsCopy(
+    public fun needsCopy(
         existingSha256: String?,
         expectedSha256: String,
     ): Boolean =

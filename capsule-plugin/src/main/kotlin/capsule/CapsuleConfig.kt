@@ -17,7 +17,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * Resolution order: ENV vars < gradle.properties < YAML file < CLI -P params
  */
-data class CapsuleConfig(
+public data class CapsuleConfig(
     val input: InputConfig = InputConfig(),
     val tts: TtsConfig = TtsConfig(),
     val capture: CaptureConfig = CaptureConfig(),
@@ -65,7 +65,7 @@ data class CapsuleConfig(
  * @property audioDescriptionFile explicit script (`durée | texte`), blank = none
  * @property audioDescriptionLevelDb description level under the narration (default -6.0)
  */
-data class A11yConfig(
+public data class A11yConfig(
     val audioDescriptionEnabled: Boolean = false,
     val audioDescriptionFile: String = "",
     val audioDescriptionLevelDb: Double = -6.0,
@@ -92,7 +92,7 @@ data class A11yConfig(
  * @param selectBestTake     `true` to run the take selection (`selectBestVoiceTake`,
  *        US-3) when a slide was synthesised more than once (default `false`).
  */
-data class VoiceConfig(
+public data class VoiceConfig(
     val verifyEnabled: Boolean = false,
     val maxWordErrorRate: Double = 0.15,
     val minSnrDb: Double = 66.0,
@@ -115,13 +115,13 @@ data class VoiceConfig(
  * @param maxNoteChars     maximum characters per speaker note before a warning
  *        (default `500`).
  */
-data class QcConfig(
+public data class QcConfig(
     val preflightEnabled: Boolean = false,
     val maxNoteChars: Int = 500,
     val boardsEnabled: Boolean = false,
 )
 
-data class InputConfig(
+public data class InputConfig(
     val outputDir: String = "capsule",
     val sliderScriptDir: String = "capsule",
     val deckSourceDir: String = "docs/asciidocRevealJs",
@@ -129,7 +129,7 @@ data class InputConfig(
     val chromiumExecutablePath: String = "",
 )
 
-data class TtsConfig(
+public data class TtsConfig(
     val engine: String = "piper",
     val voice: String = "fr_FR-siwis-medium",
     val piperExecutablePath: String = "piper",
@@ -161,7 +161,7 @@ data class TtsConfig(
     val fishEndpoint: String = "https://api.fish.audio/v1/tts",
 )
 
-data class CaptureConfig(
+public data class CaptureConfig(
     val viewportWidth: Int = 1408,
     val viewportHeight: Int = 792,
     val playwrightTimeout: Double = 120_000.0,
@@ -182,7 +182,7 @@ data class CaptureConfig(
     val strategy: CaptureStrategy = CaptureStrategy.PLAYWRIGHT,
 )
 
-data class DistribConfig(
+public data class DistribConfig(
     val ffmpegExecutablePath: String = "ffmpeg",
     val outputWidth: Int = 1080,
     val outputHeight: Int = 1920,
@@ -204,19 +204,19 @@ data class DistribConfig(
  *   more CPU than [SCREENSHOT] but is the only strategy that produces motion,
  *   and it parallelises across cores natively.
  */
-enum class CaptureStrategy {
+public enum class CaptureStrategy {
     PLAYWRIGHT,
     SCREENSHOT,
     REMOTION,
     ;
 
-    companion object {
+    public companion object {
         /**
          * Case-insensitive parse. Falls back to [PLAYWRIGHT] for
          * null/blank/unknown values (backward compat — existing configs
          * without `capture.strategy` keep the Playwright behavior).
          */
-        fun fromString(value: String?): CaptureStrategy = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: PLAYWRIGHT
+        public fun fromString(value: String?): CaptureStrategy = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: PLAYWRIGHT
     }
 }
 
@@ -229,13 +229,13 @@ enum class CaptureStrategy {
  *   (`v1`, `v2`, ...). Requires reading the destination directory to
  *   determine the next version.
  */
-enum class VersioningStrategy {
+public enum class VersioningStrategy {
     TIMESTAMP,
     INCREMENTAL,
     ;
 
-    companion object {
-        fun fromString(value: String?): VersioningStrategy = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: TIMESTAMP
+    public companion object {
+        public fun fromString(value: String?): VersioningStrategy = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: TIMESTAMP
     }
 }
 
@@ -249,19 +249,19 @@ enum class VersioningStrategy {
  *   consume MP4/H.264/AAC natively.
  * - [BOTH] — keep the WebM intermediate and produce the MP4 alongside.
  */
-enum class OutputFormat {
+public enum class OutputFormat {
     WEBM,
     MP4,
     BOTH,
     ;
 
-    companion object {
+    public companion object {
         /**
          * Case-insensitive parse. Falls back to [WEBM] for
          * null/blank/unknown values (backward compat — existing configs
          * without `output.format` keep the WebM-only behavior).
          */
-        fun fromString(value: String?): OutputFormat = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: WEBM
+        public fun fromString(value: String?): OutputFormat = entries.firstOrNull { it.name.equals(value, ignoreCase = true) } ?: WEBM
     }
 }
 
@@ -283,7 +283,7 @@ enum class OutputFormat {
  * @param format               the output container format
  *        (default [OutputFormat.WEBM] — backward compat).
  */
-data class OutputConfig(
+public data class OutputConfig(
     val videoDestinationDir: String = "office/videos",
     val versioning: VersioningStrategy = VersioningStrategy.TIMESTAMP,
     val versionPrefix: String = "v",
@@ -292,7 +292,7 @@ data class OutputConfig(
     val bt709: Boolean = false,
 )
 
-data class ManimConfig(
+public data class ManimConfig(
     val executablePath: String = "manim",
     val quality: String = "l",
     val scriptsDir: String = "src/manim",
@@ -300,7 +300,7 @@ data class ManimConfig(
     val parallelRender: Boolean = false,
     val parallelRenderThreads: Int = 4,
 ) {
-    companion object {
+    public companion object {
         /**
          * Valid Manim quality flags (manim -q{l|m|h|p|k}).
          *
@@ -312,14 +312,14 @@ data class ManimConfig(
          * | p    | 1440p      | 60  |
          * | k    | 2160p (4K)  | 60  |
          */
-        val VALID_QUALITIES = setOf("l", "m", "h", "p", "k")
+        public val VALID_QUALITIES: Set<String> = setOf("l", "m", "h", "p", "k")
     }
 
     /**
      * Validates ManimConfig fields. Returns a list of error messages.
      * Empty list means the config is valid.
      */
-    fun validate(): List<String> {
+    public fun validate(): List<String> {
         val errors = mutableListOf<String>()
         if (executablePath.isBlank() && executablePath != "noop") {
             errors.add("executablePath must not be blank (use 'noop' for testing)")
@@ -359,7 +359,7 @@ data class ManimConfig(
  *        final media must fully DECODE (PRT-04 — a broken container keeps a
  *        plausible duration yet cannot be reused). Default `false`.
  */
-data class ValidationConfig(
+public data class ValidationConfig(
     val durationEnabled: Boolean = false,
     val toleranceSecs: Double = 2.0,
     val integrityEnabled: Boolean = false,
@@ -387,14 +387,14 @@ data class ValidationConfig(
  *        (default 4).
  * @param fps             frame rate of the produced video (default 30).
  */
-data class RemotionConfig(
+public data class RemotionConfig(
     val projectDir: String = "capsule/remotion",
     val nodeExecutablePath: String = "node",
     val concurrency: Int = 4,
     val fps: Int = 30,
 ) {
     /** Validates the section. Returns the error messages, empty when valid. */
-    fun validate(): List<String> {
+    public fun validate(): List<String> {
         val errors = mutableListOf<String>()
         if (projectDir.isBlank()) errors.add("projectDir must not be blank")
         if (nodeExecutablePath.isBlank()) errors.add("nodeExecutablePath must not be blank")

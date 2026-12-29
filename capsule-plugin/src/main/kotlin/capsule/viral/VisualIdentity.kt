@@ -20,7 +20,7 @@ package capsule.viral
  * @property logo       the logo reference (optional).
  * @property background the composition background (optional, never hardcoded).
  */
-data class VisualIdentity(
+public data class VisualIdentity(
     val brand: String,
     val format: String,
     val tokens: Map<String, String>,

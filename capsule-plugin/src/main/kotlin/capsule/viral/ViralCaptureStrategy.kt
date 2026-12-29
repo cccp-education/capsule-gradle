@@ -17,7 +17,7 @@ import capsule.CaptureStrategy
  *
  * Pure — no Gradle, no I/O.
  */
-object ViralCaptureStrategy {
+public object ViralCaptureStrategy {
     /**
      * Resolves the effective capture strategy.
      *
@@ -27,7 +27,7 @@ object ViralCaptureStrategy {
      *         configured strategy is the excluded [CaptureStrategy.PLAYWRIGHT];
      *         otherwise the configured strategy unchanged (backward compat).
      */
-    fun resolve(
+    public fun resolve(
         configured: CaptureStrategy,
         viralEnabled: Boolean,
     ): CaptureStrategy =

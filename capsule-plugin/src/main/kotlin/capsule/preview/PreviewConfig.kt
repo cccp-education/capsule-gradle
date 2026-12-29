@@ -21,6 +21,6 @@ package capsule.preview
  * @param enabled  `true` to enable preview dry-run mode
  *        (default `false` — backward compat, opt-in).
  */
-data class PreviewConfig(
+public data class PreviewConfig(
     val enabled: Boolean = false,
 )

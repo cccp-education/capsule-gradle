@@ -5,7 +5,7 @@ import contracts.i18n.SupportedLanguage
 import video.kernel.TextToSpeech
 import java.io.File
 
-class PiperTtsEngine(
+public class PiperTtsEngine(
     private val executablePath: String = "piper",
     private val model: String = "fr_FR-siwis-medium",
     private val language: SupportedLanguage? = null,
@@ -18,11 +18,11 @@ class PiperTtsEngine(
     // c'est un `piper --help` de plus par diapo, en parallèle.
     private var availabilityProbe: Boolean? = null
 
-    fun isAvailable(): Boolean = availabilityProbe ?: ProcessRunner.probe(executablePath, "--help").also { availabilityProbe = it }
+    public fun isAvailable(): Boolean = availabilityProbe ?: ProcessRunner.probe(executablePath, "--help").also { availabilityProbe = it }
 
-    fun name(): String = "piper"
+    public fun name(): String = "piper"
 
-    fun language(): SupportedLanguage? = language ?: MultiLanguageResolver.resolveByPiperModel(resolvedModel)
+    public fun language(): SupportedLanguage? = language ?: MultiLanguageResolver.resolveByPiperModel(resolvedModel)
 
     override fun synthesize(
         text: String,
@@ -54,10 +54,10 @@ class PiperTtsEngine(
     }
 }
 
-class NoOpTtsEngine : TextToSpeech {
-    fun isAvailable(): Boolean = true
+public class NoOpTtsEngine : TextToSpeech {
+    public fun isAvailable(): Boolean = true
 
-    fun name(): String = "noop"
+    public fun name(): String = "noop"
 
     override fun synthesize(
         text: String,
@@ -74,11 +74,11 @@ class NoOpTtsEngine : TextToSpeech {
     }
 }
 
-class TtsException(
+public class TtsException(
     message: String,
 ) : RuntimeException(message)
 
-class EspeakTtsEngine(
+public class EspeakTtsEngine(
     private val executablePath: String = "espeak",
     private val voice: String = "fr",
     private val speed: Int = 150,
@@ -109,11 +109,11 @@ class EspeakTtsEngine(
     // Sondé une fois par instance : `synthesize()` vérifie la disponibilité et
     // CapsuleBuildTask synthétise une diapo par thread — sans mémorisation,
     // c'est une sonde de plus par diapo, en parallèle.
-    fun isAvailable(): Boolean = resolution.second
+    public fun isAvailable(): Boolean = resolution.second
 
-    fun name(): String = "espeak"
+    public fun name(): String = "espeak"
 
-    fun language(): SupportedLanguage? = language ?: MultiLanguageResolver.resolveByEspeakVoice(resolvedVoice)
+    public fun language(): SupportedLanguage? = language ?: MultiLanguageResolver.resolveByEspeakVoice(resolvedVoice)
 
     override fun synthesize(
         text: String,
@@ -144,7 +144,7 @@ class EspeakTtsEngine(
         }.getOrDefault(false)
     }
 
-    companion object {
+    public companion object {
         /** Nom historique du binaire. */
         internal const val DEFAULT_EXECUTABLE: String = "espeak"
 

@@ -14,7 +14,7 @@ import java.io.File
  * orchestration (iteration + skip decision) stays a pure, unit-testable domain
  * decision while the Gradle task supplies the filesystem-bound work.
  */
-object CapsuleVideoAllLanguagesRunner {
+public object CapsuleVideoAllLanguagesRunner {
     /**
      * Runs [render] for every [plan] entry that has no valid existing output.
      *
@@ -25,7 +25,7 @@ object CapsuleVideoAllLanguagesRunner {
      * @return the entries actually rendered (skipped entries excluded), in
      *         plan order.
      */
-    fun run(
+    public fun run(
         plan: CapsuleVideoPlan,
         probeDuration: (File) -> Double,
         render: (CapsuleVideoEntry) -> Unit,
@@ -44,7 +44,7 @@ object CapsuleVideoAllLanguagesRunner {
      * True when the entry output must be (re)generated: the output WebM is
      * missing or probes with a non-positive duration (invalid artifact).
      */
-    fun shouldRender(
+    public fun shouldRender(
         entry: CapsuleVideoEntry,
         probeDuration: (File) -> Double,
     ): Boolean {

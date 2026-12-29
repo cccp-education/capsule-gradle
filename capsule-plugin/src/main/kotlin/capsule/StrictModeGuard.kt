@@ -16,7 +16,7 @@ package capsule
  * back to the matching NoOp engine exactly as before (backward
  * compatibility).
  */
-object StrictModeGuard {
+public object StrictModeGuard {
     /**
      * Asserts that an engine is available when strict mode is enabled.
      *
@@ -27,7 +27,7 @@ object StrictModeGuard {
      * @throws IllegalStateException if `strict` is `true` and
      *         `isAvailable` is `false`
      */
-    fun requireAvailable(
+    public fun requireAvailable(
         strict: Boolean,
         engineName: String,
         isAvailable: Boolean,

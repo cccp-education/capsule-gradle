@@ -16,18 +16,18 @@ import java.util.Locale
  * Both variants carry the computed [delta] (absolute difference in
  * seconds) so callers can log it regardless of the outcome.
  */
-sealed class ValidationResult {
+public sealed class ValidationResult {
     /**
      * The absolute difference between the video duration and the audio
      * sum, in seconds.
      */
-    abstract val delta: Double
+    public abstract val delta: Double
 
     /**
      * Validation passed — the video duration matches the audio sum
      * within the configured tolerance.
      */
-    data class Valid(
+    public data class Valid(
         override val delta: Double,
     ) : ValidationResult()
 
@@ -39,7 +39,7 @@ sealed class ValidationResult {
      * @param sumAudio       the sum of the probed audio durations in seconds.
      * @param toleranceSecs  the tolerance threshold in seconds.
      */
-    data class Invalid(
+    public data class Invalid(
         override val delta: Double,
         val videoDuration: Double,
         val sumAudio: Double,
@@ -50,7 +50,7 @@ sealed class ValidationResult {
          * the mismatch. Used as the `GradleException` message by the
          * `validateCapsuleVideoDuration` task.
          */
-        fun message(): String =
+        public fun message(): String =
             "Duration mismatch: video=${formatDuration(videoDuration)}s, " +
                 "audio=${formatDuration(sumAudio)}s, " +
                 "delta=${formatDuration(delta)}s, " +

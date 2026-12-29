@@ -44,7 +44,7 @@ package capsule.audio
  * @param bgmMood         library mood to resolve when no track id is set
  *        (default `""`).
  */
-data class AudioPostConfig(
+public data class AudioPostConfig(
     val bgmEnabled: Boolean = false,
     val bgmFile: String = "",
     val bgmLevel: Double = -18.0,

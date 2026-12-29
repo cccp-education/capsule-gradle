@@ -631,3 +631,4 @@ calendrier + musique + analytics (GBL-002).
 . [x] S-231 — Retry `apt-get` ffmpeg+espeak (flake miroir infra) dans `full-tests.yml` (3) + `cucumber-full.yml` (1) ; sweep Gradle 9.9.3 + conventions 0.0.22 ✅ 2026-12-01
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-247.
+. [x] 🟢 CNV-21-4 — Convention gelée `education.cccp.build.quality` (0.0.57) adoptée : explicit API (211 fichiers), warnings-as-errors, `api/capsule-plugin.api`, lockfiles ✅ S-251

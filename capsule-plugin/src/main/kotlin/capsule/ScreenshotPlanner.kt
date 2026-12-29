@@ -17,12 +17,12 @@ import java.io.File
  * - the concat list file path (`concat-list.txt`),
  * - the final merged WebM path (`capsule.webm`).
  */
-object ScreenshotPlanner {
+public object ScreenshotPlanner {
     /**
      * Name of the concatenated deck video produced by the SCREENSHOT strategy.
      * Consumers must select this file, never a per-slide `slide-N.webm`.
      */
-    const val FINAL_WEBM_NAME: String = "capsule.webm"
+    public const val FINAL_WEBM_NAME: String = "capsule.webm"
 
     /**
      * Builds a [ScreenshotCapturePlan] for the given slide durations.
@@ -32,7 +32,7 @@ object ScreenshotPlanner {
      * @param slideDurations  one duration (seconds) per slide, non-empty
      * @return the capture plan
      */
-    fun plan(
+    public fun plan(
         outputDir: File,
         slideDurations: List<Double>,
     ): ScreenshotCapturePlan {
@@ -58,7 +58,7 @@ object ScreenshotPlanner {
      *
      * Format: one `file 'slide-N.webm'` line per slide, in order.
      */
-    fun renderConcatList(plan: ScreenshotCapturePlan): String = plan.slides.joinToString("\n") { "file '${it.webmFile.name}'" } + "\n"
+    public fun renderConcatList(plan: ScreenshotCapturePlan): String = plan.slides.joinToString("\n") { "file '${it.webmFile.name}'" } + "\n"
 
     /**
      * Builds the FFmpeg command line (argv) to convert a single PNG into a
@@ -68,7 +68,7 @@ object ScreenshotPlanner {
      * duration: `-r 1` keeps the encoder to one frame per second instead of the
      * 25 it would otherwise emit, which is where most of the encoding time went.
      */
-    fun ffmpegPngToWebmArgs(
+    public fun ffmpegPngToWebmArgs(
         entry: ScreenshotSlideEntry,
         viewportWidth: Int,
         viewportHeight: Int,
@@ -108,7 +108,7 @@ object ScreenshotPlanner {
      * Builds the FFmpeg concat demuxer command line (argv) to merge
      * per-slide WebMs into the final `capsule.webm`.
      */
-    fun ffmpegConcatArgs(
+    public fun ffmpegConcatArgs(
         plan: ScreenshotCapturePlan,
         ffmpegPath: String = "ffmpeg",
     ): List<String> =
@@ -130,7 +130,7 @@ object ScreenshotPlanner {
 /**
  * Immutable plan describing the screenshot-based capture of a deck.
  */
-data class ScreenshotCapturePlan(
+public data class ScreenshotCapturePlan(
     val slides: List<ScreenshotSlideEntry>,
     val concatListFile: File,
     val finalWebm: File,
@@ -142,7 +142,7 @@ data class ScreenshotCapturePlan(
 /**
  * One slide entry in a [ScreenshotCapturePlan].
  */
-data class ScreenshotSlideEntry(
+public data class ScreenshotSlideEntry(
     val index: Int,
     val pngFile: File,
     val webmFile: File,

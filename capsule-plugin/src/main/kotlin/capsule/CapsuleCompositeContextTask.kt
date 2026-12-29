@@ -10,9 +10,9 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "Filesystem-bound: scans capsule output directory and generates JSON context")
-open class CapsuleCompositeContextTask : DefaultTask() {
+public open class CapsuleCompositeContextTask : DefaultTask() {
     @get:OutputFile
-    val outputFile: RegularFileProperty = project.objects.fileProperty()
+    public val outputFile: RegularFileProperty = project.objects.fileProperty()
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -30,7 +30,7 @@ open class CapsuleCompositeContextTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val capDir =
             project.layout.buildDirectory
                 .dir(

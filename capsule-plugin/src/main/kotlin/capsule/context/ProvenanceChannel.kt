@@ -13,13 +13,13 @@ package capsule.context
  *                    capsule-local [ContextProvenance.SCENARIO_CHANNEL]).
  * @property sources  the sources that survived the budget for this channel.
  */
-data class ProvenanceChannel(
+public data class ProvenanceChannel(
     val channel: String,
     val sources: List<ProvenanceSource> = emptyList(),
 ) {
     /** Sum of the [chars] of all [sources]. */
-    fun totalChars(): Int = sources.sumOf { it.chars }
+    public fun totalChars(): Int = sources.sumOf { it.chars }
 
     /** Sum of the [tokens] of all [sources]. */
-    fun totalTokens(): Int = sources.sumOf { it.tokens }
+    public fun totalTokens(): Int = sources.sumOf { it.tokens }
 }

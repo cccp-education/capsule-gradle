@@ -11,8 +11,8 @@ import capsule.adapter.revealjs.RevealJsSpeakerNoteParser
  * call-sites keep working. Prefer the adapter (or the neutral
  * [video.kernel.segment.SegmentSource] port) in new code.
  */
-object AsciidocSpeakerNoteParser {
-    fun parse(
+public object AsciidocSpeakerNoteParser {
+    public fun parse(
         adocContent: String,
         deckName: String,
     ): CapsuleScript = RevealJsSpeakerNoteParser.parse(adocContent, deckName)

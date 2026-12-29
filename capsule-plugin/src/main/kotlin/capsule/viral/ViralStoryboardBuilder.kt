@@ -17,14 +17,14 @@ package capsule.viral
  * Pattern: [capsule.transcript.TranscriptBuilder] (pure object, deterministic
  * AsciiDoc, no I/O, no LLM).
  */
-object ViralStoryboardBuilder {
+public object ViralStoryboardBuilder {
     /**
      * Builds the storyboard AsciiDoc document.
      *
      * @param storyboard the storyboard to render.
      * @return a deterministic AsciiDoc document string.
      */
-    fun build(storyboard: ViralStoryboard): String =
+    public fun build(storyboard: ViralStoryboard): String =
         buildString {
             append("= Storyboard — ")
             appendLine(storyboard.message)

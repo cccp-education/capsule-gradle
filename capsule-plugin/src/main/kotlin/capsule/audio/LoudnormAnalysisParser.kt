@@ -12,13 +12,13 @@ package capsule.audio
  * Note: the values are printed as JSON strings (`"input_i" : "-23.03"`), so the
  * quotes are optional in the match.
  */
-object LoudnormAnalysisParser {
+public object LoudnormAnalysisParser {
     /**
      * Extracts the loudness measurement from [output], or `null` when the block
      * is absent or any field is missing/unparseable (degraded — the caller must
      * not apply a two-pass normalisation without measurements).
      */
-    fun parse(output: String): LoudnormMeasurement? {
+    public fun parse(output: String): LoudnormMeasurement? {
         if (!output.contains("\"input_i\"")) return null
         val inputI = number(output, "input_i") ?: return null
         val inputTp = number(output, "input_tp") ?: return null

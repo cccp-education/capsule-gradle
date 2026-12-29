@@ -13,21 +13,21 @@ package capsule.validation
  * the verdict is computed by [VideoIntegrityChecker] from the raw
  * `exitCode`/`stderr`, so it is testable without ffmpeg.
  */
-sealed interface IntegrityResult {
+public sealed interface IntegrityResult {
     /** The file decodes cleanly (exit code 0 and no diagnostic output). */
-    data object Clean : IntegrityResult
+    public data object Clean : IntegrityResult
 
     /**
      * The file is structurally broken. [stderrTail] carries the decoder's
      * diagnostic (trimmed) — or a probe-level message when the decoder could
      * not even be run. A missing file must never be treated as clean.
      */
-    data class Corrupt(
+    public data class Corrupt(
         val stderrTail: String,
     ) : IntegrityResult
 
     /** True when the media is decodable and therefore safe to reuse. */
-    val isClean: Boolean get() = this is Clean
+    public val isClean: Boolean get() = this is Clean
 }
 
 /**
@@ -42,7 +42,7 @@ sealed interface IntegrityResult {
  * Pure — no Gradle, no I/O, no ffmpeg. The caller (the integrity probe or a
  * validation task) runs the decoder and passes the numbers.
  */
-object VideoIntegrityChecker {
+public object VideoIntegrityChecker {
     /**
      * Decides the integrity verdict from a decoder's raw outcome.
      *
@@ -52,7 +52,7 @@ object VideoIntegrityChecker {
      *         is blank; [IntegrityResult.Corrupt] otherwise, carrying the
      *         trimmed diagnostic.
      */
-    fun verdict(
+    public fun verdict(
         exitCode: Int,
         stderr: String,
     ): IntegrityResult {

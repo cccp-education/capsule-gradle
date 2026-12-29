@@ -36,29 +36,29 @@ import org.gradle.work.DisableCachingByDefault
  *     -Pcapsule.chapters.outroText="Thank you"
  */
 @DisableCachingByDefault(because = "Chapter generation is a simple file write, not worth caching")
-open class GenerateCapsuleChaptersTask : DefaultTask() {
+public open class GenerateCapsuleChaptersTask : DefaultTask() {
     /** Whether chapter generation is enabled. */
     @get:Input
-    val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     /** Text for the intro card (rendered as HTML). */
     @get:Input
-    val introText: Property<String> = project.objects.property(String::class.java).convention("")
+    public val introText: Property<String> = project.objects.property(String::class.java).convention("")
 
     /** Text for the outro card (rendered as HTML). */
     @get:Input
-    val outroText: Property<String> = project.objects.property(String::class.java).convention("")
+    public val outroText: Property<String> = project.objects.property(String::class.java).convention("")
 
     /** JSON string describing slide segments [{title, start_ms, end_ms}]. */
     @get:Input
-    val slideSegmentsJson: Property<String> = project.objects.property(String::class.java).convention("[]")
+    public val slideSegmentsJson: Property<String> = project.objects.property(String::class.java).convention("[]")
 
     /** Output directory for chapters.json, intro.html, outro.html. */
     @get:OutputDirectory
-    val outputDir: DirectoryProperty = project.objects.directoryProperty()
+    public val outputDir: DirectoryProperty = project.objects.directoryProperty()
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!enabled.getOrElse(false)) {
             logger.lifecycle("CAPSULE CHAPTERS → disabled, skipping")
             return

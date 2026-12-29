@@ -57,63 +57,63 @@ import java.io.File
  *     -Pcapsule.viral.storyboardFile=storyboard.adoc
  */
 @DisableCachingByDefault(because = "Viral campaign assembly — reads a storyboard + copy, may call the LLM")
-abstract class GenerateViralCampaignTask : DefaultTask() {
+public abstract class GenerateViralCampaignTask : DefaultTask() {
     /** Master switch — when false (default), the task is a no-op skip. */
     @get:Input
-    abstract val viralEnabled: Property<Boolean>
+    public abstract val viralEnabled: Property<Boolean>
 
     /** When true, a validated storyboard is mandatory (editorial gate). */
     @get:Input
-    abstract val storyboardRequired: Property<Boolean>
+    public abstract val storyboardRequired: Property<Boolean>
 
     /** Target platform preset name (`YOUTUBE_SHORT`/`TIKTOK`/`REELS`). */
     @get:Input
-    abstract val platform: Property<String>
+    public abstract val platform: Property<String>
 
     /** Short-form duration in [15, 60]. */
     @get:Input
-    abstract val targetDurationSeconds: Property<Int>
+    public abstract val targetDurationSeconds: Property<Int>
 
     /** Explicit hook — when non-blank, the LLM step is skipped (economy of ink). */
     @get:Input
-    abstract val configuredHook: Property<String>
+    public abstract val configuredHook: Property<String>
 
     /** Explicit call-to-action, used with [configuredHook]. */
     @get:Input
-    abstract val configuredCta: Property<String>
+    public abstract val configuredCta: Property<String>
 
     /** Target languages of the batch matrix. */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     /** Target platforms of the batch matrix (names). */
     @get:Input
-    abstract val platforms: ListProperty<String>
+    public abstract val platforms: ListProperty<String>
 
     /** Validated storyboard AsciiDoc (US-13). */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val storyboardFile: RegularFileProperty
+    public abstract val storyboardFile: RegularFileProperty
 
     /** Rendered N1 augmented context (optional anchor for the hook). */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val augmentedContextFile: RegularFileProperty
+    public abstract val augmentedContextFile: RegularFileProperty
 
     /** bakery copy pieces (US-9) — read, never generated. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val copyFiles: ConfigurableFileCollection
+    public abstract val copyFiles: ConfigurableFileCollection
 
     /** Directory holding the per-variant rendered videos (path prefix). */
     @get:Input
-    abstract val renderedVideoDir: Property<String>
+    public abstract val renderedVideoDir: Property<String>
 
     /** Deterministic storyboard document output. */
     @get:OutputFile
-    abstract val storyboardOutput: RegularFileProperty
+    public abstract val storyboardOutput: RegularFileProperty
 
     /**
      * Capturable portrait 1080×1920 HTML deck output (CAP-SHORT US-1a). Derived
@@ -121,11 +121,11 @@ abstract class GenerateViralCampaignTask : DefaultTask() {
      * (US-1b) will capture.
      */
     @get:OutputFile
-    abstract val deckOutput: RegularFileProperty
+    public abstract val deckOutput: RegularFileProperty
 
     /** `viral-campaign.json` — the [CampaignBundle] manifest output. */
     @get:OutputFile
-    abstract val manifestOutput: RegularFileProperty
+    public abstract val manifestOutput: RegularFileProperty
 
     /**
      * Capturable portrait cover HTML (CAP-VIRAL-E2E US-2). Derived from the
@@ -134,13 +134,13 @@ abstract class GenerateViralCampaignTask : DefaultTask() {
      * manifest's [CampaignBundle.thumbnailFile] references.
      */
     @get:OutputFile
-    abstract val thumbnailOutput: RegularFileProperty
+    public abstract val thumbnailOutput: RegularFileProperty
 
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!viralEnabled.get()) {
             logger.lifecycle("CAPSULE VIRAL → skipped (viralEnabled=false)")
             return

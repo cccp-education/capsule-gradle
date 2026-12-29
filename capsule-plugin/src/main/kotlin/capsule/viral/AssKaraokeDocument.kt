@@ -14,15 +14,15 @@ package capsule.viral
  *
  * Pure — no I/O. Deterministic.
  */
-object AssKaraokeDocument {
+public object AssKaraokeDocument {
     /** Render width declared to the ASS renderer (portrait). */
-    const val RESOLUTION_WIDTH: Int = ViralViewport.PORTRAIT_WIDTH
+    public const val RESOLUTION_WIDTH: Int = ViralViewport.PORTRAIT_WIDTH
 
     /** Render height declared to the ASS renderer (portrait). */
-    const val RESOLUTION_HEIGHT: Int = ViralViewport.PORTRAIT_HEIGHT
+    public const val RESOLUTION_HEIGHT: Int = ViralViewport.PORTRAIT_HEIGHT
 
     /** Name of the single style carried by the document. */
-    const val STYLE_NAME: String = "Viral"
+    public const val STYLE_NAME: String = "Viral"
 
     /**
      * Builds the ASS karaoke document for [lines].
@@ -30,7 +30,7 @@ object AssKaraokeDocument {
      * @param lines the karaoke timeline ([KaraokeWordPlanner]); empty lines are skipped.
      * @return a deterministic, self-contained ASS v4.00+ document string.
      */
-    fun build(lines: List<KaraokeLine>): String {
+    public fun build(lines: List<KaraokeLine>): String {
         val dialogues =
             lines.filter { it.words.isNotEmpty() }.map { line ->
                 val text = KaraokeSubtitleBuilder.buildKaraokeText(line.words)

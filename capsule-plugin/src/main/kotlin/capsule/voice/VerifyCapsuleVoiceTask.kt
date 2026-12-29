@@ -37,51 +37,51 @@ import java.io.File
  * let the orchestration be exercised without a real ASR or ffmpeg.
  */
 @DisableCachingByDefault(because = "Runs the external ASR engine; the verdict is a function of the audio content")
-abstract class VerifyCapsuleVoiceTask : DefaultTask() {
+public abstract class VerifyCapsuleVoiceTask : DefaultTask() {
     /** Master switch — when false, the task is a no-op (opt-in, backward compat). */
     @get:Input
-    val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     /** Word error rate ceiling accepted before a take fails. */
     @get:Input
-    val maxWordErrorRate: Property<Double> = project.objects.property(Double::class.java).convention(0.15)
+    public val maxWordErrorRate: Property<Double> = project.objects.property(Double::class.java).convention(0.15)
 
     /** Background headroom floor (dB) before a take fails. */
     @get:Input
-    val minSnrDb: Property<Double> = project.objects.property(Double::class.java).convention(66.0)
+    public val minSnrDb: Property<Double> = project.objects.property(Double::class.java).convention(66.0)
 
     /** Extra transcribed words signalling a hallucination. */
     @get:Input
-    val surplusThreshold: Property<Int> = project.objects.property(Int::class.java).convention(3)
+    public val surplusThreshold: Property<Int> = project.objects.property(Int::class.java).convention(3)
 
     /** The ASR binary (`whisper`, `faster-whisper`…). */
     @get:Input
-    val asrExecutablePath: Property<String> = project.objects.property(String::class.java).convention("whisper")
+    public val asrExecutablePath: Property<String> = project.objects.property(String::class.java).convention("whisper")
 
     /** ASR model name (blank = CLI default). */
     @get:Input
-    val asrModel: Property<String> = project.objects.property(String::class.java).convention("")
+    public val asrModel: Property<String> = project.objects.property(String::class.java).convention("")
 
     /** ASR language hint (ISO-639-1). */
     @get:Input
-    val language: Property<String> = project.objects.property(String::class.java).convention("fr")
+    public val language: Property<String> = project.objects.property(String::class.java).convention("fr")
 
     /** When true, an ASR-less (degraded) run fails the build too. */
     @get:Input
-    val strict: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val strict: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     /** ffmpeg executable used to extract the RMS envelope for the SNR check. */
     @get:Input
-    val ffmpegPath: Property<String> = project.objects.property(String::class.java).convention("ffmpeg")
+    public val ffmpegPath: Property<String> = project.objects.property(String::class.java).convention("ffmpeg")
 
     /** The per-slide TTS audio files (`slide-NN.mp3`). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val audioFiles: ConfigurableFileCollection
+    public abstract val audioFiles: ConfigurableFileCollection
 
     /** The JSON voice-quality report. */
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -105,7 +105,7 @@ abstract class VerifyCapsuleVoiceTask : DefaultTask() {
     internal var scriptDirOverride: File? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!enabled.get()) {
             logger.lifecycle("CAPSULE VOICE → skipped (voice.verifyEnabled=false)")
             return

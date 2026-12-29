@@ -24,12 +24,12 @@ import org.gradle.work.DisableCachingByDefault
  *   ./gradlew capsuleAiSmokeTest
  */
 @DisableCachingByDefault(because = "LLM smoke test")
-abstract class CapsuleAiSmokeTestTask : DefaultTask() {
+public abstract class CapsuleAiSmokeTestTask : DefaultTask() {
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val provider = project.aiProvider
         val model = project.resolveModel(provider, llmService)
         val response = model.chat("Reply with the single word: ok")

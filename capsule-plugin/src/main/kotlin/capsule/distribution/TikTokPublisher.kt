@@ -18,7 +18,7 @@ import java.time.Duration
  * seam: the JDK `HttpClient` is the only network implementation, so unit tests
  * inject a fake and never touch the network.
  */
-class HttpClientTransport(
+public class HttpClientTransport(
     private val client: HttpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build(),
 ) : HttpTransport {
     override fun send(request: PublishHttpRequest): PublishHttpResponse {
@@ -47,10 +47,10 @@ class HttpClientTransport(
  * a refused/failed attempt → [TikTokPublicationResult.Failed]. Reuses the pure
  * [TikTokPublishCommand] builders/parsers; no SDK, no Jackson in the wire path.
  */
-class TikTokPublisher(
+public class TikTokPublisher(
     private val transport: HttpTransport = HttpClientTransport(),
 ) {
-    fun publish(
+    public fun publish(
         publication: TikTokPublication,
         credentials: TikTokCredentials,
     ): TikTokPublicationResult {

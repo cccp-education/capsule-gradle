@@ -16,12 +16,12 @@ import video.kernel.publish.VideoDescriptionComposer
  *
  * Pure — no I/O.
  */
-object YouTubeChaptersFormatter {
+public object YouTubeChaptersFormatter {
     /**
      * Formats [entries] as newline-separated `<timestamp> <title>` lines, or an
      * empty string when [entries] is empty.
      */
-    fun format(entries: List<ChapterEntry>): String {
+    public fun format(entries: List<ChapterEntry>): String {
         if (entries.isEmpty()) return ""
         return entries.joinToString("\n") { "${formatTimestamp(it.startMs)} ${it.title}" } + "\n"
     }
@@ -30,5 +30,5 @@ object YouTubeChaptersFormatter {
      * `M:SS`, or `H:MM:SS` once the timestamp reaches one hour — the two forms
      * YouTube accepts. Delegates to the neutral kernel.
      */
-    fun formatTimestamp(startMs: Long): String = VideoDescriptionComposer.chapterTimestamp((startMs / 1000).coerceAtLeast(0).toInt())
+    public fun formatTimestamp(startMs: Long): String = VideoDescriptionComposer.chapterTimestamp((startMs / 1000).coerceAtLeast(0).toInt())
 }

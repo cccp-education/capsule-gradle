@@ -21,7 +21,7 @@ import java.util.concurrent.Executors
  *
  * TDD Baby Step — EPIC CAP-20: Manim parallel render.
  */
-interface ManimParallelRenderer {
+public interface ManimParallelRenderer {
     /**
      * Renders all MANIM slides in parallel (or sequentially for NoOp).
      *
@@ -31,7 +31,7 @@ interface ManimParallelRenderer {
      * @param outputDir Directory to write rendered MP4 files
      * @return Map of slide index → rendered MP4 File. Slides that fail to render are omitted.
      */
-    fun renderAll(
+    public fun renderAll(
         slides: List<SlideSegment>,
         manimEngine: ManimEngine,
         scriptsDir: File,
@@ -39,17 +39,17 @@ interface ManimParallelRenderer {
     ): Map<Int, File>
 
     /** Returns true if the renderer is available */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Returns the renderer name for logging */
-    fun name(): String
+    public fun name(): String
 }
 
 /**
  * Sequential fallback renderer — iterates slides one by one.
  * Used when parallelism is 1 or when the thread pool is not desired.
  */
-class NoOpManimParallelRenderer : ManimParallelRenderer {
+public class NoOpManimParallelRenderer : ManimParallelRenderer {
     private val logger = Logging.getLogger(NoOpManimParallelRenderer::class.java)
 
     override fun isAvailable(): Boolean = true
@@ -98,8 +98,8 @@ class NoOpManimParallelRenderer : ManimParallelRenderer {
  *
  * @param parallelism Number of threads in the pool (default: 4)
  */
-class ManimParallelRendererImpl(
-    val parallelism: Int = 4,
+public class ManimParallelRendererImpl(
+    public val parallelism: Int = 4,
 ) : ManimParallelRenderer {
     private val logger = Logging.getLogger(ManimParallelRendererImpl::class.java)
 

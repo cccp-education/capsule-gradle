@@ -24,7 +24,7 @@ import java.io.File
  *
  * @property root the directory holding bakery's copy pieces.
  */
-class FileMarketCopySource(
+public class FileMarketCopySource(
     private val root: File,
 ) : MarketCopySource {
     private val jsonMapper = ObjectMapper()

@@ -17,7 +17,7 @@ import java.nio.file.Files
  * The argv is built by the pure [SpeechRecognizerCommand]; this class only owns
  * the process and the transcript file lookup.
  */
-class CliSpeechRecognizer(
+public class CliSpeechRecognizer(
     private val executablePath: String = "whisper",
     private val model: String = "",
     private val workingDir: File? = null,
@@ -55,12 +55,12 @@ class CliSpeechRecognizer(
             .orEmpty()
     }
 
-    companion object {
+    public companion object {
         /**
          * `true` when the recogniser binary responds to `--help`. A blank path
          * or a missing executable returns `false` (the task then degrades).
          */
-        fun isAvailable(executablePath: String): Boolean {
+        public fun isAvailable(executablePath: String): Boolean {
             if (executablePath.isBlank()) return false
             return ProcessRunner.probe(executablePath, "--help")
         }
@@ -68,6 +68,6 @@ class CliSpeechRecognizer(
 }
 
 /** Raised when the CLI ASR could not produce a transcript. */
-class SpeechRecognizerException(
+public class SpeechRecognizerException(
     message: String,
 ) : RuntimeException(message)

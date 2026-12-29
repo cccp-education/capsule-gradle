@@ -33,23 +33,23 @@ import java.io.File
  *   ./gradlew validateViralCampaign -Pcapsule.viral.enabled=true
  */
 @DisableCachingByDefault(because = "Delivery gate — reads the campaign manifest and probes the produced assets")
-abstract class ValidateViralCampaignTask : DefaultTask() {
+public abstract class ValidateViralCampaignTask : DefaultTask() {
     /** Master switch — when false (default), the task is a no-op skip. */
     @get:Input
-    abstract val viralEnabled: Property<Boolean>
+    public abstract val viralEnabled: Property<Boolean>
 
     /** When true, a missing/malformed/mis-referenced campaign fails the build. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** `viral-campaign.json` produced by `generateViralCampaign`. */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val manifestFile: RegularFileProperty
+    public abstract val manifestFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!viralEnabled.get()) {
             logger.lifecycle("CAPSULE VIRAL GATE → skipped (viralEnabled=false)")
             return

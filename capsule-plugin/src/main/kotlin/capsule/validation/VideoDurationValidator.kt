@@ -19,7 +19,7 @@ package capsule.validation
  * Pattern aligned on `slider.pipeline.DeckContextValidator` (SLD-8.3 —
  * object pur, sealed result).
  */
-object VideoDurationValidator {
+public object VideoDurationValidator {
     /**
      * Validates that the [videoDurationSecs] matches the sum of
      * [audioDurationsSecs] within [toleranceSecs].
@@ -39,7 +39,7 @@ object VideoDurationValidator {
      * @return [ValidationResult.Valid] when within tolerance,
      *         [ValidationResult.Invalid] otherwise.
      */
-    fun validate(
+    public fun validate(
         videoDurationSecs: Double,
         audioDurationsSecs: List<Double>,
         toleranceSecs: Double,

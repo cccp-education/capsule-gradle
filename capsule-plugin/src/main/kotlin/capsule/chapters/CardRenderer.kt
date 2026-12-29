@@ -12,28 +12,28 @@ import java.io.File
  * - noop → [NoOpCardRenderer] (writes empty HTML)
  * - available → [CardRendererImpl]
  */
-interface CardRenderer {
-    fun renderIntroCard(
+public interface CardRenderer {
+    public fun renderIntroCard(
         introText: String,
         outputFile: File,
     ): Boolean
 
-    fun renderOutroCard(
+    public fun renderOutroCard(
         outroText: String,
         outputFile: File,
     ): Boolean
 
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
-    fun name(): String
+    public fun name(): String
 }
 
 /**
  * Pure command object — builds HTML content for intro/outro cards.
  * No I/O, no Gradle dependencies, fully unit-testable.
  */
-object CardRendererCommand {
-    fun buildCardHtml(
+public object CardRendererCommand {
+    public fun buildCardHtml(
         text: String,
         type: String,
     ): String {
@@ -96,7 +96,7 @@ object CardRendererCommand {
 /**
  * Real implementation — writes intro/outro card HTML to disk.
  */
-class CardRendererImpl : CardRenderer {
+public class CardRendererImpl : CardRenderer {
     override fun renderIntroCard(
         introText: String,
         outputFile: File,
@@ -128,7 +128,7 @@ class CardRendererImpl : CardRenderer {
  * No-op implementation — returns false (degraded, no card rendered).
  * Used when chapters are disabled or intro/outro text is blank.
  */
-class NoOpCardRenderer : CardRenderer {
+public class NoOpCardRenderer : CardRenderer {
     override fun renderIntroCard(
         introText: String,
         outputFile: File,

@@ -4,14 +4,14 @@ package capsule.chapters
  * Pure object — parses slide segment JSON and builds chapter entries.
  * No I/O, no Gradle dependencies, fully unit-testable.
  */
-object ChapterEntryParser {
-    data class SlideSegmentData(
+public object ChapterEntryParser {
+    public data class SlideSegmentData(
         val title: String,
         val startMs: Long,
         val endMs: Long,
     )
 
-    fun parseSlideSegments(json: String): List<SlideSegmentData> {
+    public fun parseSlideSegments(json: String): List<SlideSegmentData> {
         if (json.isBlank() || json.trim() == "[]") return emptyList()
         val trimmed = json.trim().removeSurrounding("[", "]")
         if (trimmed.isBlank()) return emptyList()
@@ -29,7 +29,7 @@ object ChapterEntryParser {
         return segments
     }
 
-    fun buildChapterEntries(
+    public fun buildChapterEntries(
         segments: List<SlideSegmentData>,
         introText: String,
         outroText: String,

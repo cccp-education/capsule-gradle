@@ -24,7 +24,7 @@ import java.io.File
  * implement the N1 [video.kernel.TextToSpeech] port (HF-VOICE-PROVIDER A-2) —
  * no adapter is needed.
  */
-class CapsuleAudioPostProduction(
+public class CapsuleAudioPostProduction(
     private val processor: AudioPostProcessor,
 ) : AudioPostProduction {
     override fun process(
@@ -34,7 +34,7 @@ class CapsuleAudioPostProduction(
     ): Boolean = processor.process(video, output, settings.toCapsuleConfig())
 }
 
-class CapsuleSubtitleBurnIn(
+public class CapsuleSubtitleBurnIn(
     private val service: SubtitleBurnInService,
 ) : SubtitleBurnIn {
     override fun burnIn(

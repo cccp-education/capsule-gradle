@@ -1,0 +1,63 @@
+= Session 251 — CNV-21-4 : adoption de la convention gelée `education.cccp.build.quality`
+:session: 251
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — build-only, aucun test local, aucun bump, aucune publication
+:epic: CNV-21-4 (conventions over configuration) — capsule-gradle (Détroit)
+:pilotes: bureau-gradle (session 009), document-gradle (session 347), slider-gradle (session 174)
+
+== Mission
+
+Exécuter le cadrage `CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la convention
+gelée `education.cccp.build.quality` (conventions `0.0.57`) dans
+`capsule-plugin/build.gradle.kts`, corriger l'explicit API strict sur
+`src/main/kotlin` (221 fichiers `capsule.*`), corriger les warnings
+(`allWarningsAsErrors`), générer `api/capsule-plugin.api` et les lockfiles,
+puis clôturer la session.
+
+== Livré
+
+* `capsule-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
+  La convention active `allWarningsAsErrors`, `-Xexplicit-api=strict` sur
+  `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfigurations()`.
+* Explicit API strict (`src/main/kotlin`) : **1 089 déclarations** rendues
+  explicites sur **211 fichiers** `capsule.*` — **1 076** visibilités `public`
+  explicites (insertion exacte à la colonne rapportée par le compilateur) et
+  **13** types explicites (`val VALID_QUALITIES: Set<String>`,
+  `val VALID_POSITIONS: Set<String>`, 11 `const val …: String`). Aucun
+  changement de comportement.
+* Warnings de compilation Kotlin (`allWarningsAsErrors`) : **4 warnings corrigés**
+  (tous en `test` : `Project.tasks.create(...)` déprécié dans
+  `AggregateCampaignAnalyticsTaskTest.kt`, `PlanCampaignCalendarTaskTest.kt` ×2,
+  `PublishCampaignToTikTokTaskTest.kt` → `tasks.register(...).get()`).
+  `main` et `functionalTest` : 0 warning.
+* ktlint : 0 violation (aucun fichier reformaté).
+* `api/capsule-plugin.api` généré par `./gradlew updateKotlinAbi` (4 264 lignes)
+  et commité.
+* `gradle.lockfile` (595 lignes) et `settings-gradle.lockfile` (5 lignes)
+  générés par `./gradlew dependencies --write-locks` (aucun `help --write-locks`
+  nécessaire).
+* Gardes locales préservées (aucune modification).
+
+== Preuves locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --console=plain
+BUILD SUCCESSFUL in 52s
+----
+
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* Surface consommateur modifiée ? **non** (aucune surface API retirée ou modifiée,
+  seules les visibilités/types explicites sont ajoutés ; version locale
+  `capsule-plugin 0.0.28` inchangée).
+
+== CI
+
+Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note` seul)
+déclenché le 2026-12-29 :
+`gh workflow run test.yml --repo cccp-education/capsule-gradle -f note="CNV-21-4 quality adoption"`.
+Run à consigner après exécution.
+
+== Blocages
+
+Aucun.

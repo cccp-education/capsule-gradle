@@ -2,21 +2,21 @@ package capsule
 
 import java.io.File
 
-interface ManimEngine {
-    fun render(
+public interface ManimEngine {
+    public fun render(
         sceneName: String,
         scriptPath: File,
         outputDir: File,
     ): File
 
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
-    fun name(): String
+    public fun name(): String
 
-    fun probeDuration(videoFile: File): Double
+    public fun probeDuration(videoFile: File): Double
 }
 
-class ManimEngineImpl(
+public class ManimEngineImpl(
     private val config: ManimConfig = ManimConfig(),
 ) : ManimEngine {
     // Sondé une fois : `render()` vérifie la disponibilité et le renderer
@@ -104,7 +104,7 @@ class ManimEngineImpl(
     }
 }
 
-class NoOpManimEngine : ManimEngine {
+public class NoOpManimEngine : ManimEngine {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop"
@@ -129,6 +129,6 @@ class NoOpManimEngine : ManimEngine {
     override fun probeDuration(videoFile: File): Double = 0.0
 }
 
-class ManimException(
+public class ManimException(
     message: String,
 ) : RuntimeException(message)

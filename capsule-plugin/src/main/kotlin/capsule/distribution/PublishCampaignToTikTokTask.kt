@@ -35,12 +35,12 @@ import java.io.File
  * unless `strict=true`. YouTube upload remains frozen (D5) and is not involved.
  */
 @DisableCachingByDefault(because = "External process-bound: publishes to TikTok over HTTP")
-abstract class PublishCampaignToTikTokTask : DefaultTask() {
+public abstract class PublishCampaignToTikTokTask : DefaultTask() {
     /** `viral-campaign.json` produced by capsule (`CampaignBundle` array). */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val manifestFile: RegularFileProperty
+    public abstract val manifestFile: RegularFileProperty
 
     /**
      * Gitignored `tiktok.yaml` (access token, open id, privacy level).
@@ -49,19 +49,19 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
      * its absence is a normal degraded case, read lazily by the action.
      */
     @get:Internal
-    abstract val credentialsFile: RegularFileProperty
+    public abstract val credentialsFile: RegularFileProperty
 
     /** Target language of the bundle to publish. */
     @get:Input
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     /** Opt-in switch (`-PpublishTikTok=true`); disabled by default. */
     @get:Input
-    abstract val publishEnabled: Property<Boolean>
+    public abstract val publishEnabled: Property<Boolean>
 
     /** Promote a degraded/failed publication to a build failure. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /**
      * Dogfooding mock (`-PtiktokMock=true`) : use the in-memory
@@ -69,11 +69,11 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
      * report is marked `mock=true` so analytics can distinguish it.
      */
     @get:Input
-    abstract val mock: Property<Boolean>
+    public abstract val mock: Property<Boolean>
 
     /** Read-only publication report (`tiktok-publication.json`). */
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     /**
      * Seam over HTTP — test-injectable.
@@ -83,14 +83,14 @@ abstract class PublishCampaignToTikTokTask : DefaultTask() {
      * Gradle configuration cache (the runner enables it).
      */
     @get:Internal
-    var transport: HttpTransport? = null
+    public var transport: HttpTransport? = null
 
     init {
         mock.convention(false)
     }
 
     @TaskAction
-    fun publishToTikTok() {
+    public fun publishToTikTok() {
         if (!publishEnabled.get()) {
             logger.lifecycle("publishCampaignToTikTok: disabled (opt-in, -PpublishTikTok=true) — skipped")
             return

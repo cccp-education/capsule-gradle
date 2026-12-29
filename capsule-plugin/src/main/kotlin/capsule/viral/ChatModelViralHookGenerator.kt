@@ -19,7 +19,7 @@ import dev.langchain4j.model.chat.ChatModel
  * also degrades to `null` via [LlmResilience] — a metered cloud hiccup must not
  * fail the whole campaign build.
  */
-class ChatModelViralHookGenerator(
+public class ChatModelViralHookGenerator(
     private val model: ChatModel,
 ) : ViralHookGenerator {
     override fun generate(plan: ViralHookPlan): ViralHook? {

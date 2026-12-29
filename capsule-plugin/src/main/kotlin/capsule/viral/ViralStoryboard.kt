@@ -19,7 +19,7 @@ import capsule.feed.SlideType
  *           (CAP-CONTEXT US-1, `— (ouverture)` for the first beat), blank when
  *           unspecified — backward compatible with the CAP-VIRAL model.
  */
-data class StoryboardBeat(
+public data class StoryboardBeat(
     val role: String,
     val intent: String,
     val durationSeconds: Double,
@@ -67,7 +67,7 @@ data class StoryboardBeat(
  * @property visualIdentity        the visual identity / design system (CAP-CONTEXT, optional).
  * @property narrativeThread       the narrative thread (CAP-CONTEXT, optional).
  */
-data class ViralStoryboard(
+public data class ViralStoryboard(
     val message: String,
     val angle: String,
     val beats: List<StoryboardBeat>,

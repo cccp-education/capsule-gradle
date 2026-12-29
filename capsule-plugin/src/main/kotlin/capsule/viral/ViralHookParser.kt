@@ -19,7 +19,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
  * Pure — no Gradle, no LLM, no I/O. Pattern: `capsule.pipeline.ContentPlanValidator`
  * (Jackson, sealed/tolerant result).
  */
-object ViralHookParser {
+public object ViralHookParser {
     private val jsonMapper: ObjectMapper = ObjectMapper()
 
     /**
@@ -28,7 +28,7 @@ object ViralHookParser {
      * @param raw the LLM response (may carry prose/fences around the JSON).
      * @return the parsed [ViralHook], or `null` when no usable content is found.
      */
-    fun parse(raw: String): ViralHook? {
+    public fun parse(raw: String): ViralHook? {
         if (raw.isBlank()) return null
         val json = extractJsonObject(raw) ?: return null
         val root: JsonNode =

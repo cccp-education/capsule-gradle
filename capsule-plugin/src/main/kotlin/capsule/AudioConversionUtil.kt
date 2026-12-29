@@ -3,7 +3,7 @@ package capsule
 import org.gradle.api.logging.Logging
 import java.io.File
 
-object AudioConversionUtil {
+public object AudioConversionUtil {
     private val logger = Logging.getLogger(AudioConversionUtil::class.java)
 
     /**
@@ -14,7 +14,7 @@ object AudioConversionUtil {
      * logged — a silent copy left an `.mp3` that is really a WAV, which some
      * players refuse and which no downstream check could explain.
      */
-    fun wavToMp3(
+    public fun wavToMp3(
         wavFile: File,
         mp3File: File,
         ffmpegPath: String = "ffmpeg",
@@ -54,5 +54,5 @@ object AudioConversionUtil {
         }
     }
 
-    fun isAvailable(ffmpegPath: String = "ffmpeg"): Boolean = ProcessRunner.probe(ffmpegPath, "-version")
+    public fun isAvailable(ffmpegPath: String = "ffmpeg"): Boolean = ProcessRunner.probe(ffmpegPath, "-version")
 }

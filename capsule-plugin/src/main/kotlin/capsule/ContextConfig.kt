@@ -41,7 +41,7 @@ package capsule
  *                    section + `- term: definition` bullets). Defaults to
  *                    null (no glossary — backward compatible).
  */
-data class ContextConfig(
+public data class ContextConfig(
     val docsGlobs: List<String> = emptyList(),
     val scenarioFile: String? = null,
     val glossaryFile: String? = null,

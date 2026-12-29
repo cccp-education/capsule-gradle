@@ -20,7 +20,7 @@ package capsule.transcript
  * implementations return the original [template] when the LLM response is
  * blank/whitespace-only, so the caller always gets a valid AsciiDoc article.
  */
-interface TranscriptLlmEnhancer {
+public interface TranscriptLlmEnhancer {
     /**
      * Enrich [template] using [plan] as the enrichment context.
      *
@@ -29,7 +29,7 @@ interface TranscriptLlmEnhancer {
      * @return the enriched AsciiDoc article, or the original [template] when
      *         the LLM returns a blank response (degraded mode).
      */
-    fun enhance(
+    public fun enhance(
         template: String,
         plan: TranscriptPlan,
     ): String

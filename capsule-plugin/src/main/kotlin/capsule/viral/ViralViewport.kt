@@ -15,12 +15,12 @@ package capsule.viral
  * Platform presets all render 1080×1920 (the platform identity lives in the
  * metadata, not the encoding).
  */
-object ViralViewport {
+public object ViralViewport {
     /** Portrait width (px) — 9:16. */
-    const val PORTRAIT_WIDTH: Int = 1080
+    public const val PORTRAIT_WIDTH: Int = 1080
 
     /** Portrait height (px) — 9:16. */
-    const val PORTRAIT_HEIGHT: Int = 1920
+    public const val PORTRAIT_HEIGHT: Int = 1920
 
     /**
      * Resolves the capture viewport.
@@ -30,7 +30,7 @@ object ViralViewport {
      * @param defaultHeight the landscape default (16:9) height.
      * @return the (width, height) pair to hand to the capture engine.
      */
-    fun resolve(
+    public fun resolve(
         viralEnabled: Boolean,
         defaultWidth: Int,
         defaultHeight: Int,
@@ -40,7 +40,7 @@ object ViralViewport {
      * `true` when the (width, height) pair is the portrait 9:16 short-form
      * viewport.
      */
-    fun isPortrait(
+    public fun isPortrait(
         width: Int,
         height: Int,
     ): Boolean = width == PORTRAIT_WIDTH && height == PORTRAIT_HEIGHT

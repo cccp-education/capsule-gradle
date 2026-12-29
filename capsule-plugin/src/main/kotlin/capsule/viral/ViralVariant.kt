@@ -11,7 +11,7 @@ package capsule.viral
  * @property platform       target platform preset.
  * @property targetDuration the short-form duration in [15, 60].
  */
-data class ViralVariant(
+public data class ViralVariant(
     val language: String,
     val platform: ViralPlatform,
     val targetDuration: Int,

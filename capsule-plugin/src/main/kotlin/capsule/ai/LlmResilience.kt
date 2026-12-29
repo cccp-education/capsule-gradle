@@ -22,7 +22,7 @@ import org.gradle.api.logging.Logging
  * deterministic template). The content pipeline ([capsule.pipeline.ChatModelCapsuleLlm])
  * intentionally stays fail-fast: a generated content plan has no safe fallback.
  */
-object LlmResilience {
+public object LlmResilience {
     private val logger = Logging.getLogger(LlmResilience::class.java)
 
     /**
@@ -32,7 +32,7 @@ object LlmResilience {
      * @param fallback  value returned when the block fails.
      * @param block     the model call (and its parsing) to guard.
      */
-    fun <T> guarded(
+    public fun <T> guarded(
         operation: String,
         fallback: T,
         block: () -> T,

@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
  * @property file the synthesized audio file (TTS output).
  * @property startSeconds absolute start on the timeline (from the plan).
  */
-data class AudioDescriptionInput(
+public data class AudioDescriptionInput(
     val file: File,
     val startSeconds: Double,
 ) {
@@ -33,7 +33,7 @@ data class AudioDescriptionInput(
  * @property duckAttackMs sidechain attack in milliseconds (default `5`).
  * @property duckReleaseMs sidechain release in milliseconds (default `300`).
  */
-data class AudioDescriptionMixSettings(
+public data class AudioDescriptionMixSettings(
     val levelDb: Double = -6.0,
     val duckingEnabled: Boolean = true,
     val duckThreshold: Double = 0.1,
@@ -64,14 +64,14 @@ data class AudioDescriptionMixSettings(
  *
  * Pure — no I/O, no process.
  */
-object AudioDescriptionMixCommand {
+public object AudioDescriptionMixCommand {
     /**
      * Builds the `filter_complex` graph.
      *
      * Input `0` is the video (narration audio); inputs `1..n` are the synthesized
      * description cues.
      */
-    fun buildFilterGraph(
+    public fun buildFilterGraph(
         inputs: List<AudioDescriptionInput>,
         settings: AudioDescriptionMixSettings,
     ): String {
@@ -120,7 +120,7 @@ object AudioDescriptionMixCommand {
      * @param audioCodec codec of the mixed video's audio (container-driven:
      *   Vorbis for WebM, AAC for MP4).
      */
-    fun buildArgv(
+    public fun buildArgv(
         videoFile: File,
         inputs: List<AudioDescriptionInput>,
         outputVideo: File,

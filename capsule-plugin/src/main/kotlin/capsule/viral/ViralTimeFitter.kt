@@ -12,7 +12,7 @@ package capsule.viral
  *
  * Pure — no Gradle, no I/O, no FFmpeg. Deterministic.
  */
-object ViralTimeFitter {
+public object ViralTimeFitter {
     /**
      * Fits [beatDurations] so their sum equals [targetSeconds] exactly.
      *
@@ -24,7 +24,7 @@ object ViralTimeFitter {
      * @param targetSeconds  the target short-form duration, clamped to [15, 60].
      * @return the fitted durations, same size and order as the input.
      */
-    fun fit(
+    public fun fit(
         beatDurations: List<Double>,
         targetSeconds: Int,
     ): List<Double> {
@@ -46,7 +46,7 @@ object ViralTimeFitter {
      * `true` when the produced [actualSeconds] lands within [toleranceSecs] of the
      * target short-form duration — the montage gate.
      */
-    fun isFitted(
+    public fun isFitted(
         actualSeconds: Double,
         targetSeconds: Int,
         toleranceSecs: Double,

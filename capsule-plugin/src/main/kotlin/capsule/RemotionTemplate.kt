@@ -11,7 +11,7 @@ import java.io.File
  * first use and refreshed whenever the plugin ships a newer copy; the Node
  * dependency tree is installed once, next to it.
  */
-object RemotionTemplate {
+public object RemotionTemplate {
     private val logger = Logging.getLogger(RemotionTemplate::class.java)
 
     /** Resource paths, relative to `capsule/remotion/` in the plugin jar. */
@@ -33,7 +33,7 @@ object RemotionTemplate {
      * Files are rewritten on every call: they are plugin-owned, and a stale copy
      * from an older plugin version is a silent source of rendering differences.
      */
-    fun materialiseInto(projectDir: File) {
+    public fun materialiseInto(projectDir: File) {
         projectDir.mkdirs()
         FILES.forEach { relative ->
             val target = File(projectDir, relative)

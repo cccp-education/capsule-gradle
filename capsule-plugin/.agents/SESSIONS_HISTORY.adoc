@@ -442,3 +442,18 @@ Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.
 
 * CI Test + Full vertes (`51036467670`, `51037304744`) ; `CAP-SLD-1` clos ; train 0.0.257.
 * Rapport `.agents/sessions/249-cloture-cap-sld-1-train-0.0.257.adoc`.
+
+== Session 251 (2026-12-29) — CNV-21-4 : convention gelée `education.cccp.build.quality` ✅ TERMINÉ
+
+* `id("education.cccp.build.quality")` (conventions `0.0.57`) ajouté dans
+  `capsule-plugin/build.gradle.kts` : `allWarningsAsErrors`, explicit API strict,
+  `abiValidation()`, dependency locking.
+* Explicit API : 211 fichiers `capsule.*` (1 076 visibilités `public`, 13 types
+  explicites) ; 4 warnings `test` corrigés (`tasks.create` → `tasks.register`).
+* `api/capsule-plugin.api` (4 264 lignes), `gradle.lockfile` (595 lignes),
+  `settings-gradle.lockfile` (5 lignes) générés et commités.
+* Gates locales VERTS (`compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`) ; aucun test local, aucun bump, aucune publication.
+* Surface consommateur modifiée ? non.
+* Rapport `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`.

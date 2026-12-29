@@ -1,19 +1,19 @@
 package capsule
 
-enum class SubtitleFormat {
+public enum class SubtitleFormat {
     SRT,
     VTT,
     ;
 
-    val fileExtension: String
+    public val fileExtension: String
         get() =
             when (this) {
                 SRT -> ".srt"
                 VTT -> ".vtt"
             }
 
-    companion object {
-        fun fromString(value: String): SubtitleFormat =
+    public companion object {
+        public fun fromString(value: String): SubtitleFormat =
             when (value.lowercase()) {
                 "vtt" -> VTT
                 else -> SRT
@@ -21,7 +21,7 @@ enum class SubtitleFormat {
     }
 }
 
-data class SubtitleEntry(
+public data class SubtitleEntry(
     val index: Int,
     val startTime: Double,
     val endTime: Double,
@@ -34,13 +34,13 @@ data class SubtitleEntry(
     }
 }
 
-interface SubtitleGenerator {
-    fun generate(entries: List<SubtitleEntry>): String
+public interface SubtitleGenerator {
+    public fun generate(entries: List<SubtitleEntry>): String
 
-    fun format(): SubtitleFormat
+    public fun format(): SubtitleFormat
 }
 
-data class SubtitleBurnInStyle(
+public data class SubtitleBurnInStyle(
     val fontSize: Int = 24,
     val fontColor: String = "&H00FFFFFF",
     val outlineColor: String = "&H00000000",
@@ -53,7 +53,7 @@ data class SubtitleBurnInStyle(
         require(position in VALID_POSITIONS) { "position must be one of ${VALID_POSITIONS.joinToString(", ")}, got '$position'" }
     }
 
-    fun toForceStyle(): String {
+    public fun toForceStyle(): String {
         val alignment =
             when (position) {
                 "bottom" -> 2
@@ -64,7 +64,7 @@ data class SubtitleBurnInStyle(
         return "FontSize=$fontSize,PrimaryColour=$fontColor,OutlineColour=$outlineColor,Outline=1,Shadow=1,Alignment=$alignment"
     }
 
-    companion object {
-        val VALID_POSITIONS = setOf("bottom", "top", "middle")
+    public companion object {
+        public val VALID_POSITIONS: Set<String> = setOf("bottom", "top", "middle")
     }
 }

@@ -14,13 +14,13 @@ import video.kernel.segment.VideoKind
  * Zero I/O, zero LLM — fully testable. Pattern: [capsule.feed.CapsuleScriptWriter]
  * (pure object `write(script): String`).
  */
-object TranscriptBuilder {
+public object TranscriptBuilder {
     /** Intro boilerplate appended after the title + language attribute. */
-    const val INTRO: String =
+    public const val INTRO: String =
         "This article is the transcript of the training capsule."
 
     /** Outro boilerplate appended after the last section. */
-    const val OUTRO: String =
+    public const val OUTRO: String =
         "End of the capsule transcript."
 
     /**
@@ -29,7 +29,7 @@ object TranscriptBuilder {
      * @param plan the transcript plan (deck name, segments, language).
      * @return a deterministic AsciiDoc article string.
      */
-    fun build(plan: TranscriptPlan): String =
+    public fun build(plan: TranscriptPlan): String =
         buildString {
             append("= ")
             appendLine(plan.deckName)

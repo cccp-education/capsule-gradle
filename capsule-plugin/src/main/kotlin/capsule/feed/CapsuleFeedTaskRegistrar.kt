@@ -24,11 +24,11 @@ import org.gradle.work.DisableCachingByDefault
  *   - otherwise write `<buildDir>/capsule/<deckName>-script.txt` via
  *     [CapsuleScriptWriter.write] and log the slide count
  */
-object CapsuleFeedTaskRegistrar {
+public object CapsuleFeedTaskRegistrar {
     /**
      * Registers the `extractSpeakerNotes` task on [project].
      */
-    fun register(project: Project) {
+    public fun register(project: Project) {
         val adocDir = CapsuleAdocDir(project.projectDir)
         val scriptDir =
             CapsuleScriptDir(
@@ -59,7 +59,7 @@ object CapsuleFeedTaskRegistrar {
      * capsule scripts for all translated decks. Replaces the slider-side
      * `translateAndGenerateCapsule` composite task.
      */
-    fun registerTranslateAndExtractSpeakerNotes(project: Project) {
+    public fun registerTranslateAndExtractSpeakerNotes(project: Project) {
         val lang = CapsuleMessages.resolveLanguage(project)
         project.tasks.register(
             CapsuleFeedTaskNames.TRANSLATE_AND_EXTRACT_SPEAKER_NOTES,
@@ -80,7 +80,7 @@ object CapsuleFeedTaskRegistrar {
      * single Gradle invocation produces one localized capsule WebM per target
      * language from a single source deck.
      */
-    fun registerTranslateAndGenerateCapsuleVideos(project: Project) {
+    public fun registerTranslateAndGenerateCapsuleVideos(project: Project) {
         val lang = CapsuleMessages.resolveLanguage(project)
         project.tasks.register(
             CapsuleFeedTaskNames.TRANSLATE_AND_GENERATE_CAPSULE_VIDEOS,
@@ -101,7 +101,7 @@ object CapsuleFeedTaskRegistrar {
      * without modifying either backend. A single Gradle invocation produces
      * enriched speaker notes then localized capsule WebMs.
      */
-    fun registerGenerateCapsuleContentAndVideos(project: Project) {
+    public fun registerGenerateCapsuleContentAndVideos(project: Project) {
         val lang = CapsuleMessages.resolveLanguage(project)
         project.tasks.register(
             CapsuleFeedTaskNames.GENERATE_CAPSULE_CONTENT_AND_VIDEOS,
@@ -121,17 +121,17 @@ object CapsuleFeedTaskRegistrar {
  * remains a thin Gradle adapter over the pure `capsule.feed` domain.
  */
 @DisableCachingByDefault(because = "Filesystem-bound: reads AsciiDoc decks and produces *-script.txt artifacts")
-open class ExtractSpeakerNotesTask : DefaultTask() {
+public open class ExtractSpeakerNotesTask : DefaultTask() {
     @get:org.gradle.api.tasks.Internal
-    var adocDir: CapsuleAdocDir? = null
+    public var adocDir: CapsuleAdocDir? = null
         internal set
 
     @get:org.gradle.api.tasks.Internal
-    var scriptDir: CapsuleScriptDir? = null
+    public var scriptDir: CapsuleScriptDir? = null
         internal set
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val adoc = adocDir ?: error("adocDir must be wired by CapsuleFeedTaskRegistrar")
         val scriptOut = scriptDir ?: error("scriptDir must be wired by CapsuleFeedTaskRegistrar")
         adoc.adocFiles().forEach { adocFile ->

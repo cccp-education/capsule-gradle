@@ -15,7 +15,7 @@ import java.io.File
  * - NoOpManimVideoMixer produces placeholder for testing
  * - Factory: CapsuleFactory.resolveManimVideoMixer(ffmpegPath)
  */
-interface ManimVideoMixer {
+public interface ManimVideoMixer {
     /**
      * Muxes [videoFile] (MP4 from ManimEngine) with [audioFile] (MP3 from TTS)
      * and writes the result to [outputFile] (MP4 with audio).
@@ -25,23 +25,23 @@ interface ManimVideoMixer {
      * @return the output [File]
      * @throws MixerException if muxing fails
      */
-    fun mix(
+    public fun mix(
         videoFile: File,
         audioFile: File,
         outputFile: File,
     ): File
 
     /** Returns true if the mixer is available (e.g. ffmpeg found) */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Returns the mixer name for logging */
-    fun name(): String
+    public fun name(): String
 
     /** Probes the duration of a video file in seconds using ffprobe */
-    fun probeDuration(videoFile: File): Double
+    public fun probeDuration(videoFile: File): Double
 }
 
-class ManimVideoMixerImpl(
+public class ManimVideoMixerImpl(
     private val ffmpegPath: String = "ffmpeg",
 ) : ManimVideoMixer {
     private val logger = Logging.getLogger(ManimVideoMixerImpl::class.java)
@@ -116,7 +116,7 @@ class ManimVideoMixerImpl(
     override fun probeDuration(videoFile: File): Double = MediaProbeUtil.probeDuration(videoFile)
 }
 
-class NoOpManimVideoMixer : ManimVideoMixer {
+public class NoOpManimVideoMixer : ManimVideoMixer {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-mixer"
@@ -140,6 +140,6 @@ class NoOpManimVideoMixer : ManimVideoMixer {
     override fun probeDuration(videoFile: File): Double = 0.0
 }
 
-class MixerException(
+public class MixerException(
     message: String,
 ) : RuntimeException(message)

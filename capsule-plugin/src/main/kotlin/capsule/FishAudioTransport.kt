@@ -12,7 +12,7 @@ import java.time.Duration
  * @property status the HTTP status code.
  * @property body   the raw response bytes (a WAV payload on success).
  */
-data class FishAudioResponse(
+public data class FishAudioResponse(
     val status: Int,
     val body: ByteArray,
 ) {
@@ -36,8 +36,8 @@ data class FishAudioResponse(
  *
  * Implementations must not log the `headers` (they carry the `Bearer` secret).
  */
-fun interface FishAudioTransport {
-    fun post(
+public fun interface FishAudioTransport {
+    public fun post(
         endpoint: String,
         headers: Map<String, String>,
         body: ByteArray,
@@ -53,7 +53,7 @@ fun interface FishAudioTransport {
  * @param timeoutSeconds per-request timeout (Fish synthesis can be slow; `prepa`
  *        used 300 s).
  */
-class HttpClientFishAudioTransport(
+public class HttpClientFishAudioTransport(
     private val client: HttpClient = HttpClient.newHttpClient(),
     private val timeoutSeconds: Long = 300,
 ) : FishAudioTransport {

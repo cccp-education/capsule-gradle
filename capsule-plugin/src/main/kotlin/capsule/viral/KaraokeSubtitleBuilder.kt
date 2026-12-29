@@ -8,7 +8,7 @@ package capsule.viral
  * @property startTime  start time in seconds (>= 0).
  * @property endTime    end time in seconds (>= [startTime]).
  */
-data class KaraokeWord(
+public data class KaraokeWord(
     val text: String,
     val startTime: Double,
     val endTime: Double,
@@ -37,12 +37,12 @@ data class KaraokeWord(
  * Pure — no I/O. Pattern: `capsule.SubtitleBurnInCommand` (pure command/text
  * builder).
  */
-object KaraokeSubtitleBuilder {
+public object KaraokeSubtitleBuilder {
     /** Container of the per-variant karaoke caption file. */
-    const val SUBTITLE_EXTENSION: String = "ass"
+    public const val SUBTITLE_EXTENSION: String = "ass"
 
     /** Names the per-variant karaoke caption file, e.g. `fr-tiktok-30.ass`. */
-    fun fileNameFor(variantId: String): String = "$variantId.$SUBTITLE_EXTENSION"
+    public fun fileNameFor(variantId: String): String = "$variantId.$SUBTITLE_EXTENSION"
 
     /**
      * Builds the ASS karaoke dialogue text for [words].
@@ -51,7 +51,7 @@ object KaraokeSubtitleBuilder {
      * @return the karaoke text (`{\k..}word{\k..}word...`), or blank when
      *         [words] is empty (degraded — no karaoke line is emitted).
      */
-    fun buildKaraokeText(words: List<KaraokeWord>): String {
+    public fun buildKaraokeText(words: List<KaraokeWord>): String {
         if (words.isEmpty()) return ""
         return words.joinToString(separator = " ") { word ->
             val centiseconds = (word.durationSeconds * 100).toInt().coerceAtLeast(1)
@@ -65,7 +65,7 @@ object KaraokeSubtitleBuilder {
      * @param seconds time in seconds (>= 0).
      * @return the ASS timestamp string.
      */
-    fun formatAssTimestamp(seconds: Double): String {
+    public fun formatAssTimestamp(seconds: Double): String {
         val totalCentis = (seconds * 100).toLong().coerceAtLeast(0)
         val centis = totalCentis % 100
         val totalSecs = totalCentis / 100

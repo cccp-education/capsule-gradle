@@ -14,7 +14,7 @@ package capsule.voice
  * @param surplus         the retained take's surplus, or `null`.
  * @param verdict         the retained take's verdict name (`PASS`/`FAIL`/`DEGRADED`).
  */
-data class VoiceSelection(
+public data class VoiceSelection(
     val deckName: String,
     val slideIndex: Int,
     val chosenAudioFile: String,
@@ -38,20 +38,20 @@ data class VoiceSelection(
  *
  * Pure — no I/O, no Gradle.
  */
-object TakeSelector {
+public object TakeSelector {
     private val BEST_FIRST: Comparator<TakeVerification> =
         compareBy<TakeVerification> { if (it.verdict.isFail) 1 else 0 }
             .thenBy { it.wordErrorRate ?: Double.MAX_VALUE }
             .thenBy { it.surplus ?: Int.MAX_VALUE }
 
     /** The best candidate, or `null` when [candidates] is empty. */
-    fun selectBest(candidates: List<TakeVerification>): TakeVerification? = candidates.minWithOrNull(BEST_FIRST)
+    public fun selectBest(candidates: List<TakeVerification>): TakeVerification? = candidates.minWithOrNull(BEST_FIRST)
 
     /**
      * Selects the best take per slide, one [VoiceSelection] per (deck, slide),
      * ordered by deck then slide. Slides with no candidate are omitted.
      */
-    fun selectBySlide(candidates: List<TakeVerification>): List<VoiceSelection> =
+    public fun selectBySlide(candidates: List<TakeVerification>): List<VoiceSelection> =
         candidates
             .groupBy { it.deckName to it.slideIndex }
             .entries
@@ -71,7 +71,7 @@ object TakeSelector {
             }
 
     /** Stable verdict name for a report ([VoiceVerdict] → `PASS`/`FAIL`/`DEGRADED`). */
-    fun verdictName(verdict: VoiceVerdict): String =
+    public fun verdictName(verdict: VoiceVerdict): String =
         when (verdict) {
             is VoiceVerdict.Pass -> "PASS"
             is VoiceVerdict.Fail -> "FAIL"
@@ -90,13 +90,13 @@ object TakeSelector {
  *
  * Pattern: [VoiceReportJson] (Jackson). Pure — no Gradle, no I/O.
  */
-object VoiceSelectionJson {
+public object VoiceSelectionJson {
     private val mapper =
         com.fasterxml.jackson.databind
             .ObjectMapper()
 
     /** Serializes [selections] to a pretty JSON array (empty → `[]`). */
-    fun toJson(selections: List<VoiceSelection>): String {
+    public fun toJson(selections: List<VoiceSelection>): String {
         val array = mapper.createArrayNode()
         selections.forEach { selection ->
             val node = mapper.createObjectNode()

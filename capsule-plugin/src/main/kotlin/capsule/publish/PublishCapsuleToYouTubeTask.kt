@@ -41,11 +41,11 @@ import java.io.File
  * to a build failure. Writes `publication.json` into [outputDir] for traceability.
  */
 @DisableCachingByDefault(because = "Publishes over the network (side effect): never cacheable")
-abstract class PublishCapsuleToYouTubeTask : DefaultTask() {
+public abstract class PublishCapsuleToYouTubeTask : DefaultTask() {
     /** The produced MP4 to publish. Tolerant: a missing file degrades, never fails validation. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val videoFiles: ConfigurableFileCollection
+    public abstract val videoFiles: ConfigurableFileCollection
 
     /**
      * Chapter lines (`M:SS Title`) produced by `generateCapsuleChapters`.
@@ -57,76 +57,76 @@ abstract class PublishCapsuleToYouTubeTask : DefaultTask() {
     @get:InputFiles
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val chaptersFile: ConfigurableFileCollection
+    public abstract val chaptersFile: ConfigurableFileCollection
 
     /** Report directory (receives `publication.json`). */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val publishEnabled: Property<Boolean>
+    public abstract val publishEnabled: Property<Boolean>
 
     @get:Input
-    abstract val platform: Property<String>
+    public abstract val platform: Property<String>
 
     @get:Input
-    abstract val credentialsFile: Property<String>
-
-    @get:Input
-    @get:Optional
-    abstract val title: Property<String>
+    public abstract val credentialsFile: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val publishDescription: Property<String>
-
-    @get:Input
-    abstract val tags: ListProperty<String>
-
-    @get:Input
-    abstract val hashtags: ListProperty<String>
-
-    @get:Input
-    abstract val links: ListProperty<String>
+    public abstract val title: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val nextVideo: Property<String>
+    public abstract val publishDescription: Property<String>
+
+    @get:Input
+    public abstract val tags: ListProperty<String>
+
+    @get:Input
+    public abstract val hashtags: ListProperty<String>
+
+    @get:Input
+    public abstract val links: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val previousVideo: Property<String>
+    public abstract val nextVideo: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val thumbnailFile: Property<String>
+    public abstract val previousVideo: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val visibility: Property<String>
+    public abstract val thumbnailFile: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val categoryId: Property<String>
+    public abstract val visibility: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val languageCode: Property<String>
+    public abstract val categoryId: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val publishAt: Property<String>
+    public abstract val languageCode: Property<String>
 
     @get:Input
-    abstract val chapters: ListProperty<String>
+    @get:Optional
+    public abstract val publishAt: Property<String>
 
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val chapters: ListProperty<String>
+
+    @get:Input
+    public abstract val strict: Property<Boolean>
 
     private val mapper = ObjectMapper()
 
     @TaskAction
-    fun publish() {
+    public fun publish() {
         val outDir = outputDir.asFile.get().apply { mkdirs() }
         val reportFile = File(outDir, "publication.json")
 

@@ -40,23 +40,23 @@ import org.gradle.work.DisableCachingByDefault
  *   ./gradlew validateCapsuleVideoDuration -Pcapsule.validation.toleranceSecs=1.5
  */
 @DisableCachingByDefault(because = "Probes external ffprobe, not a pure function of inputs")
-abstract class ValidateCapsuleVideoDurationTask : DefaultTask() {
+public abstract class ValidateCapsuleVideoDurationTask : DefaultTask() {
     /** The final capsule video file (WebM or MP4) to probe. Internal — existence is checked at execution time. */
     @get:Internal
-    abstract val videoFile: RegularFileProperty
+    public abstract val videoFile: RegularFileProperty
 
     /** The per-slide TTS audio files (`slide-XX.mp3`). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val audioFiles: ConfigurableFileCollection
+    public abstract val audioFiles: ConfigurableFileCollection
 
     /** Tolerance threshold in seconds. A delta <= tolerance is valid. */
     @get:Input
-    abstract val toleranceSecs: Property<Double>
+    public abstract val toleranceSecs: Property<Double>
 
     /** Master switch for the duration check — when false, that check is skipped. */
     @get:Input
-    abstract val durationEnabled: Property<Boolean>
+    public abstract val durationEnabled: Property<Boolean>
 
     /**
      * PRT-04 — when true, the master media must fully DECODE
@@ -64,14 +64,14 @@ abstract class ValidateCapsuleVideoDurationTask : DefaultTask() {
      * Defaults to false (opt-in, backward compat).
      */
     @get:Input
-    abstract val integrityEnabled: Property<Boolean>
+    public abstract val integrityEnabled: Property<Boolean>
 
     /** ffmpeg executable used by the integrity decode probe. */
     @get:Input
-    abstract val ffmpegPath: Property<String>
+    public abstract val ffmpegPath: Property<String>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val integrity = integrityEnabled.getOrElse(false)
         val duration = durationEnabled.getOrElse(false)
 

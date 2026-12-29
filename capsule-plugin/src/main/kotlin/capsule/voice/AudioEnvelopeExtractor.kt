@@ -15,19 +15,19 @@ import java.io.File
  * Degrades to `null` on any failure (missing file, ffmpeg absent, empty
  * output): the SNR check is then skipped, never read as clean.
  */
-object AudioEnvelopeExtractor {
+public object AudioEnvelopeExtractor {
     /** 16 kHz mono is the usual ASR/envelope working rate and keeps frames tiny. */
-    const val SAMPLE_RATE: Int = 16_000
+    public const val SAMPLE_RATE: Int = 16_000
 
     /** 20 ms frames — short enough to isolate a breath, long enough to be stable. */
-    const val FRAME_MILLIS: Int = 20
+    public const val FRAME_MILLIS: Int = 20
 
     /**
      * Extracts the per-frame RMS envelope of [audioFile].
      *
      * @return the envelope, or `null` when it could not be produced.
      */
-    fun extract(
+    public fun extract(
         audioFile: File,
         ffmpegPath: String = "ffmpeg",
         sampleRate: Int = SAMPLE_RATE,

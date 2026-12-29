@@ -17,7 +17,7 @@ import video.kernel.voice.VoiceScore
  * @param minSnrDb          background-to-voice headroom floor in dB (default 66.0).
  * @param surplusThreshold  extra transcribed words that signal a hallucination (default 3).
  */
-data class VoiceThresholds(
+public data class VoiceThresholds(
     val maxWordErrorRate: Double = 0.15,
     val minSnrDb: Double = 66.0,
     val surplusThreshold: Int = 3,
@@ -31,9 +31,9 @@ data class VoiceThresholds(
  * - [Degraded] — the take could not be verified (ASR absent or failed); this is
  *   **not** a failure, it is an explicit "not checked" signal.
  */
-sealed interface VoiceVerdict {
+public sealed interface VoiceVerdict {
     /** The take passed every threshold. */
-    data object Pass : VoiceVerdict
+    public data object Pass : VoiceVerdict
 
     /**
      * One or more thresholds were breached.
@@ -41,7 +41,7 @@ sealed interface VoiceVerdict {
      * @param reasons stable machine-readable reason codes (e.g. `"word-error-rate"`,
      *        `"surplus"`, `"empty-transcription"`, `"snr"`).
      */
-    data class Fail(
+    public data class Fail(
         val reasons: List<String>,
     ) : VoiceVerdict
 
@@ -51,12 +51,12 @@ sealed interface VoiceVerdict {
      * @param reason why verification was skipped (e.g. `"asr-unavailable"`,
      *        `"asr-error"`).
      */
-    data class Degraded(
+    public data class Degraded(
         val reason: String,
     ) : VoiceVerdict
 
     /** `true` when this verdict is a [Fail]. */
-    val isFail: Boolean get() = this is Fail
+    public val isFail: Boolean get() = this is Fail
 }
 
 /**
@@ -70,21 +70,21 @@ sealed interface VoiceVerdict {
  * `empty-transcription` (the NoOp placeholder signal, C2 of the S-169 audit)
  * in addition to the mechanical `word-error-rate` breach it implies.
  */
-object VoiceQualityGate {
+public object VoiceQualityGate {
     /** Reason code: word error rate above the ceiling. */
-    const val REASON_WORD_ERROR_RATE: String = "word-error-rate"
+    public const val REASON_WORD_ERROR_RATE: String = "word-error-rate"
 
     /** Reason code: surplus (hallucinated words) above the threshold. */
-    const val REASON_SURPLUS: String = "surplus"
+    public const val REASON_SURPLUS: String = "surplus"
 
     /** Reason code: background headroom (SNR) below the floor. */
-    const val REASON_SNR: String = "snr"
+    public const val REASON_SNR: String = "snr"
 
     /** Reason code: the reference is non-empty but nothing was transcribed. */
-    const val REASON_EMPTY_TRANSCRIPTION: String = "empty-transcription"
+    public const val REASON_EMPTY_TRANSCRIPTION: String = "empty-transcription"
 
     /** Reason code: the take carries no audible signal (mute audio). */
-    const val REASON_SILENT_AUDIO: String = "silent-audio"
+    public const val REASON_SILENT_AUDIO: String = "silent-audio"
 
     /**
      * Decides the verdict of a scored take.
@@ -98,7 +98,7 @@ object VoiceQualityGate {
      * @return [VoiceVerdict.Pass] when every available check holds,
      *         [VoiceVerdict.Fail] with the breached reason codes otherwise.
      */
-    fun verdict(
+    public fun verdict(
         score: VoiceScore,
         snrDb: Double?,
         thresholds: VoiceThresholds,

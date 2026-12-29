@@ -8,15 +8,15 @@ package capsule.ci
  * build runs on a CI server (`CI=true`). This object is a pure decision
  * function with no Gradle coupling so it can be unit-tested in isolation.
  */
-data class CucumberTestGuard(
+public data class CucumberTestGuard(
     val hasRunCucumberProperty: Boolean,
     val isCi: Boolean,
 ) {
-    fun shouldRun(): Boolean = hasRunCucumberProperty || isCi
+    public fun shouldRun(): Boolean = hasRunCucumberProperty || isCi
 
-    fun shouldSkip(): Boolean = !shouldRun()
+    public fun shouldSkip(): Boolean = !shouldRun()
 
-    fun skipReason(): String =
+    public fun skipReason(): String =
         if (shouldRun()) {
             ""
         } else {

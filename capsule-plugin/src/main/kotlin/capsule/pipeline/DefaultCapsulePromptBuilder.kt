@@ -10,7 +10,7 @@ package capsule.pipeline
  * [TtsScriptDeriver] can extract the `[NOTE.speaker]` blocks — the enriched
  * adoc is therefore asked to keep one speaker-note block per `== ` slide.
  */
-class DefaultCapsulePromptBuilder : CapsulePromptBuilder {
+public class DefaultCapsulePromptBuilder : CapsulePromptBuilder {
     override fun buildProposePrompt(state: CapsuleState): String =
         buildString {
             appendLine("You are a pedagogical content planner for a training capsule.")

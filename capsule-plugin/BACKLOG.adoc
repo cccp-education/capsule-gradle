@@ -1367,3 +1367,10 @@ jamais le deck source**.
   `compileKotlin compileTestKotlin compileFunctionalTestKotlin`, `ktlintCheck`,
   `validatePlugins`, `verifyChannel` VERTS ; `verifyPublishedPin` absent
   (opt-in non configuré). Rapport `.agents/sessions/250-cnv-21-5-conventions-0.0.57.adoc`.
+
+== ✅ CNV-21-4 — Convention gelée `education.cccp.build.quality` — TERMINÉ (S-251, 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `capsule-plugin` — `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API strict sur `src/main/kotlin` (221 fichiers `capsule.*`), warnings-as-errors sur `main`/`test`/`functionalTest`, `api/capsule-plugin.api` (`updateKotlinAbi`), `gradle.lockfile` + `settings-gradle.lockfile`, gardes locales préservées.
+* Priorité : P1 (généralisation CNV-21-4 ; vague 2).
+* Statut : ✅ TERMINÉ (S-251) — `id("education.cccp.build.quality")` (0.0.57), explicit API strict (211 fichiers `capsule.*`, 1 076 visibilités `public` + 13 types), 4 warnings `test` corrigés, `api/capsule-plugin.api` (4 264 lignes), `gradle.lockfile` + `settings-gradle.lockfile` ; gates locales VERTS ; surface consommateur modifiée ? non ; rapport `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`.

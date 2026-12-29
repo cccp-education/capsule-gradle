@@ -31,14 +31,14 @@ import java.io.File
  * (a video-frame probe is a later refinement); the spoken text is the speaker note.
  */
 @DisableCachingByDefault(because = "Renders Java2D PNG boards to disk")
-abstract class RenderQcBoardsTask : DefaultTask() {
+public abstract class RenderQcBoardsTask : DefaultTask() {
     /** Master switch — when false, the task is a no-op (opt-in, backward compat). */
     @get:Input
-    val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+    public val enabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
 
     /** Where the boards are written. */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -53,7 +53,7 @@ abstract class RenderQcBoardsTask : DefaultTask() {
     internal var scriptDirOverride: File? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!enabled.get()) {
             logger.lifecycle("CAPSULE QC BOARDS → skipped (qc.boardsEnabled=false)")
             return

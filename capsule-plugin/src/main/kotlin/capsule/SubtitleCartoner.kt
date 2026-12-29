@@ -10,9 +10,9 @@ package capsule
  *
  * Pure — no I/O.
  */
-object SubtitleCartoner {
+public object SubtitleCartoner {
     /** Default maximum characters per cue (reference value). */
-    const val DEFAULT_MAX_CHARS: Int = 42
+    public const val DEFAULT_MAX_CHARS: Int = 42
 
     /** Minimum length before a sentence break is honoured (avoids 1-word cues). */
     private const val MIN_SENTENCE_BREAK: Int = 18
@@ -27,7 +27,7 @@ object SubtitleCartoner {
      * @param maxChars the maximum length of a carton (must be > 0).
      * @return the cartons in order; empty when [text] has no words.
      */
-    fun split(
+    public fun split(
         text: String,
         maxChars: Int = DEFAULT_MAX_CHARS,
     ): List<String> {

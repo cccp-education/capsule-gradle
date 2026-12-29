@@ -39,32 +39,32 @@ import java.io.File
  *   ./gradlew renderViralSubtitles -Pcapsule.viral.enabled=true
  */
 @DisableCachingByDefault(because = "Viral subtitles — pure text keyed on the storyboard + matrix")
-abstract class RenderViralSubtitlesTask : DefaultTask() {
+public abstract class RenderViralSubtitlesTask : DefaultTask() {
     /** Master switch — when false (default), the task is a no-op skip. */
     @get:Input
-    abstract val viralEnabled: Property<Boolean>
+    public abstract val viralEnabled: Property<Boolean>
 
     /** Target languages of the batch matrix. */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     /** Target platforms of the batch matrix (names). */
     @get:Input
-    abstract val platforms: ListProperty<String>
+    public abstract val platforms: ListProperty<String>
 
     /** Short-form duration in [15, 60]. */
     @get:Input
-    abstract val targetDurationSeconds: Property<Int>
+    public abstract val targetDurationSeconds: Property<Int>
 
     /** Directory (relative to the project) holding `<variant.id>.ass`. */
     @get:Input
-    abstract val renderedVideoDir: Property<String>
+    public abstract val renderedVideoDir: Property<String>
 
     /** Validated storyboard AsciiDoc — the beat intents are the spoken text. */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val storyboardFile: RegularFileProperty
+    public abstract val storyboardFile: RegularFileProperty
 
     /**
      * Optional ASR word-timings JSON (whisper `segments[].words[]`, CAP-QC-VOICE
@@ -74,7 +74,7 @@ abstract class RenderViralSubtitlesTask : DefaultTask() {
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val wordTimingsFile: RegularFileProperty
+    public abstract val wordTimingsFile: RegularFileProperty
 
     @get:Internal
     internal var capsuleExtension: CapsuleExtension
@@ -86,7 +86,7 @@ abstract class RenderViralSubtitlesTask : DefaultTask() {
     private var capsuleExtensionCache: CapsuleExtension? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!viralEnabled.get()) {
             logger.lifecycle("CAPSULE VIRAL SUBTITLES → skipped (viralEnabled=false)")
             return

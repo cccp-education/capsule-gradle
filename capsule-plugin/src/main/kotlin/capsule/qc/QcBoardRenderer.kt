@@ -17,7 +17,7 @@ import javax.imageio.ImageIO
  * Missing pictures degrade to a labelled placeholder; the renderer never fails
  * on a missing image.
  */
-object QcBoardRenderer {
+public object QcBoardRenderer {
     private const val PADDING = 16
     private const val HEADER = 56
     private const val CAPTION_LINES = 2
@@ -31,7 +31,7 @@ object QcBoardRenderer {
      * @param cellHeight cell pixel height (>= 1).
      * @return [outputFile] (created, parent directories ensured).
      */
-    fun render(
+    public fun render(
         board: QcBoard,
         outputFile: File,
         columns: Int = 3,

@@ -9,7 +9,7 @@ import java.time.temporal.TemporalAdjusters
  * video). The `CampaignBundle` manifest carries no campaign id, so the stable
  * dedupe/identity key is `platform|language|videoFile`.
  */
-data class CalendarCandidate(
+public data class CalendarCandidate(
     val platform: String,
     val language: String,
     val videoFile: String,
@@ -18,7 +18,7 @@ data class CalendarCandidate(
 }
 
 /** One planned publication slot (deterministic date). */
-data class CalendarSlot(
+public data class CalendarSlot(
     val key: String,
     val platform: String,
     val language: String,
@@ -27,7 +27,7 @@ data class CalendarSlot(
 )
 
 /** The deterministic editorial plan (2-3 capsules/week). */
-data class CalendarPlan(
+public data class CalendarPlan(
     val slots: List<CalendarSlot>,
     val skippedPublished: List<String>,
 )
@@ -41,18 +41,18 @@ data class CalendarPlan(
  * on [DEFAULT_DAYS] (first [perWeek] weekdays), starting from the first allowed
  * date on or after [start].
  */
-object CampaignCalendar {
+public object CampaignCalendar {
     /** Mon/Wed/Fri — the 3 slots of a full week (first 2 for `perWeek=2`). */
-    val DEFAULT_DAYS: List<DayOfWeek> =
+    public val DEFAULT_DAYS: List<DayOfWeek> =
         listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
 
-    fun key(
+    public fun key(
         platform: String,
         language: String,
         videoFile: String,
     ): String = "${platform.trim().uppercase()}|${language.trim().lowercase()}|${videoFile.trim()}"
 
-    fun plan(
+    public fun plan(
         candidates: List<CalendarCandidate>,
         publishedKeys: Set<String>,
         start: LocalDate,

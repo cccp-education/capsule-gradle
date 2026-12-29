@@ -17,17 +17,17 @@ import java.io.File
  * - [HTML]  : segment rendered from markup.
  * - [MANIM] : segment rendered as a Manim animation.
  */
-enum class SlideType { HTML, MANIM }
+public enum class SlideType { HTML, MANIM }
 
 /** Maps the legacy [SlideType] to the neutral [VideoKind]. */
-fun SlideType.toVideoKind(): VideoKind =
+public fun SlideType.toVideoKind(): VideoKind =
     when (this) {
         SlideType.HTML -> VideoKind.VISUAL
         SlideType.MANIM -> VideoKind.ANIMATION
     }
 
 /** Maps the neutral [VideoKind] back to the legacy [SlideType]. */
-fun VideoKind.toSlideType(): SlideType =
+public fun VideoKind.toSlideType(): SlideType =
     when (this) {
         VideoKind.VISUAL -> SlideType.HTML
         VideoKind.ANIMATION -> SlideType.MANIM
@@ -37,25 +37,25 @@ fun VideoKind.toSlideType(): SlideType =
  * Backward-compatible alias — a `SlideSegment` **is** a [VideoSegment]
  * (CAP-ENGINE-DECOUPLING US-1). Prefer the neutral [VideoSegment] in new code.
  */
-typealias SlideSegment = VideoSegment
+public typealias SlideSegment = VideoSegment
 
 /**
  * Backward-compatible alias — a `CapsuleScript` **is** a [VideoScript]
  * (CAP-ENGINE-DECOUPLING US-1). Prefer the neutral [VideoScript] in new code.
  */
-typealias CapsuleScript = VideoScript
+public typealias CapsuleScript = VideoScript
 
 /**
  * Legacy rendering-type accessor — the neutral field is [VideoSegment.kind].
  */
 @Deprecated("Neutralized vocabulary: use VideoSegment.kind", ReplaceWith("kind.toSlideType()"))
-val VideoSegment.type: SlideType get() = kind.toSlideType()
+public val VideoSegment.type: SlideType get() = kind.toSlideType()
 
 /**
  * Legacy deck-name accessor — the neutral field is [VideoScript.name].
  */
 @Deprecated("Neutralized vocabulary: use VideoScript.name", ReplaceWith("name"))
-val VideoScript.deckName: String get() = name
+public val VideoScript.deckName: String get() = name
 
 /**
  * Serializes a [VideoScript] into the plain-text contract consumed by
@@ -72,14 +72,14 @@ val VideoScript.deckName: String get() = name
  * <narration>
  * ```
  */
-object CapsuleScriptWriter {
+public object CapsuleScriptWriter {
     /**
      * Serializes [script] into the `-script.txt` contract.
      *
      * **Legacy compat surface** (CAP-ENGINE-DECOUPLING US-3): delegates to
      * [RevealJsScriptContract] so existing call-sites keep working.
      */
-    fun write(script: VideoScript): String = RevealJsScriptContract.write(script)
+    public fun write(script: VideoScript): String = RevealJsScriptContract.write(script)
 }
 
 /**
@@ -89,6 +89,6 @@ object CapsuleScriptWriter {
  * **Legacy compat surface** (CAP-ENGINE-DECOUPLING US-3): delegates to
  * [RevealJsScriptContract] so existing call-sites keep working.
  */
-object CapsuleScriptReader {
-    fun read(file: File): VideoScript = RevealJsScriptContract.read(file)
+public object CapsuleScriptReader {
+    public fun read(file: File): VideoScript = RevealJsScriptContract.read(file)
 }

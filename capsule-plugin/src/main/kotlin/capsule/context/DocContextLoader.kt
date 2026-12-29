@@ -22,7 +22,7 @@ import java.io.File
  * Missing files are skipped silently — a glob that matches nothing produces
  * no error, only an empty channel.
  */
-object DocContextLoader {
+public object DocContextLoader {
     /**
      * Loads the documentary content from [files], truncated to the Docs budget.
      *
@@ -31,7 +31,7 @@ object DocContextLoader {
      * @return the concatenated `--- filename ---\n<content>` block, truncated
      *         to `budget.docsTokens`. Blank when no files or zero budget.
      */
-    fun load(
+    public fun load(
         files: List<File>,
         budget: ChannelBudget,
     ): String {

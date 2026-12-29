@@ -32,7 +32,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * @property topP        nucleus sampling (default `0.88`).
  * @property endpoint    the TTS endpoint (default `https://api.fish.audio/v1/tts`).
  */
-data class FishAudioParams(
+public data class FishAudioParams(
     val voice: String,
     val model: String = "speech-1.6",
     val format: String = "wav",
@@ -103,7 +103,7 @@ internal sealed interface FishFailure {
  * @param retryDelay  test seam mapping a schedule delay to the actual wait;
  *                    the default keeps the backoff, tests pass `{ Duration.ZERO }`.
  */
-class FishAudioTtsEngine(
+public class FishAudioTtsEngine(
     private val params: FishAudioParams,
     private val keys: List<FishAudioKey>,
     private val ffmpegPath: String = "ffmpeg",
@@ -113,9 +113,9 @@ class FishAudioTtsEngine(
 ) : TextToSpeech {
     private val mapper = ObjectMapper().registerKotlinModule()
 
-    fun isAvailable(): Boolean = keys.any { it.key.isNotBlank() }
+    public fun isAvailable(): Boolean = keys.any { it.key.isNotBlank() }
 
-    fun name(): String = "fish"
+    public fun name(): String = "fish"
 
     override fun synthesize(
         text: String,

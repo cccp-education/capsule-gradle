@@ -46,39 +46,39 @@ import org.gradle.work.DisableCachingByDefault
  *     over the raw string when non-empty.
  */
 @DisableCachingByDefault(because = "Augmented context collection — governance files, non-cacheable")
-abstract class CollectCapsuleAugmentedContextTask : DefaultTask() {
+public abstract class CollectCapsuleAugmentedContextTask : DefaultTask() {
     /** EAGER governance files of the consumer project (missing files skipped). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val eagerFiles: ConfigurableFileCollection
+    public abstract val eagerFiles: ConfigurableFileCollection
 
     /** Documentary corpus files resolved from `context.docsGlobs` (CAP-DOCCONTEXT-3). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val docsFiles: ConfigurableFileCollection
+    public abstract val docsFiles: ConfigurableFileCollection
 
     /** Glob patterns that triggered [docsFiles] resolution (for input tracking). */
     @get:Input
-    abstract val docsGlobs: ListProperty<String>
+    public abstract val docsGlobs: ListProperty<String>
 
     /** RAG pgvector section content (optional). */
     @get:Input
     @get:Optional
-    abstract val ragContent: Property<String>
+    public abstract val ragContent: Property<String>
 
     /** Graphify relations section content (optional). */
     @get:Input
     @get:Optional
-    abstract val graphifyContent: Property<String>
+    public abstract val graphifyContent: Property<String>
 
     /** Codex/documentary section content (optional, legacy CLI string). */
     @get:Input
     @get:Optional
-    abstract val docsContent: Property<String>
+    public abstract val docsContent: Property<String>
 
     /** Total token budget applied across the channels. */
     @get:Input
-    abstract val tokenBudget: Property<Int>
+    public abstract val tokenBudget: Property<Int>
 
     /**
      * Pedagogical scenario file/directory (CAP-SCENARIO-3). When present, the
@@ -88,7 +88,7 @@ abstract class CollectCapsuleAugmentedContextTask : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val scenarioFile: ConfigurableFileCollection
+    public abstract val scenarioFile: ConfigurableFileCollection
 
     /**
      * Glossary AsciiDoc file (CAP-GLOSSARY-2). When present, the
@@ -99,11 +99,11 @@ abstract class CollectCapsuleAugmentedContextTask : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val glossaryFile: ConfigurableFileCollection
+    public abstract val glossaryFile: ConfigurableFileCollection
 
     /** Rendered augmented context artefact. */
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     /**
      * Provenance artefact (CAP-PROVENANCE): `build/capsule/context-provenance.json`.
@@ -113,10 +113,10 @@ abstract class CollectCapsuleAugmentedContextTask : DefaultTask() {
      * audit trail of the augmented context.
      */
     @get:OutputFile
-    abstract val provenanceFile: RegularFileProperty
+    public abstract val provenanceFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val eager =
             eagerFiles.files
                 .filter { it.exists() }

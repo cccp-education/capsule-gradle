@@ -32,7 +32,7 @@ import contracts.i18n.LanguageCatalog
  * N0 contract [LanguageCatalog]. Pattern aligned on
  * `slider.pipeline.DeckContextValidator` (object pur, returns sealed result).
  */
-object ContentPlanValidator {
+public object ContentPlanValidator {
     private val jsonMapper: ObjectMapper = ObjectMapper()
 
     /**
@@ -43,7 +43,7 @@ object ContentPlanValidator {
      *         and complete, [ContentPlanValidationResult.Invalid] with an
      *         explanation otherwise.
      */
-    fun validate(json: String): ContentPlanValidationResult {
+    public fun validate(json: String): ContentPlanValidationResult {
         if (json.isBlank()) {
             return ContentPlanValidationResult.Invalid("Content plan JSON is blank")
         }

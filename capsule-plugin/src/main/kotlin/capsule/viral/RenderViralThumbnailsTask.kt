@@ -42,51 +42,51 @@ import java.io.File
  *   ./gradlew renderViralThumbnails -Pcapsule.viral.enabled=true
  */
 @DisableCachingByDefault(because = "Viral thumbnail render — Playwright screenshot of the cover")
-abstract class RenderViralThumbnailsTask : DefaultTask() {
+public abstract class RenderViralThumbnailsTask : DefaultTask() {
     /** Master switch — when false (default), the task is a no-op skip. */
     @get:Input
-    abstract val viralEnabled: Property<Boolean>
+    public abstract val viralEnabled: Property<Boolean>
 
     /** Target languages of the batch matrix. */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     /** Target platforms of the batch matrix (names). */
     @get:Input
-    abstract val platforms: ListProperty<String>
+    public abstract val platforms: ListProperty<String>
 
     /** Short-form duration in [15, 60]. */
     @get:Input
-    abstract val targetDurationSeconds: Property<Int>
+    public abstract val targetDurationSeconds: Property<Int>
 
     /** Directory (relative to the project) holding `<variant.id>-thumb.png`. */
     @get:Input
-    abstract val renderedVideoDir: Property<String>
+    public abstract val renderedVideoDir: Property<String>
 
     /** FFmpeg executable path (or `noop` for the degraded test path). */
     @get:Input
-    abstract val ffmpegPath: Property<String>
+    public abstract val ffmpegPath: Property<String>
 
     /** When true, a failed cover capture fails the build. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** Capture timeout (milliseconds). */
     @get:Input
-    abstract val captureTimeoutMs: Property<Double>
+    public abstract val captureTimeoutMs: Property<Double>
 
     /** Capturable portrait cover HTML (US-2). */
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val coverFile: RegularFileProperty
+    public abstract val coverFile: RegularFileProperty
 
     /** Test seam — the capture engine (defaults to the FFmpeg screenshot socle in preview mode). */
     @get:Internal
     internal var captureFactory: (() -> PlaywrightCapture)? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         if (!viralEnabled.get()) {
             logger.lifecycle("CAPSULE VIRAL THUMBNAILS → skipped (viralEnabled=false)")
             return

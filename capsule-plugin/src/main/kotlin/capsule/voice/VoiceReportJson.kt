@@ -23,11 +23,11 @@ import com.fasterxml.jackson.databind.node.ObjectNode
  * Pattern: [capsule.viral.CampaignBundleSerializer] (Jackson `ObjectNode`).
  * Pure — no Gradle, no I/O.
  */
-object VoiceReportJson {
+public object VoiceReportJson {
     private val mapper = ObjectMapper()
 
     /** Serializes [report] to a pretty JSON string (deterministic key order). */
-    fun toJson(report: VoiceReport): String = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(reportNode(report))
+    public fun toJson(report: VoiceReport): String = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(reportNode(report))
 
     private fun reportNode(report: VoiceReport): ObjectNode {
         val root = mapper.createObjectNode()

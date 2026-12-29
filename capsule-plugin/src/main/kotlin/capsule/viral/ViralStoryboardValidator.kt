@@ -8,16 +8,16 @@ package capsule.viral
  * human-readable reasons. The editorial gate only lets a [Valid] storyboard
  * proceed to rendering.
  */
-sealed class StoryboardValidationResult {
+public sealed class StoryboardValidationResult {
     /** The storyboard satisfies every editorial rule. */
-    object Valid : StoryboardValidationResult()
+    public object Valid : StoryboardValidationResult()
 
     /**
      * The storyboard violates at least one rule.
      *
      * @property reasons non-empty list of human-readable violations.
      */
-    data class Invalid(
+    public data class Invalid(
         val reasons: List<String>,
     ) : StoryboardValidationResult() {
         init {
@@ -48,12 +48,12 @@ sealed class StoryboardValidationResult {
  *
  * Pure — no Gradle, no I/O.
  */
-object ViralStoryboardValidator {
+public object ViralStoryboardValidator {
     /** A single beat may not exceed this many seconds. */
-    const val MAX_BEAT_SECONDS: Double = 10.0
+    public const val MAX_BEAT_SECONDS: Double = 10.0
 
     /** Allowed relative deviation of the summed beats vs the target. */
-    const val DURATION_TOLERANCE_RATIO: Double = 0.20
+    public const val DURATION_TOLERANCE_RATIO: Double = 0.20
 
     /**
      * Validates [storyboard].
@@ -62,7 +62,7 @@ object ViralStoryboardValidator {
      * @return [StoryboardValidationResult.Valid] or
      *         [StoryboardValidationResult.Invalid] with the violations.
      */
-    fun validate(storyboard: ViralStoryboard): StoryboardValidationResult {
+    public fun validate(storyboard: ViralStoryboard): StoryboardValidationResult {
         val reasons = mutableListOf<String>()
 
         if (storyboard.hookBeat == null) {

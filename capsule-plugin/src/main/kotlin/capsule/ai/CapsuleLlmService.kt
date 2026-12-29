@@ -35,16 +35,16 @@ import java.time.Duration
  * used: [LlmServiceResolver] resolves the provider from the pool, wrapped in
  * a [LlmProviderChatModelAdapter].
  */
-object CapsuleLlmService {
+public object CapsuleLlmService {
     // =========================================================================
     // Provider selection
     // =========================================================================
 
-    const val PROP_AI_PROVIDER = "ai.provider"
-    const val PROVIDER_OLLAMA = "ollama"
+    public const val PROP_AI_PROVIDER: String = "ai.provider"
+    public const val PROVIDER_OLLAMA: String = "ollama"
 
     /** Reads `-Pai.provider`, defaulting to `"ollama"` when absent or blank. */
-    val Project.aiProvider: String
+    public val Project.aiProvider: String
         get() =
             (
                 findProperty(PROP_AI_PROVIDER) as? String
@@ -63,7 +63,7 @@ object CapsuleLlmService {
      * Call once per build; inject the returned [Provider] into tasks via
      * `@ServiceReference`.
      */
-    fun Project.registerLlmBuildService(): Provider<LlmBuildService> =
+    public fun Project.registerLlmBuildService(): Provider<LlmBuildService> =
         gradle.sharedServices.registerIfAbsent(
             "capsuleLlmService",
             LlmBuildService::class.java,
@@ -88,7 +88,7 @@ object CapsuleLlmService {
      * is used: the provider is resolved from the pool and wrapped in a
      * [LlmProviderChatModelAdapter].
      */
-    fun Project.resolveModel(
+    public fun Project.resolveModel(
         provider: String,
         serviceProvider: Provider<LlmBuildService>,
     ): ChatModel {
@@ -105,7 +105,7 @@ object CapsuleLlmService {
      * properties (`baseUrl`, `modelName`, `temperature`, `timeout`). Used by
      * the mock-LLM fallback in [resolveModel].
      */
-    fun Project.createOllamaChatModel(baseUrl: String): ChatModel =
+    public fun Project.createOllamaChatModel(baseUrl: String): ChatModel =
         dev.langchain4j.model.ollama.OllamaChatModel
             .builder()
             .apply {

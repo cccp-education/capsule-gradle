@@ -46,30 +46,30 @@ import org.gradle.work.DisableCachingByDefault
  *     -Pcapsule.transcript.strategy=template
  */
 @DisableCachingByDefault(because = "Transcript generation (LLM enrichment)")
-abstract class GenerateCapsuleTranscriptTask : DefaultTask() {
+public abstract class GenerateCapsuleTranscriptTask : DefaultTask() {
     /** Source speaker notes AsciiDoc produced by `generateCapsuleContent`. */
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val speakerNotesFile: RegularFileProperty
+    public abstract val speakerNotesFile: RegularFileProperty
 
     /** ISO 639-1 target language code. */
     @get:Input
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     /** Generation strategy: `TEMPLATE` (deterministic) or `LLM` (enrichment). */
     @get:Input
-    abstract val strategy: Property<TranscriptStrategy>
+    public abstract val strategy: Property<TranscriptStrategy>
 
     /** Transcript AsciiDoc article output. */
     @get:OutputFile
-    abstract val transcriptOutput: RegularFileProperty
+    public abstract val transcriptOutput: RegularFileProperty
 
     @get:ServiceReference
     @get:Optional
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val output = transcriptOutput.get().asFile
 
         // Economy of ink — skip if the transcript already exists and is valid.

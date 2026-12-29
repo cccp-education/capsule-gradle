@@ -20,7 +20,7 @@ import java.io.File
  * - Writes the concat list file to a temporary location next to the
  *   output and deletes it after the run.
  */
-class PodcastConcatenatorImpl(
+public class PodcastConcatenatorImpl(
     private val ffmpegPath: String = "ffmpeg",
 ) : PodcastConcatenator {
     private val logger = Logging.getLogger(PodcastConcatenatorImpl::class.java)
@@ -69,7 +69,7 @@ class PodcastConcatenatorImpl(
  * `concatenate()` returns `false` so the caller keeps no podcast
  * (degraded mode, backward compatibility — no real concat in tests).
  */
-class NoOpPodcastConcatenator : PodcastConcatenator {
+public class NoOpPodcastConcatenator : PodcastConcatenator {
     override fun isAvailable(): Boolean = true
 
     override fun name(): String = "noop-podcast-concat"

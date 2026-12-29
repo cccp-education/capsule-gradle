@@ -20,12 +20,12 @@ import capsule.HtmlEscape
  *
  * Pure — no I/O, no browser, no FFmpeg. Deterministic.
  */
-object ViralDeckBuilder {
+public object ViralDeckBuilder {
     /** Deck width (px) — 9:16 portrait (mirror of [ViralViewport.PORTRAIT_WIDTH]). */
-    const val WIDTH: Int = ViralViewport.PORTRAIT_WIDTH
+    public const val WIDTH: Int = ViralViewport.PORTRAIT_WIDTH
 
     /** Deck height (px) — 9:16 portrait. */
-    const val HEIGHT: Int = ViralViewport.PORTRAIT_HEIGHT
+    public const val HEIGHT: Int = ViralViewport.PORTRAIT_HEIGHT
 
     /** Typeface fallback when no visual identity is carried. */
     private const val DEFAULT_TYPOGRAPHY = "Sora, Inter, system-ui, sans-serif"
@@ -42,7 +42,7 @@ object ViralDeckBuilder {
      * @param storyboard the validated storyboard to render as a deck.
      * @return a deterministic, self-contained HTML document string.
      */
-    fun build(storyboard: ViralStoryboard): String {
+    public fun build(storyboard: ViralStoryboard): String {
         val identity = storyboard.visualIdentity
         val typography = identity?.typography?.takeIf { it.isNotBlank() } ?: DEFAULT_TYPOGRAPHY
         val background = identity?.background?.takeIf { it.isNotBlank() } ?: DEFAULT_BACKGROUND

@@ -29,7 +29,7 @@ import java.io.File
  *
  * Output naming convention: `<outputDir>/<deckName>_<lang>.webm`.
  */
-object CapsuleVideoPlanner {
+public object CapsuleVideoPlanner {
     /**
      * Build a [CapsuleVideoPlan] from the translated deck + script directories.
      *
@@ -41,7 +41,7 @@ object CapsuleVideoPlanner {
      * @throws IllegalArgumentException when no language yields a matching
      *         deck + script pair.
      */
-    fun plan(
+    public fun plan(
         deckDir: File,
         scriptDir: File,
         outputDir: File,

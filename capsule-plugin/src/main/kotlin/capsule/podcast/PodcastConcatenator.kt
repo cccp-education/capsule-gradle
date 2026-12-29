@@ -26,7 +26,7 @@ import java.io.File
  * podcast produced) rather than throwing. The caller decides whether
  * to apply the result.
  */
-interface PodcastConcatenator {
+public interface PodcastConcatenator {
     /**
      * Concatenates [mp3Files] (in order) into [outputFile].
      *
@@ -37,16 +37,16 @@ interface PodcastConcatenator {
      * @throws RuntimeException on unrecoverable ffmpeg errors
      *         (pattern [capsule.audio.AudioPostException]).
      */
-    fun concatenate(
+    public fun concatenate(
         mp3Files: List<File>,
         outputFile: File,
     ): Boolean
 
     /** Returns true if the service is available (e.g. ffmpeg found). */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Returns the service name for logging. */
-    fun name(): String
+    public fun name(): String
 }
 
 /**
@@ -64,7 +64,7 @@ interface PodcastConcatenator {
  * [buildConcatArgv] assembles the full FFmpeg command line:
  * `ffmpeg -y -f concat -safe 0 -i <listfile> -c copy <output>`.
  */
-object PodcastConcatCommand {
+public object PodcastConcatCommand {
     /**
      * Builds the FFmpeg concat demuxer list file content for [mp3Files].
      *
@@ -75,7 +75,7 @@ object PodcastConcatCommand {
      * @param mp3Files the MP3 files to concatenate, in order
      * @return the concat list content (one `file '...'` directive per line)
      */
-    fun buildConcatListContent(mp3Files: List<File>): String =
+    public fun buildConcatListContent(mp3Files: List<File>): String =
         if (mp3Files.isEmpty()) {
             ""
         } else {
@@ -92,7 +92,7 @@ object PodcastConcatCommand {
      * @return the argv list (first element is the ffmpeg path, last is
      *         the output file)
      */
-    fun buildConcatArgv(
+    public fun buildConcatArgv(
         listFile: File,
         outputFile: File,
         ffmpegPath: String,

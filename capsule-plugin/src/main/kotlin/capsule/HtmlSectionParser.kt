@@ -1,6 +1,6 @@
 package capsule
 
-object HtmlSectionParser {
+public object HtmlSectionParser {
     private val sectionOpenRegex = Regex("""<section\b(?![^>]*/>)[^>]*>""")
     private val sectionCloseRegex = Regex("""</section>""")
 
@@ -22,7 +22,7 @@ object HtmlSectionParser {
      * @return le balisage entre les balises, ou `null` si le deck n'a pas de
      *         conteneur `slides`.
      */
-    fun slidesMarkup(deckHtml: String): String? = slidesDivRegex.find(deckHtml)?.groupValues?.get(1)
+    public fun slidesMarkup(deckHtml: String): String? = slidesDivRegex.find(deckHtml)?.groupValues?.get(1)
 
     private val headRegex = Regex("""(?s)<head>.*?</head>""")
 
@@ -35,9 +35,9 @@ object HtmlSectionParser {
      *
      * @return le bloc `<head>…</head>`, ou la chaîne vide s'il n'y en a pas.
      */
-    fun headMarkup(deckHtml: String): String = headRegex.find(deckHtml)?.value.orEmpty()
+    public fun headMarkup(deckHtml: String): String = headRegex.find(deckHtml)?.value.orEmpty()
 
-    fun extractTopLevelSections(slidesContent: String): List<String> {
+    public fun extractTopLevelSections(slidesContent: String): List<String> {
         val sections = mutableListOf<String>()
         var depth = 0
         var currentStart = -1
@@ -84,7 +84,7 @@ object HtmlSectionParser {
      * @return list of [MatchResult] for each top-level `<section ...>` open tag,
      *         ordered by appearance
      */
-    fun findTopLevelSectionOpenTags(html: String): List<MatchResult> {
+    public fun findTopLevelSectionOpenTags(html: String): List<MatchResult> {
         val tags = mutableListOf<MatchResult>()
         var depth = 0
         var pos = 0

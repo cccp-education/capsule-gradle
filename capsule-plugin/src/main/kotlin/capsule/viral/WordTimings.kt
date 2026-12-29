@@ -9,7 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
  * @property start start time in seconds.
  * @property end   end time in seconds (>= [start]).
  */
-data class TimedWord(
+public data class TimedWord(
     val text: String,
     val start: Double,
     val end: Double,
@@ -30,14 +30,14 @@ data class TimedWord(
  *
  * Pure — no Gradle, no I/O.
  */
-object WordTimingsJson {
+public object WordTimingsJson {
     private val mapper = ObjectMapper()
 
     /** Normalises a word for matching (`"Bonjour,"` → `"bonjour"`). */
-    fun normalize(text: String): String = text.lowercase().replace(Regex("[^\\p{L}\\p{Nd}]+"), "")
+    public fun normalize(text: String): String = text.lowercase().replace(Regex("[^\\p{L}\\p{Nd}]+"), "")
 
     /** Extracts the [TimedWord]s from [json], or an empty list on any problem. */
-    fun parse(json: String): List<TimedWord> {
+    public fun parse(json: String): List<TimedWord> {
         if (json.isBlank()) return emptyList()
         return try {
             val root = mapper.readTree(json)

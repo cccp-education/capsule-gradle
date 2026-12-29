@@ -27,7 +27,7 @@ import codebase.koog.pipeline.PipelineDefinition
  * @param llm           the LLM provider (production: adapter on codebase's
  *                      `LlmBuildService`; tests: a fake).
  */
-class CapsulePipelineDefinition(
+public class CapsulePipelineDefinition(
     private val promptBuilder: CapsulePromptBuilder,
     private val llm: CapsuleLlm,
 ) : PipelineDefinition<CapsuleState> {
@@ -92,8 +92,8 @@ class CapsulePipelineDefinition(
             error = "GenerateSpeakerNotesFailed: ${cause.message}",
         )
 
-    companion object {
+    public companion object {
         /** Strategy name exposed by the built koog graph. */
-        const val NAME: String = "capsule-pipeline"
+        public const val NAME: String = "capsule-pipeline"
     }
 }

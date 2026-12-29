@@ -3,7 +3,7 @@ package capsule.adapter.revealjs
 import contracts.i18n.LanguageCatalog
 import java.security.MessageDigest
 
-enum class DeckHandoffFindingCode {
+public enum class DeckHandoffFindingCode {
     UNKNOWN_LANGUAGE,
     EMPTY_SOURCE,
     EMPTY_VARIANT,
@@ -14,12 +14,12 @@ enum class DeckHandoffFindingCode {
     SOURCE_MUTATED,
 }
 
-data class DeckHandoffFinding(
+public data class DeckHandoffFinding(
     val code: DeckHandoffFindingCode,
     val message: String,
 )
 
-data class DeckHandoffReport(
+public data class DeckHandoffReport(
     val language: String,
     val sourceSegments: Int,
     val variantSegments: Int,
@@ -28,7 +28,7 @@ data class DeckHandoffReport(
 ) {
     val passed: Boolean get() = findings.isEmpty()
 
-    fun summary(): String =
+    public fun summary(): String =
         if (passed) {
             "OK $language — $variantSegments segment(s)"
         } else {
@@ -44,10 +44,10 @@ data class DeckHandoffReport(
  * RTL direction matches the N0 language catalog, and the source text is
  * byte-identical before and after parsing.
  */
-object DeckHandoffContract {
+public object DeckHandoffContract {
     private const val RTL_ATTRIBUTE = ":revealjs_direction: rtl"
 
-    fun verify(
+    public fun verify(
         sourceAdoc: String,
         variantAdoc: String,
         language: String,

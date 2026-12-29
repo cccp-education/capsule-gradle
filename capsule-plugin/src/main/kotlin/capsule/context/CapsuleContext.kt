@@ -26,7 +26,7 @@ import contracts.context.ContextChannel
  * @property glossarySection  the capsule-local official glossary section
  *                            (CAP-GLOSSARY-2), blank when no glossary payload was provided.
  */
-data class CapsuleContext(
+public data class CapsuleContext(
     val channels: List<ContextChannel>,
     val rendered: String,
     val scenarioSection: String = "",
