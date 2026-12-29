@@ -33,6 +33,8 @@
 * `verifyPublishedPin` : tâche absente (opt-in `publishingConventions` non configuré
   sur ce borough) — sans objet.
 * Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* CI manuelle `workflow_dispatch` `test.yml` : run `52465432396` — **success**
+  (commit `22adcc6`).
 
 == Décisions / dettes
 

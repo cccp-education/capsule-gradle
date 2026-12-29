@@ -19,6 +19,7 @@
 * Preuves : `compileKotlin compileTestKotlin compileFunctionalTestKotlin` VERT,
   `ktlintCheck validatePlugins` VERT, `verifyChannel` VERT ; `verifyPublishedPin`
   absent (opt-in non configuré). Aucun test local, aucune publication, aucun bump.
+* CI manuelle `test.yml` run `52465432396` **success** (commit `22adcc6`).
 * Rapport `.agents/sessions/250-cnv-21-5-conventions-0.0.57.adoc`.
 
 == Session 249 — Clôture CAP-SLD-1 (2026-12-22)
