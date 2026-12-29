@@ -1,41 +1,34 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 251 TERMINÉE → 252)
-:session: 251
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 252 TERMINÉE → 253)
+:session: 252
 :borough: Détroit
 :date: 2026-12-29
-:etat: ✅ S-251 — **CNV-21-4 TERMINÉ** : convention gelée `education.cccp.build.quality` (0.0.57) adoptée ; explicit API + warnings-as-errors + ABI + lockfiles ; gates locales VERTS ; CI à consigner ; surface consommateur modifiée ? non.
+:etat: ✅ S-252 — **GBL-030 TERMINÉ (build-only)** : bump Jackson `2.21.2 → 2.21.10` (catalogue local) ; résolution effective déjà `2.22.1` via BOM `0.0.268` ; gates locales VERTS ; surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
+
+== Session 252 — GBL-030 : remédiation CVE, bump Jackson (2026-12-29)
+
+* `capsule-plugin/gradle/libs.versions.toml` : `jackson = "2.21.2"` → `"2.21.10"`.
+* Racine `capsule-gradle/gradle/libs.versions.toml` : aucun Jackson (inchangé).
+* Aucun littéral `2.21.2` dans `build.gradle.kts`/`src`.
+* `dependencies --write-locks` : `gradle.lockfile` inchangé (Jackson résolu `2.22.1` par BOM `0.0.268`).
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`. Aucun test local, aucun bump plugin, aucune publication.
+* Rapport `.agents/sessions/252-gbl-030-cve-bump-jackson.adoc`.
 
 == Session 251 — CNV-21-4 : convention `education.cccp.build.quality` (2026-12-29)
 
-* `capsule-plugin/build.gradle.kts` : `id("education.cccp.build.quality")` ajouté
-  (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
-  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
-* Explicit API strict : 211 fichiers `capsule.*` (1 076 visibilités `public`
-  + 13 types explicites) ; 4 warnings `test` corrigés
-  (`tasks.create` → `tasks.register(...).get()`).
-* `api/capsule-plugin.api` (4 264 lignes), `gradle.lockfile` (595 lignes),
-  `settings-gradle.lockfile` (5 lignes) commités.
-* Gates locales : `compileKotlin`, `compileTestKotlin`,
-  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
-  `checkKotlinAbi` VERTS. Aucun test local, aucun bump, aucune publication.
-* CI manuelle `test.yml` : run à consigner dans le rapport S-251.
+* Convention gelée adoptée ; CI `test.yml` run `52478247017` verte (commit `65b61b9`).
 * Rapport `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`.
 
-== Session 250 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` (2026-12-29)
+== Prochaine session (253) — props
 
-* `capsule-plugin/settings.gradle.kts` migré vers le settings plugin
-  `education.cccp.build.workspace` `0.0.57` ; catalogue/BOM `0.0.268`.
-* CI manuelle `test.yml` run `52465432396` **success** (commit `22adcc6`).
-* Rapport `.agents/sessions/250-cnv-21-5-conventions-0.0.57.adoc`.
-
-== Prochaine session (252) — props
-
-. Consigner le run CI S-251 (ou le relancer si rouge).
-. Train MEMPHIS : déclaration `capsule-plugin 0.0.28` / catalogue 0.0.268
-   (décision pilote, D12) — outillage `workspaceBump` à rétablir.
+. Release `capsule-plugin` (surface consommateur modifiée par S-252) sur
+   décision pilote ; train MEMPHIS associé.
+. Consigner / déclencher CI manuelle `test.yml` (`workflow_dispatch`).
 . Politique Kotlin vs Gradle : `.agents/` MEMPHIS
    `CADRAGE_KOTLIN_GRADLE_ALIGNMENT.adoc`.
 . Aucune publication ni bump sans décision pilote (GBL-022 / GBL-017 D12).
 
 == Backlog capsule
 
-**Vide** hors items transverses (train MEMPHIS, politique Kotlin, rollout).
+Vide hors items transverses (train MEMPHIS, politique Kotlin, rollout).

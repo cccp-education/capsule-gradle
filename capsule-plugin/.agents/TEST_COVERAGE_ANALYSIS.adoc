@@ -3,6 +3,14 @@
 :session: 244/245 — issues #4/#5/#7 + release 0.0.28
 :rotation: 2026-08-29 (S-131) — sections antérieures à S-120 archivées. Historique reconstituable depuis `.agents/sessions/`.
 
+== Couverture — 29 décembre 2026 (S-252 — GBL-030 bump Jackson)
+
+* **Zéro test** ajouté ou modifié : session build-only (bump de dépendance
+  `jackson 2.21.2 → 2.21.10` dans le catalogue local, résolution effective
+  inchangée `2.22.1` via BOM `0.0.268`). Aucun code source modifié, aucun
+  changement de couverture. Preuve = gates de build locales + CI au prochain
+  run manuel.
+
 == Couverture — 18 décembre 2026 (issues #4/#5/#7)
 
 .Loudness, frontière stdlib, overflow Remotion

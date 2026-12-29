@@ -1374,3 +1374,12 @@ jamais le deck source**.
 * Périmètre : `capsule-plugin` — `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API strict sur `src/main/kotlin` (221 fichiers `capsule.*`), warnings-as-errors sur `main`/`test`/`functionalTest`, `api/capsule-plugin.api` (`updateKotlinAbi`), `gradle.lockfile` + `settings-gradle.lockfile`, gardes locales préservées.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2).
 * Statut : ✅ TERMINÉ (S-251) — `id("education.cccp.build.quality")` (0.0.57), explicit API strict (211 fichiers `capsule.*`, 1 076 visibilités `public` + 13 types), 4 warnings `test` corrigés, `api/capsule-plugin.api` (4 264 lignes), `gradle.lockfile` + `settings-gradle.lockfile` ; gates locales VERTS ; surface consommateur modifiée ? non ; rapport `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`.
+
+== ✅ GBL-030 — Remédiation CVE transverse : bump Jackson — TERMINÉ (S-252, 2026-12-29)
+
+* Périmètre : `capsule-plugin` — `gradle/libs.versions.toml` `jackson = "2.21.2"` → `"2.21.10"` (16 advisories Jackson databind).
+* Racine `capsule-gradle/gradle/libs.versions.toml` sans Jackson ; aucun littéral `2.21.2` dans `build.gradle.kts`/`src`.
+* `dependencies --write-locks` : `gradle.lockfile` inchangé — résolution effective Jackson `2.22.1` via BOM `0.0.268`.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`. Aucun test local, aucun bump plugin, aucune publication.
+* Surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
+* Statut : ✅ TERMINÉ (S-252) — rapport `.agents/sessions/252-gbl-030-cve-bump-jackson.adoc`.

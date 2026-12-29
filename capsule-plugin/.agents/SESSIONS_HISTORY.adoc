@@ -457,3 +457,13 @@ Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.
   `checkKotlinAbi`) ; aucun test local, aucun bump, aucune publication.
 * Surface consommateur modifiée ? non.
 * Rapport `.agents/sessions/251-cnv-21-4-quality-adoption.adoc`.
+
+== Session 252 (2026-12-29) — GBL-030 : remédiation CVE, bump Jackson ✅ TERMINÉ (build-only)
+
+* `capsule-plugin/gradle/libs.versions.toml` : `jackson = "2.21.2"` → `"2.21.10"` (16 advisories Jackson databind).
+* Racine sans Jackson ; aucun littéral `2.21.2` dans `build.gradle.kts`/`src`.
+* `dependencies --write-locks` : `gradle.lockfile` inchangé — Jackson résolu `2.22.1` par la BOM `0.0.268`.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`.
+* Aucun test local, aucun bump de plugin, aucune publication, aucun tag.
+* Surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
+* Rapport `.agents/sessions/252-gbl-030-cve-bump-jackson.adoc`.
