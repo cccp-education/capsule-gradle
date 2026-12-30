@@ -481,3 +481,8 @@ Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.
 == Session 253 (2026-12-30) — Release capsule-plugin 0.0.29 + train MEMPHIS 0.0.275
 
 Release `capsule-plugin 0.0.29` (GBL-030 jackson 2.21.10) : bump `6ab039e`, CI `52674031369` verte, tag `v0.0.29` (`57b5ee80`), Central bundle `ee95c405-64d1-4678-b806-91ea2c2a0268` (AUTOMATIC) + Portal `publishPlugins`, propagation 200. Train MEMPHIS `0.0.275` (BOM/catalogue `3f88c675`, tag `v0.0.275`, lock `2d465c7`). Alignement `catalogVersion 0.0.275`, pins plateforme + lockfiles, gates VERTS. Rapport `.agents/sessions/253-release-0.0.29-train-0.0.275.adoc`.
+
+== Session 255 — 2026-12-30 — PINS-BOM-5
+Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
+Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
+Rapport:: `.agents/sessions/255-pins-bom-5-rollout.adoc`

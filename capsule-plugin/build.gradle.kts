@@ -3,6 +3,7 @@
 // codebase-plugin exclut koog-agents mais les sous-modules koog transitifs
 // contournent l'exclusion. Solution : forcer annotations:26.0.2-1 (pattern slider).
 import build.CucumberTaskSpec
+import build.workspace.WorkspaceCatalogCoordinates
 buildscript {
     repositories {
         mavenLocal()
@@ -36,7 +37,12 @@ version =
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
 
 cucumberConventions {
     featuresDir = "src/test/features"
@@ -646,15 +652,10 @@ dependencies {
     // alignment for compilation; the three libs that used to be versionless are
     // pinned in the catalog so the published POM stays valid without importing
     // the platform. GBL-014 — channel-projected platform.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.275"))
-        // Keep the alignment on the plugin's own test classpath without
-        // publishing it (functionalTestImplementation extends testImplementation).
-        testImplementation(platform("education.cccp:workspace-bom:0.0.275"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.275"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.275"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    // Keep the alignment on the plugin's own test classpath without
+    // publishing it (functionalTestImplementation extends testImplementation).
+    testImplementation(platform(workspaceBomPlatform))
     // Issue #5 — never publish a kotlin-stdlib version into the consumer's
     // buildscript classpath. A Gradle plugin always runs on the Kotlin runtime
     // of the build that loads it, and every Kotlin consumer pins kotlin-stdlib

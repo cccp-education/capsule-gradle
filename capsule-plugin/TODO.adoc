@@ -649,3 +649,9 @@ calendrier + musique + analytics (GBL-002).
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-247.
 . [x] 🟢 CNV-21-4 — Convention gelée `education.cccp.build.quality` (0.0.57) adoptée : explicit API (211 fichiers), warnings-as-errors, `api/capsule-plugin.api`, lockfiles ✅ S-251
+
+== PINS-BOM-5 (S-255, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Littéraux BOM remplacés par le helper channel-aware.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
