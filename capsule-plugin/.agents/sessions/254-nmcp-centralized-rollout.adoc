@@ -30,7 +30,8 @@ de manière centralisée.
 * `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true
   --no-daemon --console=plain` →
   `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed` (0 finding).
-* CI manuelle `test.yml` : à déclencher.
+* CI manuelle `test.yml` run `52778162745` (commit `b6a0643`) : ✅ success
+  (`Fast Tests (PR Gate)`).
 
 == Surface consommateur
 
