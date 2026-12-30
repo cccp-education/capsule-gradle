@@ -1,5 +1,15 @@
 = SESSIONS_HISTORY — capsule-gradle
 
+== Session 254 — 2026-12-30
+
+Titre:: CNV-25 — Central Portal (nmcp) centralized via conventions 0.0.61
+`settings.gradle.kts` migré sur `education.cccp.build.workspace` `0.0.61` (ex
+`0.0.57`) ; `id("com.gradleup.nmcp.settings")` local, bloc `globalProps` et bloc
+`nmcpSettings` retirés ; `workspaceConventions` inchangé (catalogue `0.0.275`) ;
+lock régénéré (`workspace-bom:0.0.278` test/functionalTest) ; gates locales +
+`verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ;
+surface consommateur non. Rapport `.agents/sessions/254-nmcp-centralized-rollout.adoc`.
+
 == Session 250 — 2026-12-29
 
 Titre:: CNV-21-5 — adoption conventions `0.0.57` + settings plugin `build.workspace`
