@@ -1,0 +1,34 @@
+= Session 253 — Release `capsule-plugin 0.0.29` (GBL-030 Jackson) + train MEMPHIS `0.0.275`
+:session: 253
+:date: 2026-12-30
+:borough: DÉTROIT — capsule-gradle (N2)
+:type: release / train / alignement consommateur
+
+== Release `capsule-plugin 0.0.29`
+
+* Bump `capsule 0.0.28 → 0.0.29` (`capsule-plugin/gradle/libs.versions.toml` + racine), commit `6ab039e`.
+* Gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+* CI pré-publication **verte** : `Test` run `52674031369` sur `6ab039e`.
+* Tag annoté **`v0.0.29`** sur `6ab039e` poussé (`git ls-remote` → `57b5ee80354f0b1ed8c03986fa0ec7b849676543`).
+* **Maven Central** (nmcp AUTOMATIC) : bundle `ee95c405-64d1-4678-b806-91ea2c2a0268` (`education.cccp:capsule-plugin:0.0.29` + marker) ; propagation repo1 **200**.
+* **Gradle Plugin Portal** : `publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.275` (session 469)
+
+* `workspaceBump` (`capsule-plugin 0.0.28→0.0.29`, `hyperframes-plugin 0.0.26→0.0.27`, `workspace-bom 0.0.274→0.0.275`) : commit `1959533`, tag `v0.0.275` ; Central BOM+catalogue `0.0.275` (bundle `3f88c675-44c7-46ac-b8b8-01f3e7bf9e8c`, AUTOMATIC), propagation repo1 **200**.
+* Train lock `0.0.275` (commit `2d465c7`) : 29 artefacts, `capsule-plugin` `v0.0.29` / ref `6ab039e` ; gardes vertes.
+
+== Alignement consommateur / catalogue
+
+* `capsule-plugin/settings.gradle.kts` : `catalogVersion 0.0.268 → 0.0.275`.
+* Pins plateforme `build.gradle.kts` 0.0.268 → 0.0.275 (les 4 branches, dont le pin JitPack corrigé `0.268 → 0.0.275`), `gradle.lockfile` régénéré (`dependencies --write-locks`), `settings-gradle.lockfile` aligné.
+* Gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (POM jackson)** → publiée `0.0.29` et train `0.275` exécuté.
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/253-release-0.0.29-train-0.0.275.adoc`.

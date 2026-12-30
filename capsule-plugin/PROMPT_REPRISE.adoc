@@ -1,10 +1,18 @@
-= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 252 TERMINÉE → 253)
-:session: 252
+= PROMPT_REPRISE — Capsule Gradle (Détroit) (Session 253 TERMINÉE → 254)
+:session: 254
 :borough: Détroit
-:date: 2026-12-29
-:etat: ✅ S-252 — **GBL-030 TERMINÉ (build-only)** : bump Jackson `2.21.2 → 2.21.10` (catalogue local) ; résolution effective déjà `2.22.1` via BOM `0.0.268` ; gates locales VERTS ; surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
+:date: 2026-12-30
+:etat: ✅ S-253 — **release `capsule-plugin 0.0.29` + train MEMPHIS `0.0.275`** (GBL-030 jackson 2.21.10) ; alignement catalogue 0.0.275 + pins/lockfiles ; gates VERTS.
 
-== Session 252 — GBL-030 : remédiation CVE, bump Jackson (2026-12-29)
+== Session 253 — Release 0.0.29 + train 0.275 (2026-12-30)
+
+* Bump `capsule 0.0.28 → 0.0.29` commit `6ab039e`, CI `52674031369` verte.
+* Tag `v0.0.29` (`57b5ee80`), Central `ee95c405-64d1-4678-b806-91ea2c2a0268` (AUTOMATIC) + Portal `publishPlugins`, propagation 200.
+* Train MEMPHIS `0.0.275` (BOM/catalogue `3f88c675`, lock `2d465c7`).
+* Alignement : `catalogVersion 0.0.275`, pins plateforme 0.0.275 (+ correction pin JitPack `0.268`), `gradle.lockfile` + `settings-gradle.lockfile`, gates VERTS.
+* Rapport `.agents/sessions/253-release-0.0.29-train-0.0.275.adoc`.
+
+== Session 252 — GBL-030 : remédiation CVE, bump Jackson (acquis, 2026-12-29)
 
 * `capsule-plugin/gradle/libs.versions.toml` : `jackson = "2.21.2"` → `"2.21.10"`.
 * Racine `capsule-gradle/gradle/libs.versions.toml` : aucun Jackson (inchangé).

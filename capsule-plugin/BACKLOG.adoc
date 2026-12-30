@@ -1382,4 +1382,4 @@ jamais le deck source**.
 * `dependencies --write-locks` : `gradle.lockfile` inchangé — résolution effective Jackson `2.22.1` via BOM `0.0.268`.
 * Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`. Aucun test local, aucun bump plugin, aucune publication.
 * Surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
-* Statut : ✅ TERMINÉ (S-252) — rapport `.agents/sessions/252-gbl-030-cve-bump-jackson.adoc`.
+* Statut : ✅ TERMINÉ (S-252) — release `capsule-plugin 0.0.29` + train MEMPHIS `0.275` ✅ S-253 ; rapport `.agents/sessions/253-release-0.0.29-train-0.0.275.adoc`.

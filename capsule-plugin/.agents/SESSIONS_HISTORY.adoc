@@ -467,3 +467,7 @@ Rapport `.agents/sessions/242-hygiene-asciidoc.adoc`.
 * Aucun test local, aucun bump de plugin, aucune publication, aucun tag.
 * Surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
 * Rapport `.agents/sessions/252-gbl-030-cve-bump-jackson.adoc`.
+
+== Session 253 (2026-12-30) — Release capsule-plugin 0.0.29 + train MEMPHIS 0.0.275
+
+Release `capsule-plugin 0.0.29` (GBL-030 jackson 2.21.10) : bump `6ab039e`, CI `52674031369` verte, tag `v0.0.29` (`57b5ee80`), Central bundle `ee95c405-64d1-4678-b806-91ea2c2a0268` (AUTOMATIC) + Portal `publishPlugins`, propagation 200. Train MEMPHIS `0.0.275` (BOM/catalogue `3f88c675`, tag `v0.0.275`, lock `2d465c7`). Alignement `catalogVersion 0.0.275`, pins plateforme + lockfiles, gates VERTS. Rapport `.agents/sessions/253-release-0.0.29-train-0.0.275.adoc`.

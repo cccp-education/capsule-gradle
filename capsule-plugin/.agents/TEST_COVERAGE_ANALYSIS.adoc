@@ -839,3 +839,7 @@ Aucun test ajouté/supprimé. 4 tests `test` migrés (avertissement de dépréci
 `Project.tasks.create` → `tasks.register(...).get()`) :
 `AggregateCampaignAnalyticsTaskTest`, `PlanCampaignCalendarTaskTest` ×2,
 `PublishCampaignToTikTokTaskTest`. Comportement identique. Preuve = CI `test.yml`.
+
+== Session 253 (2026-12-30) — Release 0.0.29
+
+Aucun test modifié. CI `Test` run `52674031369` verte ; gates locales compile ×3/ktlint/validatePlugins/checkKotlinAbi vertes.

@@ -92,3 +92,9 @@ Rien de bloquant ; surveiller la robustesse des jobs BDD (apt/réseau).
 * Gates locales VERTS (compiles + ktlint + validatePlugins + checkKotlinAbi),
   aucun test local, aucun bump plugin, aucune publication.
 * Rapport `.agents/sessions/252-gbl-030-cve-bump-jackson.adoc`.
+
+== Session 253 (2026-12-30) — Release 0.0.29 + train 0.0.275
+
+* `capsule-plugin 0.0.29` : tag `v0.0.29`, Central `ee95c405` + Portal, propagation 200.
+* Train MEMPHIS `0.0.275` (BOM/catalogue `3f88c675`, lock `2d465c7`).
+* Rapport `.agents/sessions/253-release-0.0.29-train-0.0.275.adoc`.
