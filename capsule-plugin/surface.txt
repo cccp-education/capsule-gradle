@@ -123,9 +123,11 @@ task: smoke
 task: smokeTest
 task: test
 task: updateKotlinAbi
+task: verifyCentralPortalCentralized
 task: verifyChannel
 task: verifyGradleWrapper
 task: verifyNoDeprecatedBuildScripts
 task: verifyPluginCompatibility
 task: verifySmokeCoverage
+task: verifyWorkspaceBomPin
 task: writeSmokeReport
