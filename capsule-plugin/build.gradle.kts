@@ -13,19 +13,38 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("education.cccp.build.functional-test")
     id("education.cccp.build.cucumber")
-    id("education.cccp.build.lint")
-    id("education.cccp.build.kover")
-    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
-    id("education.cccp.build.quality")
     // GBL-019 US-3 — deliverable smoke (usable MP4, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
     alias(libs.plugins.codebase)
     alias(libs.plugins.youtube.auth)
     alias(libs.plugins.plugin.publish)
+}
+
+// CNV-HYG-3 — `capsule-plugin/` is the Gradle build directory while the git
+// repository root holds `.github/` and `CHANGELOG.md`.
+val repositoryRoot: File =
+    if (rootProject.projectDir.name == "capsule-plugin") {
+        rootProject.projectDir.parentFile
+    } else {
+        rootProject.projectDir
+    }
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = repositoryRoot
+    }
+    changelog {
+        enabled = true
+        file = repositoryRoot.resolve("CHANGELOG.md").absolutePath
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"
