@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CNV-20.7 — kept the local `CapsuleCucumberShardCoverageTest` guard: the convention `verifyShardCoverage` guard is not equivalent (it flags the intentional tag-partitioned shard overlaps and `features` directory selectors, and does not check CI workflow/task registration or functional shard partitions); `verifyNoGuardDuplication` stays disabled until the local copy is replaced.
 - Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
 - Adoption of the `education.cccp.build.borough.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
