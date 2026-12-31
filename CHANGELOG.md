@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.
 - CNV-20.7 — removed the local `CapsuleCucumberShardCoverageTest` copy in favour of the convention `verifyShardCoverage` guard (`features` directory selectors, tag-partitioned overlap, build/CI task wiring, functional `--tests` partition); `verifyNoGuardDuplication` durably enabled.
 - Source substitution `includeBuild` is declared inside `pluginManagement` so the settings plugin and convention plugins resolve from the source tree instead of the published `0.0.61` jar.
 - Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
