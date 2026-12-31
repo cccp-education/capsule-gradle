@@ -486,3 +486,8 @@ Release `capsule-plugin 0.0.29` (GBL-030 jackson 2.21.10) : bump `6ab039e`, CI `
 Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
 Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
 Rapport:: `.agents/sessions/255-pins-bom-5-rollout.adoc`
+
+== Session 256 — 2026-12-31 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62
+Titre:: re-pin catalogue `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` + locks rafraîchis
+Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.281'` ; `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI verte après rerun (`429`) ; aucun bump/publication/tag
+Rapport:: `.agents/sessions/256-rollout-bom-0.0.281.adoc`
