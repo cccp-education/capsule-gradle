@@ -66,6 +66,21 @@ val workspaceBomPlatform: String =
 
 cucumberConventions {
     featuresDir = "src/test/features"
+    shardCoverageEnabled = true
+    shardRunnersDir = "src/test/kotlin/capsule/scenarios"
+    shardRunnerPrefix = "CucumberShard"
+    shardRunnerSuffix = "Runner.kt"
+    shardRequiredExclusions = emptyList()
+    shardTagPartitionedOverlap = true
+    shardMinCount = 5
+    shardBuildScript = "build.gradle.kts"
+    shardCiWorkflow = "../.github/workflows/full-tests.yml"
+    functionalShardCoverageEnabled = true
+    functionalTestDir = "src/functionalTest/kotlin"
+    functionalClassSuffix = "FunctionalTest.kt"
+    functionalShardSelector = "workflow-tests"
+    functionalShardPackagePrefix = "capsule."
+    functionalShardTaskPattern = ""
     additionalTasks =
         listOf(
             // ── CI shards (parallel `full-tests.yml`) ───────────────────────────────
